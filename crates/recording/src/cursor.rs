@@ -363,6 +363,7 @@ pub fn spawn_cursor_recorder(
         let device_state = DeviceState::new();
         let mut last_mouse_state = device_state.get_mouse();
         let mut last_keys: Vec<device_query::Keycode> = device_state.get_keys();
+        let mut vexy = crate::vexy_capture::Capture::start(incremental_outputs.cursor.as_deref());
 
         let mut last_position = cap_cursor_capture::RawCursorPosition::get();
 
@@ -400,6 +401,7 @@ pub fn spawn_cursor_recorder(
                 continue;
             };
             let elapsed = epoch.elapsed().as_secs_f64() * 1000.0;
+            vexy.poll(elapsed);
             let mouse_state = device_state.get_mouse();
 
             let position = cap_cursor_capture::RawCursorPosition::get();
@@ -513,7 +515,8 @@ pub fn spawn_cursor_recorder(
 
             last_mouse_state = mouse_state;
 
-            let current_keys = device_state.get_keys();
+            // While someone has asked for privacy, no key is down as far as the recording knows.
+            let current_keys = if vexy.private() { Vec::new() } else { device_state.get_keys() };
 
             for key in &current_keys {
                 if !last_keys.contains(key) {
@@ -548,11 +551,13 @@ pub fn spawn_cursor_recorder(
                 if let Some(ref kb_path) = incremental_outputs.keyboard {
                     flush_keyboard_data(kb_path, &response.keyboard_presses);
                 }
+                vexy.flush();
                 last_flush = Instant::now();
             }
         }
 
         info!("cursor recorder done");
+        vexy.flush();
 
         if let Some(ref path) = incremental_outputs.cursor {
             flush_cursor_data(path, &response.moves, &response.clicks);

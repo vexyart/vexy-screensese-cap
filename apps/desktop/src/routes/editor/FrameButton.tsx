@@ -18,7 +18,7 @@ import { EditorButton, Input } from "./ui";
 const DEFAULT_FRAME_CONFIG: FrameConfiguration = {
 	style: "none",
 	theme: "dark",
-	url: "Cap.so",
+	url: "screensese.vexy.dev",
 	title: "",
 };
 
@@ -166,7 +166,7 @@ function FrameSettings() {
 									<div class="w-40">
 										<Input
 											value={frame().url}
-											placeholder="cap.so"
+											placeholder="screensese.vexy.dev"
 											onInput={(e) =>
 												updateFrame({ url: e.currentTarget.value })
 											}

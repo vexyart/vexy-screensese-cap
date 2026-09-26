@@ -941,7 +941,7 @@ export const agentApiKeys = mysqlTable(
 		id: nanoId("id").notNull().primaryKey(),
 		userId: nanoId("userId").notNull().$type<User.UserId>(),
 		tokenHash: varchar("tokenHash", { length: 64 }).notNull(),
-		name: varchar("name", { length: 100 }).notNull().default("Cap CLI"),
+		name: varchar("name", { length: 100 }).notNull().default("Vexy Screensese CLI"),
 		scopes: json("scopes").notNull().$type<Agent.AgentScope[]>(),
 		expiresAt: timestamp("expiresAt").notNull(),
 		revokedAt: timestamp("revokedAt"),

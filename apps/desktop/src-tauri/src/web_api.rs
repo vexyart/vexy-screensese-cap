@@ -70,7 +70,7 @@ fn apply_env_headers(req: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
 
 fn default_server_url() -> String {
     option_env!("VITE_SERVER_URL")
-        .unwrap_or("https://cap.so")
+        .unwrap_or("https://screensese.vexy.dev")
         .to_string()
 }
 
@@ -173,6 +173,9 @@ async fn do_authed_request(
     apply_env_headers(req).send().await
 }
 
+/// Vexy Screensese has no server. See docs/ACCOUNT-FREE.md.
+const CLOUD_OFFERED: bool = false;
+
 #[allow(async_fn_in_trait)]
 pub trait ManagerExt<R: Runtime>: Manager<R> {
     async fn authed_api_request(
@@ -198,6 +201,10 @@ impl<T: Manager<R> + Emitter<R>, R: Runtime> ManagerExt<R> for T {
         path: impl Into<String>,
         build: impl FnOnce(&reqwest::Client, String) -> reqwest::RequestBuilder,
     ) -> Result<reqwest::Response, AuthedApiError> {
+        if !CLOUD_OFFERED {
+            debug!("Skipping authenticated API request: Vexy Screensese has no cloud");
+            return Err(AuthedApiError::InvalidAuthentication);
+        }
         let Some(auth) = AuthStore::get(self.app_handle()).map_err(AuthedApiError::AuthStore)?
         else {
             debug!("Skipping authenticated API request because user is not logged in");

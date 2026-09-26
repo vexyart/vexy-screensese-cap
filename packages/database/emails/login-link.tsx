@@ -24,7 +24,7 @@ export function LoginLink({
 	return (
 		<Html>
 			<Head />
-			<Preview>Your Cap Login Link</Preview>
+			<Preview>Your Vexy Screensese Login Link</Preview>
 			<Tailwind>
 				<Body className="mx-auto my-auto bg-gray-1 font-sans">
 					<Container className="mx-auto my-10 max-w-[500px] rounded border border-solid border-gray-200 px-10 py-5">
@@ -33,7 +33,7 @@ export function LoginLink({
 								src={CAP_LOGO_URL}
 								width="40"
 								height="40"
-								alt="Cap"
+								alt="Vexy Screensese"
 								className="mx-auto my-0"
 							/>
 						</Section>
@@ -41,7 +41,7 @@ export function LoginLink({
 							Your Login Link
 						</Heading>
 						<Text className="text-sm leading-6 text-black">
-							Welcome to Cap!
+							Welcome to Vexy Screensese!
 						</Text>
 						<Text className="text-sm leading-6 text-black">
 							Please click the magic link below to sign in to your account.

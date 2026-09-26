@@ -2,7 +2,7 @@
 name = "cap-test"
 version = "0.1.0"
 edition = "2024"
-description = "Unified testing harness for Cap"
+description = "Unified testing harness for Vexy Screensese"
 
 [lints]
 workspace = true

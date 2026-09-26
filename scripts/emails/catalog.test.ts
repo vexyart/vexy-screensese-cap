@@ -78,8 +78,8 @@ describe("Loops content comparison", () => {
 	const content = emailContent(freeWelcome, ids);
 	test("accepts editor formatting while retaining semantic whitespace", () => {
 		expect(
-			normalizeLmx('<Button align="left" href="https://cap.so">Go</Button>'),
-		).toBe(normalizeLmx('<Button href="https://cap.so">Go</Button>'));
+			normalizeLmx('<Button align="left" href="https://screensese.vexy.dev">Go</Button>'),
+		).toBe(normalizeLmx('<Button href="https://screensese.vexy.dev">Go</Button>'));
 		expect(
 			normalizeLmx("<Paragraph><Strong>A</Strong> B</Paragraph>"),
 		).not.toBe(normalizeLmx("<Paragraph><Strong>A</Strong>B</Paragraph>"));
@@ -99,7 +99,7 @@ describe("Loops content comparison", () => {
 	test("detects added content, changed links, styling and component overrides", () => {
 		for (const lmx of [
 			`${content.lmx}<Paragraph>Unexpected promotion</Paragraph>`,
-			content.lmx.replace("https://cap.so/download", "https://example.com"),
+			content.lmx.replace("https://screensese.vexy.dev/download", "https://example.com"),
 			content.lmx.replace("<Paragraph ", '<Paragraph textColor="#ff0000" '),
 			content.lmx.replace(
 				'<Component componentId="header" />',

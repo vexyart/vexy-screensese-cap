@@ -25,7 +25,7 @@ export const DEFAULTS = {
 	stopTimeoutSeconds: 10,
 	storePath:
 		process.env.CAP_STORE_PATH ||
-		`${process.env.HOME}/Library/Application Support/so.cap.desktop.dev/store`,
+		`${process.env.HOME}/Library/Application Support/dev.vexy.screensese.dev/store`,
 	settleSeconds: 120,
 	trailingSamples: 3,
 };
@@ -153,7 +153,7 @@ export function discoverTrackedProcesses(
 
 	if (!capMain) {
 		throw new Error(
-			`No running Cap process found for ${options.appCommandPrefix}`,
+			`No running Vexy Screensese process found for ${options.appCommandPrefix}`,
 		);
 	}
 

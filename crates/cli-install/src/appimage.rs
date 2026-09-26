@@ -102,7 +102,7 @@ pub fn dispatch_cli() -> Result<(), String> {
         return Ok(());
     }
     if current_path().is_none() {
-        return Err("The --cap-cli launcher is only available inside a Cap AppImage".into());
+        return Err("The --cap-cli launcher is only available inside a Vexy Screensese AppImage".into());
     }
     let executable = std::env::current_exe().map_err(|error| error.to_string())?;
     let directory = executable
@@ -112,7 +112,7 @@ pub fn dispatch_cli() -> Result<(), String> {
     let error = cli_command(&directory.join("cap-cli"), original_directory.as_deref())?
         .args(arguments)
         .exec();
-    Err(format!("Could not launch the bundled Cap CLI: {error}"))
+    Err(format!("Could not launch the bundled Vexy Screensese CLI: {error}"))
 }
 
 #[cfg(test)]
@@ -165,7 +165,7 @@ mod tests {
 
         let _process_guard = PROCESS_TEST_LOCK.lock().unwrap();
         let directory = tempfile::tempdir().unwrap();
-        let image = directory.path().join("Cap's portable.AppImage");
+        let image = directory.path().join("Vexy Screensese's portable.AppImage");
         let shim = directory.path().join("cap");
         fs::write(&image, b"#!/bin/sh\nprintf '%s\\n' \"$@\"\nexit 23\n").unwrap();
         fs::set_permissions(&image, fs::Permissions::from_mode(0o755)).unwrap();

@@ -88,16 +88,16 @@ fn target_for(format: PackageFormat, arch: &str) -> Result<String, String> {
         PackageFormat::Deb => "deb",
         PackageFormat::AppImage => "appimage",
         PackageFormat::Rpm => {
-            return Err("Update Cap through your RPM package manager or install the latest RPM from cap.so/download.".into());
+            return Err("Update Vexy Screensese through your RPM package manager or install the latest RPM from screensese.vexy.dev/download.".into());
         }
         PackageFormat::Arch => {
-            return Err("Update Cap through your Arch package manager or install the latest Arch package from cap.so/download.".into());
+            return Err("Update Vexy Screensese through your Arch package manager or install the latest Arch package from screensese.vexy.dev/download.".into());
         }
         PackageFormat::ExtractedAppImage => {
-            return Err("Launch the original Cap AppImage to use automatic updates. An extracted AppImage cannot update itself.".into());
+            return Err("Launch the original Vexy Screensese AppImage to use automatic updates. An extracted AppImage cannot update itself.".into());
         }
         PackageFormat::Unknown => {
-            return Err("Automatic updates are unavailable for this Cap installation. Update it through your package manager or cap.so/download.".into());
+            return Err("Automatic updates are unavailable for this Vexy Screensese installation. Update it through your package manager or screensese.vexy.dev/download.".into());
         }
     };
     Ok(format!("linux-{arch}-{suffix}"))
@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn appimage_updates_require_the_current_executable_inside_its_appdir() {
         let root = std::env::temp_dir().join("cap-linux-package-test");
-        let image = root.join("Cap.AppImage");
+        let image = root.join("Vexy Screensese.AppImage");
         let directory = root.join(".mount_cap");
         let format = package_format(
             &directory.join("usr/bin/Cap"),

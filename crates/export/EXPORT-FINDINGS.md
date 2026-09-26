@@ -1,4 +1,4 @@
-# Cap Export Performance Findings
+# Vexy Screensese Export Performance Findings
 
 > **SELF-HEALING DOCUMENT**: This file is designed to maintain complete context for export performance work. After any work session, UPDATE this file with your findings before ending.
 
@@ -40,7 +40,7 @@
 
 | Exporter | Median Time | Median CPU | Median RSS | Status |
 |----------|-------------|------------|------------|--------|
-| Current Cap source | 6.950s | 27.4% | 271.6 MB | PASS |
+| Current Vexy Screensese source | 6.950s | 27.4% | 271.6 MB | PASS |
 | Optimized Electron source | 6.958s | 28.4% | 278.8 MB | PASS |
 
 The current and Electron exporters produce byte-identical 21,878,792-byte outputs. The desktop shell is not in the export process: both measurements invoke the release `cap` CLI directly against the same project. The earlier 6.93s / 40.5% result labelled GPUI used an older Tauri `cap-cli` binary and was not a GPUI export measurement.
@@ -165,7 +165,7 @@ total_size = bytes_per_frame * total_frames
 
 ### Session 2026-02-16 (Real-World Calibration)
 
-**Goal**: Run benchmarks against real Cap recording and calibrate estimation algorithm
+**Goal**: Run benchmarks against real Vexy Screensese recording and calibrate estimation algorithm
 
 **What was done**:
 1. Ran full MP4 benchmark against real 71s recording (2 segments, camera, mic, system audio, zoom segments)
@@ -273,16 +273,16 @@ total_size = bytes_per_frame * total_frames
 1. Traced the GPUI benchmark harness and found that it invoked the Tauri benchmark bundle's `cap-cli`; the GPUI Export button is currently disabled.
 2. Ran four measured interleaved release trials per exporter after one warm-up, using the same 29.95s project, 1920x1080 resolution, 60 fps and Social quality.
 3. Compared the exporter and encoder source trees and confirmed that the reported CPU gap came from a pre-optimization rendering/decoder build.
-4. Built the current Cap CLI, which includes the retained-IOSurface decoder path, and repeated the interleaved comparison against Electron.
+4. Built the current Vexy Screensese CLI, which includes the retained-IOSurface decoder path, and repeated the interleaved comparison against Electron.
 
 **Changes Made**:
 - None to the exporter. The necessary decoder optimization was already present in the current source.
 - Corrected the benchmark graphic to use the verified current results.
 
 **Benchmark Results**:
-- Current Cap: 6.950s median, 27.4% median CPU, 271.6 MB median average RSS.
+- Current Vexy Screensese: 6.950s median, 27.4% median CPU, 271.6 MB median average RSS.
 - Electron: 6.958s median, 28.4% median CPU, 278.8 MB median average RSS.
-- Current Cap is 0.1% faster, uses 3.3% less CPU and 2.6% less memory in this workload.
+- Current Vexy Screensese is 0.1% faster, uses 3.3% less CPU and 2.6% less memory in this workload.
 - All eight measured exports completed with 1,797 frames and byte-identical outputs.
 
 **Estimation Accuracy**:

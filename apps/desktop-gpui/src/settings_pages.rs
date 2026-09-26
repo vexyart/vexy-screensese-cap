@@ -101,7 +101,7 @@ enum DiagnosticStatus {
     Error(String),
 }
 
-/// The finished report, kept whole so "Send to Cap" never re-collects it.
+/// The finished report, kept whole so "Send to Vexy Screensese" never re-collects it.
 #[derive(Debug, Clone)]
 struct DiagnosticPayload {
     report_json: String,
@@ -111,7 +111,7 @@ struct DiagnosticPayload {
 /// Which of the two upload buttons a result belongs to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum UploadTarget {
-    /// "Send to Cap" on a finished diagnostic: log + diagnostics + report.
+    /// "Send to Vexy Screensese" on a finished diagnostic: log + diagnostics + report.
     Diagnostic,
     /// "Upload Logs" under Debug Information: log + diagnostics only.
     Logs,
@@ -370,7 +370,7 @@ impl PagesState {
         });
         let feedback_input = cx.new(|cx| {
             let mut input = ui::TextInputState::multi_line(window, cx);
-            input.set_placeholder("Tell us what you think about Cap...");
+            input.set_placeholder("Tell us what you think about Vexy Screensese...");
             input
         });
         let license_input = cx.new(|cx| {
@@ -1155,7 +1155,7 @@ impl SettingsWindow {
         vec![
             self.section(
                 "Shortcuts",
-                Some("Configure system-wide keyboard shortcuts to control Cap."),
+                Some("Configure system-wide keyboard shortcuts to control Vexy Screensese."),
                 None,
                 vec![card.into_any_element()],
             )
@@ -1399,7 +1399,7 @@ impl SettingsWindow {
             self.section(
                 "Command Line",
                 Some(
-                    "Install the Cap command for terminals, agents, scripts, and local automation.",
+                    "Install the Vexy Screensese command for terminals, agents, scripts, and local automation.",
                 ),
                 None,
                 vec![self.card(true).child(body).into_any_element()],
@@ -1464,7 +1464,7 @@ impl SettingsWindow {
                             .line_height(px(16.))
                             .text_color(theme.settings_muted())
                             .child("The desktop app installs a local\u{a0}")
-                            .child(code_span("cap".into()).text_size(px(12.)))
+                            .child(code_span("screensese".into()).text_size(px(12.)))
                             .child("\u{a0}command that points back to the bundled CLI."),
                     ),
             )
@@ -1924,7 +1924,7 @@ const CLASSIC_WAIT_TIMEOUT: Duration = Duration::from_secs(10 * 60);
 /// One line at a time, fading between them, underneath the countdown rather
 /// than ahead of it: the numeral is on screen from the first frame.
 const SWITCH_SENTENCES: &[&str] = &[
-    "Switching back to the classic Cap app.",
+    "Switching back to the classic Vexy Screensese app.",
     "Your recordings and settings stay exactly where they are.",
 ];
 const SWITCH_SENTENCE_MS: u64 = 2000;
@@ -1960,9 +1960,9 @@ fn takeover_frame(elapsed_ms: f32) -> (usize, f32, u32) {
 const CLASSIC_APP_FALLBACK: &str = "/Applications/Cap.app";
 
 #[cfg(windows)]
-const CLASSIC_EXECUTABLE_NAME: &str = "Cap.exe";
+const CLASSIC_EXECUTABLE_NAME: &str = "Vexy Screensese.exe";
 #[cfg(not(windows))]
-const CLASSIC_EXECUTABLE_NAME: &str = "Cap";
+const CLASSIC_EXECUTABLE_NAME: &str = "Vexy Screensese";
 
 /// What "the classic app" means for this process -- decided from where its
 /// binary lives, so dev sessions reopen the dev app and installed ones the
@@ -2027,8 +2027,8 @@ pub(crate) fn simulate_update_handoff(cx: &mut gpui::App) {
     cx.spawn(async move |cx| {
         crate::platform::activate_app();
         if crate::platform::confirm_dialog(
-            "Update Cap",
-            "Version 99.0.0 of Cap is available. Would you like to install it?",
+            "Update Vexy Screensese",
+            "Version 99.0.0 of Vexy Screensese is available. Would you like to install it?",
             "Update",
             "Ignore",
             false,
@@ -2045,12 +2045,12 @@ fn begin_update_handoff(cx: &mut gpui::App, request_handoff: fn() -> std::io::Re
     }
 
     let Some(target) = classic_target() else {
-        cx.open_url("https://cap.so/download");
+        cx.open_url("https://screensese.vexy.dev/download");
         return;
     };
 
     if matches!(target, ClassicTarget::DevSupervisor) && !cfg!(debug_assertions) {
-        cx.open_url("https://cap.so/download");
+        cx.open_url("https://screensese.vexy.dev/download");
         return;
     }
 
@@ -2059,7 +2059,7 @@ fn begin_update_handoff(cx: &mut gpui::App, request_handoff: fn() -> std::io::Re
     }
     if let Err(error) = crate::app_windows::flush_pending_editor_saves(cx) {
         cx.spawn(async move |_| {
-            crate::platform::alert_dialog("Cap is still open", &error);
+            crate::platform::alert_dialog("Vexy Screensese is still open", &error);
         })
         .detach();
         return;
@@ -2067,7 +2067,7 @@ fn begin_update_handoff(cx: &mut gpui::App, request_handoff: fn() -> std::io::Re
 
     if let Err(error) = request_handoff() {
         tracing::error!("couldn't request the Tauri updater: {error}");
-        cx.open_url("https://cap.so/download");
+        cx.open_url("https://screensese.vexy.dev/download");
         return;
     }
 
@@ -2093,7 +2093,7 @@ fn begin_update_handoff(cx: &mut gpui::App, request_handoff: fn() -> std::io::Re
                         .await;
 
                     if !store::classic_pending_path().exists() {
-                        tracing::info!("the Tauri updater is ready; quitting Cap GPUI");
+                        tracing::info!("the Tauri updater is ready; quitting Vexy Screensese GPUI");
                         cx.update(quit_after_flushing_editors);
                         return;
                     }
@@ -2110,7 +2110,7 @@ fn begin_update_handoff(cx: &mut gpui::App, request_handoff: fn() -> std::io::Re
         (Err(error), _) => {
             store::clear_update_handoff();
             tracing::error!("couldn't open the Tauri updater: {error}");
-            cx.open_url("https://cap.so/download");
+            cx.open_url("https://screensese.vexy.dev/download");
         }
     }
 }
@@ -2125,7 +2125,7 @@ fn update_handoff_blocked(cx: &mut gpui::App) -> bool {
     );
     cx.spawn(async move |_| {
         crate::platform::alert_dialog(
-            "Cap is busy",
+            "Vexy Screensese is busy",
             "Finish your recording, export, upload, import, or transcription task before checking for updates.",
         );
     })
@@ -2228,9 +2228,9 @@ impl SettingsWindow {
         // startup.
         let checked = !matches!(self.pages.switch_back, Some(SwitchBack::Running(_)));
         self.setting_row(
-            "Cap GPUI",
+            "Vexy Screensese GPUI",
             Some(
-                "You are using the native version of Cap. Turning this off closes it and reopens \
+                "You are using the native version of Vexy Screensese. Turning this off closes it and reopens \
                  the classic app. Your recordings and settings are shared.",
             ),
             self.toggle("enable-gpui-app", checked, cx, |this, cx| {
@@ -2297,7 +2297,7 @@ impl SettingsWindow {
                             .font_weight(FontWeight::SEMIBOLD)
                             .text_center()
                             .text_color(white)
-                            .child("Opening the classic Cap app"),
+                            .child("Opening the classic Vexy Screensese app"),
                     )
                     .child(
                         div()
@@ -2305,7 +2305,7 @@ impl SettingsWindow {
                             .text_size(px(14.))
                             .text_center()
                             .text_color(gpui::hsla(0., 0., 1., 0.7))
-                            .child("This window will close when the classic Cap app is ready."),
+                            .child("This window will close when the classic Vexy Screensese app is ready."),
                     );
             }
             SwitchBack::Failed(error) => {
@@ -2415,7 +2415,7 @@ impl SettingsWindow {
 
         let Some(target) = classic_target() else {
             self.pages.switch_back = Some(SwitchBack::Failed(
-                "Couldn't find the Cap app to switch back to.".to_string(),
+                "Couldn't find the Vexy Screensese app to switch back to.".to_string(),
             ));
             cx.notify();
             return;
@@ -2432,7 +2432,7 @@ impl SettingsWindow {
 
         if !store::set_store_setting(GENERAL_SETTINGS, "enableGpuiApp", Value::Bool(false)) {
             self.pages.switch_back = Some(SwitchBack::Failed(
-                "Couldn't save your app preference. Cap is still open.".to_string(),
+                "Couldn't save your app preference. Vexy Screensese is still open.".to_string(),
             ));
             cx.notify();
             return;
@@ -2461,7 +2461,7 @@ impl SettingsWindow {
                     }
                 })
                 .await;
-            let mut failure = result.err().map(|error| format!("Couldn't open Cap: {error}"));
+            let mut failure = result.err().map(|error| format!("Couldn't open Vexy Screensese: {error}"));
             let started = std::time::Instant::now();
             while failure.is_none() {
                 match store::classic_pending_path().try_exists() {
@@ -2472,7 +2472,7 @@ impl SettingsWindow {
                     }
                     Ok(true) => {}
                     Err(error) => {
-                        failure = Some(format!("Couldn't check whether Cap opened: {error}"));
+                        failure = Some(format!("Couldn't check whether Vexy Screensese opened: {error}"));
                         break;
                     }
                 }
@@ -2481,7 +2481,7 @@ impl SettingsWindow {
                         "The classic app hasn't opened. Check the dev terminal for build errors, then try again."
                             .to_string()
                     } else {
-                        "The classic app hasn't opened. Cap is still here; please try again."
+                        "The classic app hasn't opened. Vexy Screensese is still here; please try again."
                             .to_string()
                     });
                     break;
@@ -2490,7 +2490,7 @@ impl SettingsWindow {
                     .timer(Duration::from_millis(250))
                     .await;
             }
-            let message = failure.unwrap_or_else(|| "Couldn't open Cap.".to_string());
+            let message = failure.unwrap_or_else(|| "Couldn't open Vexy Screensese.".to_string());
             tracing::error!("{message}");
             store::clear_classic_pending();
             store::set_store_setting(GENERAL_SETTINGS, "enableGpuiApp", Value::Bool(true));
@@ -2509,7 +2509,7 @@ fn classic_launch_command(target: &ClassicTarget) -> Option<std::process::Comman
     match target {
         ClassicTarget::Bundle(bundle) => {
             let mut command = std::process::Command::new("/usr/bin/open");
-            // GPUI shares Cap's bundle identity, so a normal open can reactivate GPUI.
+            // GPUI shares Vexy Screensese's bundle identity, so a normal open can reactivate GPUI.
             command.arg("-n").arg(bundle);
             Some(command)
         }
@@ -2526,7 +2526,7 @@ fn launch_classic(target: &ClassicTarget) -> std::io::Result<()> {
         let output = command.output()?;
         if !output.status.success() {
             return Err(std::io::Error::other(format!(
-                "Cap launcher failed ({}): {}",
+                "Vexy Screensese launcher failed ({}): {}",
                 output.status,
                 String::from_utf8_lossy(&output.stderr).trim()
             )));
@@ -2576,7 +2576,7 @@ impl SettingsWindow {
         let Some(token) = auth.token else {
             // `protectedHeaders()`'s throw.
             self.pages.feedback = FeedbackStatus::Error(
-                "Please sign in to continue. Alternatively, email hello@cap.so or join our \
+                "Please sign in to continue. Alternatively, email hello@screensese.vexy.dev or join our \
                  Discord at cap.link/discord"
                     .to_string(),
             );
@@ -2655,7 +2655,7 @@ impl SettingsWindow {
         // A stray click costs a couple of minutes of hijacked screen and loud
         // beeps, so it is confirmed the way the Tauri app confirms it.
         let message = format!(
-            "Cap will take over your screen with a flashing pattern and play loud beeps for \
+            "Vexy Screensese will take over your screen with a flashing pattern and play loud beeps for \
              about {} seconds per pipeline. Take your headphones off, leave the volume \
              audible, and leave the machine alone until it finishes.",
             diagnostics::DEFAULT_DURATION_SECS
@@ -2730,7 +2730,7 @@ impl SettingsWindow {
                         None => (
                             None,
                             Some(
-                                "The Cap command-line tool was not found next to this build, so \
+                                "The Vexy Screensese command-line tool was not found next to this build, so \
                                  the sync test could not run."
                                     .to_string(),
                             ),
@@ -2975,7 +2975,7 @@ impl SettingsWindow {
                     .text_color(theme.settings_muted())
                     .child(
                         "A fullscreen window flashes black and white while 1kHz beeps play \
-                         through your speakers, and Cap records it and measures how far the \
+                         through your speakers, and Vexy Screensese records it and measures how far the \
                          picture and the sound have drifted apart. Leave the machine alone \
                          while it runs. Both modes together take a couple of minutes.",
                     ),
@@ -3049,7 +3049,7 @@ impl SettingsWindow {
                             .text_size(px(11.))
                             .text_color(theme.settings_muted())
                             .child(
-                                "The Cap command-line tool was not found next to this build, so \
+                                "The Vexy Screensese command-line tool was not found next to this build, so \
                                  the report will cover your environment only.",
                             ),
                     );
@@ -3117,7 +3117,7 @@ impl SettingsWindow {
                     .label(if self.pages.diagnostic_upload == UploadStatus::Pending {
                         "Sending..."
                     } else {
-                        "Send to Cap"
+                        "Send to Vexy Screensese"
                     })
                     .disabled_settings(
                         &theme,
@@ -3441,7 +3441,7 @@ impl SettingsWindow {
             self.section(
                 "Feedback",
                 Some(
-                    "Help us improve Cap by submitting feedback or reporting bugs. We'll get \
+                    "Help us improve Vexy Screensese by submitting feedback or reporting bugs. We'll get \
                      right on it.",
                 ),
                 None,
@@ -3451,7 +3451,7 @@ impl SettingsWindow {
             self.section(
                 "Join the Community",
                 Some(
-                    "Have questions, want to share ideas, or just hang out? Join the Cap \
+                    "Have questions, want to share ideas, or just hang out? Join the Vexy Screensese \
                      Discord community.",
                 ),
                 None,
@@ -3473,7 +3473,7 @@ impl SettingsWindow {
             self.section(
                 "Debug Information",
                 Some(
-                    "Upload your logs to help us diagnose issues with Cap. No personal \
+                    "Upload your logs to help us diagnose issues with Vexy Screensese. No personal \
                      information is included.",
                 ),
                 None,
@@ -3710,7 +3710,7 @@ fn markdown_paragraphs(content: &str) -> Vec<MarkdownParagraph> {
 // ---------------------------------------------------------------------------
 
 /// `licenseApiClient`'s fixed base (`utils/web-api.ts:54-57`).
-const LICENSE_API_BASE: &str = "https://l.cap.so/api";
+const LICENSE_API_BASE: &str = "https://screensese.vexy.dev/api";
 
 impl SettingsWindow {
     /// `activateCommercialLicense`: key and instance id go as headers, and a
@@ -3787,22 +3787,22 @@ impl SettingsWindow {
         let license = store::commercial_license();
         let (name, description) = if pro {
             (
-                "Cap Pro",
+                "Vexy Screensese Pro",
                 "Your account includes cloud sharing, Pro features and a desktop license for commercial use.",
             )
         } else if license.is_some() {
             (
                 "Desktop License",
-                "Your desktop license covers commercial recording and editing. Cap Pro adds cloud sharing and collaboration features.",
+                "Your desktop license covers commercial recording and editing. Vexy Screensese Pro adds cloud sharing and collaboration features.",
             )
         } else {
             (
-                "Cap Free",
+                "Vexy Screensese Free",
                 "Record and edit locally for personal use. Choose a paid plan for commercial use or more cloud features.",
             )
         };
         let mut content = vec![
-            self.section("Plan & license", Some("Your Cap plan and desktop license, in one place."), None, vec![]).into_any_element(),
+            self.section("Plan & license", Some("Your Vexy Screensese plan and desktop license, in one place."), None, vec![]).into_any_element(),
             self.section("Your plan", None, None, vec![self.card(true).child(
                 div().flex().flex_col().gap(px(8.))
                     .child(div().text_size(px(18.)).font_weight(FontWeight::SEMIBOLD).child(name))
@@ -3814,14 +3814,14 @@ impl SettingsWindow {
                             self.plan_refresh_pending, cx, |this, window, cx| this.refresh_plan(window, cx),
                         )).when(self.plan_refresh_failed, |this| this.child(div().text_size(px(12.)).text_color(theme.settings_muted()).child("Couldn't refresh your plan. Please try again.")))
                     ))
-                    .when(!auth.signed_in(), |this| this.child(div().text_size(px(12.)).line_height(px(18.)).text_color(theme.settings_muted()).child("Already have Cap Pro? Sign in with your account from the sidebar.")))
+                    .when(!auth.signed_in(), |this| this.child(div().text_size(px(12.)).line_height(px(18.)).text_color(theme.settings_muted()).child("Already have Vexy Screensese Pro? Sign in with your account from the sidebar.")))
             ).into_any_element()]).into_any_element(),
             self.section("Explore plans", Some("Compare current pricing and everything included on our website."), None, vec![self.card(true).child(
                 div().flex().flex_col().items_start().gap(px(12.))
                     .child(div().text_size(px(12.)).line_height(px(18.)).child("Desktop License · Commercial use of the desktop recorder and editor."))
-                    .child(div().text_size(px(12.)).line_height(px(18.)).child("Cap Pro · A desktop license, plus cloud sharing, AI features and collaboration."))
+                    .child(div().text_size(px(12.)).line_height(px(18.)).child("Vexy Screensese Pro · A desktop license, plus cloud sharing, AI features and collaboration."))
                     .child(ui::Button::settings(&theme, "license-pricing", ui::ButtonVariant::Dark, ui::ButtonSize::Sm).label("View plans & pricing ↗").on_click(|_, _, cx| cx.open_url(crate::auth::PRICING_URL)))
-                    .child(div().text_size(px(12.)).text_color(theme.settings_muted()).child("Opens cap.so/pricing in your browser."))
+                    .child(div().text_size(px(12.)).text_color(theme.settings_muted()).child("Opens screensese.vexy.dev/pricing in your browser."))
             ).into_any_element()]).into_any_element(),
         ];
         if !pro {
@@ -4589,8 +4589,8 @@ impl SettingsWindow {
             (
                 "Google Drive",
                 "icons/google-drive.svg",
-                "Connect Google Drive for new shareable link uploads. Cap stores new videos in \
-                 a private Cap folder in your Drive and continues serving them through Cap \
+                "Connect Google Drive for new shareable link uploads. Vexy Screensese stores new videos in \
+                 a private Vexy Screensese folder in your Drive and continues serving them through Vexy Screensese \
                  after normal access checks.",
                 IntegrationsView::GoogleDrive,
             ),
@@ -4686,7 +4686,7 @@ impl SettingsWindow {
             self.section(
                 "Integrations",
                 Some(
-                    "Configure integrations to extend Cap's functionality and connect with \
+                    "Configure integrations to extend Vexy Screensese's functionality and connect with \
                      third-party services.",
                 ),
                 None,
@@ -4742,7 +4742,7 @@ impl SettingsWindow {
                     .line_height(px(18.))
                     .text_color(theme.settings_muted())
                     .child(
-                        "Please sign in to continue. Alternatively, email hello@cap.so or join \
+                        "Please sign in to continue. Alternatively, email hello@screensese.vexy.dev or join \
                          our Discord at cap.link/discord",
                     ),
             )
@@ -4837,7 +4837,7 @@ impl SettingsWindow {
                     .text_color(theme.settings_muted())
                     .child(
                         "It should take under 10 minutes to set up and connect your storage \
-                         bucket to Cap. View the\u{a0}",
+                         bucket to Vexy Screensese. View the\u{a0}",
                     )
                     .child(
                         div()
@@ -4846,7 +4846,7 @@ impl SettingsWindow {
                             .underline()
                             .cursor_pointer()
                             .child("Storage Config Guide")
-                            .on_click(|_, _, cx| cx.open_url("https://cap.so/docs/s3-config")),
+                            .on_click(|_, _, cx| cx.open_url("https://screensese.vexy.dev/docs/s3-config")),
                     )
                     .child("\u{a0}to get started."),
             );
@@ -4933,8 +4933,8 @@ impl SettingsWindow {
                 self.section(
                     "Connection",
                     Some(
-                        "Google Drive stores new uploads in a private Cap folder in your Drive. \
-                         Existing Cap-hosted and S3 videos keep using their current storage.",
+                        "Google Drive stores new uploads in a private Vexy Screensese folder in your Drive. \
+                         Existing Vexy Screensese-hosted and S3 videos keep using their current storage.",
                     ),
                     None,
                     vec![self.render_sign_in_required()],
@@ -5096,8 +5096,8 @@ impl SettingsWindow {
             self.section(
                 "Connection",
                 Some(
-                    "Google Drive stores new uploads in a private Cap folder in your Drive. \
-                     Existing Cap-hosted and S3 videos keep using their current storage.",
+                    "Google Drive stores new uploads in a private Vexy Screensese folder in your Drive. \
+                     Existing Vexy Screensese-hosted and S3 videos keep using their current storage.",
                 ),
                 None,
                 vec![self.card(true).child(card).into_any_element()],
@@ -5557,7 +5557,7 @@ fn default_action(kind: ActionType) -> Action {
         },
         ActionType::RecognizeTextToClipboard => Action::RecognizeTextToClipboard,
         ActionType::Notify => Action::Notify {
-            title_template: "Cap".to_string(),
+            title_template: "Vexy Screensese".to_string(),
             body_template: String::new(),
         },
         ActionType::OpenEditor => Action::OpenEditor,
@@ -5765,7 +5765,7 @@ const TEMPLATES: [Template; 8] = [
     Template {
         id: "ocr-screenshot",
         name: "Pull the text out of screenshots",
-        description: "Cap reads the text in your screenshot and copies it for you.",
+        description: "Vexy Screensese reads the text in your screenshot and copies it for you.",
         icon: "icons/scan-text.svg",
         build: || {
             template_rule(
@@ -5837,7 +5837,7 @@ const TEMPLATES: [Template; 8] = [
                 "Ping me when an upload is ready",
                 Trigger::UploadCompleted,
                 vec![Action::Notify {
-                    title_template: "Cap".to_string(),
+                    title_template: "Vexy Screensese".to_string(),
                     body_template: "Your recording is ready to share.".to_string(),
                 }],
             )
@@ -6347,7 +6347,7 @@ impl SettingsWindow {
             self.section(
                 "Automations",
                 Some(
-                    "Rules are shared with classic Cap and the Cap CLI. Experimental GPUI \
+                    "Rules are shared with classic Vexy Screensese and the Vexy Screensese CLI. Experimental GPUI \
                      saves these rules but does not run automations.",
                 ),
                 None,
@@ -6936,7 +6936,7 @@ impl SettingsWindow {
                         .line_height(px(18.))
                         .text_color(Hsla::from(theme.amber_11))
                         .child(
-                            "In classic Cap or the Cap CLI, this automation runs commands or sends \
+                            "In classic Vexy Screensese or the Vexy Screensese CLI, this automation runs commands or sends \
                              network requests with your permissions. Only use values you trust.",
                         ),
                 )
@@ -6950,7 +6950,7 @@ impl SettingsWindow {
                         .text_color(Hsla::from(theme.amber_11))
                         .child(
                             "Compatibility checked: this automation cannot run in Experimental \
-                             GPUI. Saved rules remain available to classic Cap and the Cap CLI. \
+                             GPUI. Saved rules remain available to classic Vexy Screensese and the Vexy Screensese CLI. \
                              No actions were run.",
                         ),
                 )
@@ -7780,7 +7780,7 @@ mod cli_install {
         let cap_bin = home.join(CAP_DIR_NAME).join(BIN_DIR_NAME);
         let local_bin = home.join(".local/bin");
 
-        // Prefer whichever candidate already holds a Cap-managed shim, so
+        // Prefer whichever candidate already holds a Vexy Screensese-managed shim, so
         // status and install agree regardless of the launching PATH.
         if let Ok(target) = target_path() {
             for candidate in [&cap_bin, &local_bin] {
@@ -7808,11 +7808,11 @@ mod cli_install {
 
     fn target_path() -> Result<PathBuf, String> {
         let exe =
-            env::current_exe().map_err(|e| format!("Could not locate Cap executable: {e}"))?;
+            env::current_exe().map_err(|e| format!("Could not locate Vexy Screensese executable: {e}"))?;
         let exe = resolve_path_for_target_lookup(exe);
         let dir = exe
             .parent()
-            .ok_or_else(|| "Could not locate Cap executable directory".to_string())?;
+            .ok_or_else(|| "Could not locate Vexy Screensese executable directory".to_string())?;
 
         for candidate in cli_binary_candidates(dir) {
             if candidate.exists() {
@@ -8121,7 +8121,7 @@ mod cli_install {
         let installed = target_exists && shim_points_to(&shim_path, &target_path)?;
         let conflict = if shim_exists && !installed && !shim_is_cap_managed(&shim_path) {
             Some(format!(
-                "{} already exists and is not managed by Cap",
+                "{} already exists and is not managed by Vexy Screensese",
                 display_path(&shim_path)
             ))
         } else if !target_exists {
@@ -8182,11 +8182,11 @@ mod cli_install {
             .map_err(|e| format!("Could not create CLI directory: {e}"))?;
 
         if path_is_present(&shim_path) {
-            // Repoint our own shim and any other Cap-managed one; only refuse
+            // Repoint our own shim and any other Vexy Screensese-managed one; only refuse
             // to clobber a genuinely foreign file.
             if !shim_points_to(&shim_path, &target_path)? && !shim_is_cap_managed(&shim_path) {
                 return Err(format!(
-                    "{} already exists and is not managed by Cap",
+                    "{} already exists and is not managed by Vexy Screensese",
                     display_path(&shim_path)
                 ));
             }
@@ -8321,7 +8321,7 @@ mod cli_install {
             .create(true)
             .append(true)
             .open(profile)
-            .and_then(|mut file| writeln!(file, "\n# Added by Cap\n{line}"))
+            .and_then(|mut file| writeln!(file, "\n# Added by Vexy Screensese\n{line}"))
             .is_ok()
     }
 
@@ -8356,7 +8356,7 @@ mod cli_install {
             fs::create_dir_all(&dir).unwrap();
             let shim = dir.join(SHIM_NAME);
 
-            // A symlink to a cap-cli binary is Cap-managed even when it points
+            // A symlink to a cap-cli binary is Vexy Screensese-managed even when it points
             // at a different install (the target need not exist).
             std::os::unix::fs::symlink("/elsewhere/Cap.app/Contents/MacOS/cap-cli", &shim).unwrap();
             assert!(shim_is_cap_managed(&shim));
@@ -8658,8 +8658,8 @@ mod tests {
     #[test]
     fn markdown_reduces_to_clean_paragraphs() {
         let paragraphs = markdown_paragraphs(
-            "## What's new\n\nWe **shipped** a thing, see [the docs](https://cap.so/docs).\n\n\
-             ![screenshot](https://cap.so/img.png)\n\nAnd `another` line.",
+            "## What's new\n\nWe **shipped** a thing, see [the docs](https://screensese.vexy.dev/docs).\n\n\
+             ![screenshot](https://screensese.vexy.dev/img.png)\n\nAnd `another` line.",
         );
         assert_eq!(paragraphs.len(), 3);
         assert!(paragraphs[0].heading);

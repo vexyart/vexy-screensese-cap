@@ -283,6 +283,15 @@ async updateProjectConfigInMemory(config: ProjectConfiguration, frameNumber: num
 async generateZoomSegmentsFromClicks() : Promise<ZoomSegment[]> {
     return await TAURI_INVOKE("generate_zoom_segments_from_clicks");
 },
+async generateVexyZoomSegments(style: string) : Promise<ZoomSegment[]> {
+    return await TAURI_INVOKE("generate_vexy_zoom_segments", { style });
+},
+async vexyExporter(kind: string, output: string | null) : Promise<string> {
+    return await TAURI_INVOKE("vexy_exporter", { kind, output });
+},
+async vexyExporterCancel() : Promise<boolean> {
+    return await TAURI_INVOKE("vexy_exporter_cancel");
+},
 async generateKeyboardSegments(groupingThresholdMs: number, lingerDurationMs: number, showModifiers: boolean, showSpecialKeys: boolean) : Promise<KeyboardTrackSegment[]> {
     return await TAURI_INVOKE("generate_keyboard_segments", { groupingThresholdMs, lingerDurationMs, showModifiers, showSpecialKeys });
 },

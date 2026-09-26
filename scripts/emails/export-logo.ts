@@ -9,7 +9,7 @@ const markup = renderToStaticMarkup(
 	createElement(Logo, { viewBoxDimensions: "4 4 97.21 32" }),
 );
 const svg = markup.match(/<svg[\s\S]*<\/svg>/)?.[0];
-if (!svg) throw new Error("Cap logo did not render an SVG");
+if (!svg) throw new Error("Vexy Screensese logo did not render an SVG");
 const backed = svg
 	.replace("<svg ", '<svg width="486" height="160" ')
 	.replace(
@@ -23,4 +23,4 @@ await writeFile(
 		.png()
 		.toBuffer(),
 );
-console.log(`Rendered the canonical Cap logo to ${logo.file}`);
+console.log(`Rendered the canonical Vexy Screensese logo to ${logo.file}`);

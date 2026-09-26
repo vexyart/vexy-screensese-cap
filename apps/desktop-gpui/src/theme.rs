@@ -385,7 +385,7 @@ pub struct Theme {
     /// Radix.
     pub red_11: Rgba,
 
-    /// The settings page's one non-gray, non-blue accent: the "recommended Cap
+    /// The settings page's one non-gray, non-blue accent: the "recommended Vexy Screensese
     /// windows are not excluded" warning is `border-amber-6 bg-amber-3/30
     /// text-amber-11`. Stock Radix -- `theme.css` overrides no amber step.
     pub amber_3: Rgba,

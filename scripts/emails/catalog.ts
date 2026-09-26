@@ -199,7 +199,7 @@ export const catalogExcerpt = (body: string) =>
 
 export const renderCatalog = () => {
 	const lines = [
-		"# Cap email catalogue",
+		"# Vexy Screensese email catalogue",
 		"",
 		"Generated from the email library with `bun run emails:catalog`. Edit the source files, then regenerate. [Editing guide](README.md).",
 		"",
@@ -211,14 +211,14 @@ export const renderCatalog = () => {
 		"| --- | --- | --- | --- |",
 		...journeys.map(
 			(journey) =>
-				`| [${cell(journey.name.replace("Cap | ", ""))}](${flowUrl(journey.key)}) | ${journey.audience} | ${flowSteps(
+				`| [${cell(journey.name.replace("Vexy Screensese | ", ""))}](${flowUrl(journey.key)}) | ${journey.audience} | ${flowSteps(
 					journey,
 				)
 					.map((message) => `Day ${message.day}`)
 					.join(", ")} | ${journey.messages.length} |`,
 		),
 		"",
-		"Completed signups reach Loops through Stripe; SSO uses a small direct fallback. Cap supplies targeting through a durable sync queue, without a separate marketing opt-in step. Existing opt-outs and suppressions take precedence. Historical imports stay held; a new accepted invitation can start teammate help only.",
+		"Completed signups reach Loops through Stripe; SSO uses a small direct fallback. Vexy Screensese supplies targeting through a durable sync queue, without a separate marketing opt-in step. Existing opt-outs and suppressions take precedence. Historical imports stay held; a new accepted invitation can start teammate help only.",
 		"",
 		"Journeys require global subscription, capConsent=subscribed, the exact audience, lifecycle enabled and onboarding eligible. capConsent is a legacy migration guard, not a separate consent-capture requirement for new signups. These filters continue to apply downstream. Free/former promotional flows additionally exclude teammates and require promotional eligibility.",
 		"",
@@ -229,7 +229,7 @@ export const renderCatalog = () => {
 	];
 	for (const journey of journeys) {
 		lines.push(
-			`### ${journey.name.replace("Cap | ", "")}`,
+			`### ${journey.name.replace("Vexy Screensese | ", "")}`,
 			"",
 			`Entry: capLifecycleStage changes into ${journey.key}. Re-entry is disabled. Delays below are relative to the previous step; day numbers are cumulative from entry.`,
 			"",
@@ -289,7 +289,7 @@ export const renderCatalog = () => {
 		"| --- | --- | --- | --- |",
 		...campaignTemplates.map(
 			(email) =>
-				`| ${cell(email.name.replace("Cap | ", ""))} | ${email.audience} | ${sourceLink(sourceFor(email), cell(email.subject))} | \`${resourceIds[email.key]}\` |`,
+				`| ${cell(email.name.replace("Vexy Screensese | ", ""))} | ${email.audience} | ${sourceLink(sourceFor(email), cell(email.subject))} | \`${resourceIds[email.key]}\` |`,
 		),
 		"",
 		"## Branding and personalization",
@@ -298,7 +298,7 @@ export const renderCatalog = () => {
 		"",
 		`Sender: ${sender.fromName}; local part \`${sender.fromEmail}\` on the Loops sending domain. Reply-to: ${sender.replyToEmail}.`,
 		"",
-		"The shared header uses the canonical Cap icon and vector wordmark, with white backing for contrast on dark backgrounds. The complete greeting is `capGreeting`, with `Hey,` as its fallback. One compact footer contains the company, address and unsubscribe link.",
+		"The shared header uses the canonical Vexy Screensese icon and vector wordmark, with white backing for contrast on dark backgrounds. The complete greeting is `capGreeting`, with `Hey,` as its fallback. One compact footer contains the company, address and unsubscribe link.",
 		"",
 		"Customer welcome variations come from [customer-copy.ts](customer-copy.ts); eligibility is resolved from account and license state in the profile sync.",
 		"",

@@ -245,7 +245,7 @@ snapshot();
 
 	writeFileSync(
 		path.join(tempDir, "dist/index.html"),
-		`<!doctype html><html><head><meta charset="utf-8"><title>Cap Display Benchmark</title><style>html,body{margin:0;background:#111;color:#eee;font:12px system-ui}canvas{width:960px;height:540px;display:block}</style></head><body><canvas id="canvas"></canvas><pre id="status"></pre><script type="module" src="./entry.mjs"></script></body></html>`,
+		`<!doctype html><html><head><meta charset="utf-8"><title>Vexy Screensese Display Benchmark</title><style>html,body{margin:0;background:#111;color:#eee;font:12px system-ui}canvas{width:960px;height:540px;display:block}</style></head><body><canvas id="canvas"></canvas><pre id="status"></pre><script type="module" src="./entry.mjs"></script></body></html>`,
 	);
 
 	return path.join(tempDir, "dist/index.html");

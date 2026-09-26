@@ -24,7 +24,7 @@ fn default_input_dir() -> PathBuf {
 
 #[derive(Parser)]
 #[command(name = "playback-test-runner")]
-#[command(about = "Run playback validation tests on existing Cap recordings")]
+#[command(about = "Run playback validation tests on existing Vexy Screensese recordings")]
 struct Cli {
     #[command(subcommand)]
     command: Option<Commands>,

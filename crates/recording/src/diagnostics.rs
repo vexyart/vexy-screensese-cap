@@ -337,7 +337,7 @@ fn home_dir() -> Option<PathBuf> {
 }
 
 /// Replaces the user's home directory with `~` anywhere it appears. Reports
-/// are shared with the Cap team, and paths are the main place a real name
+/// are shared with the Vexy Screensese team, and paths are the main place a real name
 /// leaks out of an otherwise anonymous machine description.
 pub fn redact_home_paths(value: &str) -> String {
     let Some(home) = home_dir() else {

@@ -2253,9 +2253,9 @@ export class AgentApiContract extends HttpApi.make("cap-agent-api")
 	.add(AgentManagementHttpApi)
 	.annotateContext(
 		OpenApi.annotations({
-			title: "Cap Agent API",
+			title: "Vexy Screensese Agent API",
 			description:
-				"Stable personal-library API used by Cap CLI and MCP clients",
+				"Stable personal-library API used by Vexy Screensese CLI and MCP clients",
 		}),
 	)
 	.prefix("/api/v1") {}

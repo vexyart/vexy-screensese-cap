@@ -31,7 +31,7 @@ impl LinuxFileDialogError {
         match self {
             Self::Busy => "A file dialog is already open. Finish or cancel it before trying again.".into(),
             Self::BeforeDispatch(error) | Self::NativeResponse(error) => format!("The file dialog could not complete: {error}"),
-            Self::Indeterminate(_) | Self::RestartRequired => "Cap could not confirm that the file dialog closed. Close any remaining file dialog and restart Cap before trying again.".into(),
+            Self::Indeterminate(_) | Self::RestartRequired => "Vexy Screensese could not confirm that the file dialog closed. Close any remaining file dialog and restart Vexy Screensese before trying again.".into(),
         }
     }
 }
@@ -725,7 +725,7 @@ mod mac {
     /// `apps/desktop/src-tauri/src/platform/macos/mod.rs`. The main window
     /// takes the `SystemManaged` path, which is `setStyle:` and nothing else:
     /// the always-active pin (`setState:` / `setActive:` probing) is for the
-    /// *other* Cap windows and is deliberately not reproduced here.
+    /// *other* Vexy Screensese windows and is deliberately not reproduced here.
     const NS_GLASS_EFFECT_VIEW_STYLE_REGULAR: isize = 0;
 
     /// `LIQUID_GLASS_IDENTIFIER`, kept byte-identical to the Tauri app so the
@@ -1195,7 +1195,7 @@ mod mac {
     }
 
     pub fn apply_panel_behavior(window: &Window, behavior: PanelBehavior) {
-        // Every Cap window comes through here right after opening, which makes
+        // Every Vexy Screensese window comes through here right after opening, which makes
         // it the one reliable place to repair the display link (see
         // `install_occlusion_shim`).
         kick_display_link(window);
@@ -1268,7 +1268,7 @@ mod mac {
     const NS_WINDOW_SHARING_READ_ONLY: usize = 1;
 
     /// `window.set_content_protected(..)` -- what `apply_content_protection`
-    /// does to every Cap window whose title `window_capture_excluded` matches,
+    /// does to every Vexy Screensese window whose title `window_capture_excluded` matches,
     /// which for the teleprompter is unconditionally true
     /// (`if window_title == CapWindowId::Teleprompter.title() { return true }`).
     /// Tauri's implementation of `set_content_protected` on macOS is
@@ -1322,12 +1322,12 @@ mod mac {
     ///
     /// The shape matters more than the bytes on macOS 26: the system
     /// re-renders every *bundle* icon onto its standard squircle plate (the
-    /// legacy-icon treatment), which is what the shipping Cap.app's dock tile
+    /// legacy-icon treatment), which is what the shipping Vexy Screensese.app's dock tile
     /// shows -- but a raw `setApplicationIconImage:` bypasses that pipeline,
     /// so the classic `icon.png` renders with its own pre-26 rounded-rect
     /// shape and looks visibly different next to the original. NSWorkspace's
     /// `iconForFile:` hands back the icon *as the system presents it*,
-    /// treatment included, so the installed Cap.app's is used when it exists
+    /// treatment included, so the installed Vexy Screensese.app's is used when it exists
     /// and the raw asset only as a fallback. A future .app bundle with its
     /// own (Icon Composer) icon supersedes all of this.
     pub fn set_dock_icon(fallback_png: &[u8]) {
@@ -2637,7 +2637,7 @@ mod file_dialog_tests {
         assert!(
             LinuxFileDialogError::RestartRequired
                 .message()
-                .contains("restart Cap")
+                .contains("restart Vexy Screensese")
         );
     }
 

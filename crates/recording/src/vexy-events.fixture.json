@@ -1,0 +1,1 @@
+{"version":1,"source":"tap","text":[{"t":16.0,"s":"hi"}],"scroll":[{"t":16.0,"dx":1.0,"dy":-5.0}],"caret":[{"t":0.0,"x":100.0,"y":10.0,"w":1.0,"h":16.0,"px":5.0,"py":6.0,"app":"Terminal","kind":"caret"},{"t":600.0,"x":900.0,"y":10.0,"w":300.0,"h":40.0,"px":1205.0,"py":6.0,"app":"Safari","kind":"field"}],"private":[{"from":20.0,"to":40.0},{"from":50.0,"to":null}]}

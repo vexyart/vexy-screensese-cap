@@ -65,7 +65,7 @@ use crate::bounds::{
 // or window, since there's no simple API that accounts for each monitor having different DPI.
 
 static IGNORED_EXES: &[&str] = &[
-    // As it's a system webview it isn't owned by the Cap process.
+    // As it's a system webview it isn't owned by the Vexy Screensese process.
     "webview2",
     "msedgewebview2",
     // Just make sure, lol

@@ -60,7 +60,7 @@ def baseline(row, root):
 		execute(["cap", "caps", "transcript", vid, "--format", "vtt", "--output", str(vtt), "--json"])
 	if not media.exists():
 		part = media.with_suffix(".partial.m4a")
-		execute(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f"https://cap.so/api/playlist?videoId={vid}&videoType=mp4", "-map", "0:a:0", "-vn", "-c:a", "copy", str(part)])
+		execute(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f"https://screensese.vexy.dev/api/playlist?videoId={vid}&videoType=mp4", "-map", "0:a:0", "-vn", "-c:a", "copy", str(part)])
 		part.rename(media)
 	metrics = measure(media)
 	metrics.update(speech_metrics(media, vtt.read_text()))

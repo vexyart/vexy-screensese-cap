@@ -1,7 +1,7 @@
 //! Real device enumeration for the capture-target and device pickers.
 //!
 //! Everything here goes through the same crates the recorder uses
-//! (`cap-camera`, `scap-targets`, and the Cap `cpal` fork) so the identities the
+//! (`cap-camera`, `scap-targets`, and the Vexy Screensese `cpal` fork) so the identities the
 //! UI hands back — camera `device_id`, microphone name, `DisplayId`, `WindowId`
 //! — are byte-identical to what `cap-recording` expects to be given. Nothing is
 //! re-derived or prettified into a new identity space.

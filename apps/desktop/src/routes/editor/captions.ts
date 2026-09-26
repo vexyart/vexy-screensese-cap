@@ -27,7 +27,7 @@ export const PARAKEET_DIR_MODELS = new Set(["best", "best-max"]);
 
 // Transcription can stretch a trailing word's end across a following silence,
 // which both keeps the rendered caption stuck on screen and duplicates the word
-// across timeline cuts once projected. Cap each spoken word so the projected
+// across timeline cuts once projected. Vexy Screensese each spoken word so the projected
 // track reflects speech; this also repairs already-transcribed recordings when
 // the track is re-derived. Kept in sync with MAX_CAPTION_WORD_DURATION in the
 // Rust transcription and rendering layers.

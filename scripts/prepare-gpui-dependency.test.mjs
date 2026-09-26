@@ -107,7 +107,7 @@ test("dependency verification handles overlapping patches without changing the c
 		return result.stdout;
 	};
 	const upstream = path.join(fixture, "upstream");
-	const cap = path.join(fixture, "Cap checkout");
+	const cap = path.join(fixture, "Vexy Screensese checkout");
 	const zed = path.join(fixture, "zed-cap");
 	mkdirSync(upstream);
 	mkdirSync(path.join(cap, "scripts"), { recursive: true });
@@ -195,7 +195,7 @@ test("dependency verification handles overlapping patches without changing the c
 			const before = fingerprint();
 			const result = run(cap, "bash", [script]);
 			assert.equal(result.status, 1);
-			assert.match(result.stderr, /does not contain Cap's pinned GPUI patch/);
+			assert.match(result.stderr, /does not contain Vexy Screensese's pinned GPUI patch/);
 			assert.deepEqual(fingerprint(), before);
 			assert.equal(existsSync(path.join(zed, "temporary.rs")), true);
 		},

@@ -19,7 +19,7 @@ const FIRST_CHECK_DELAY: Duration = Duration::from_secs(60);
 const CHECK_INTERVAL: Duration = Duration::from_secs(2 * 60 * 60);
 const BUSY_RETRY_DELAY: Duration = Duration::from_secs(5 * 60);
 const UPDATE_BUSY_ERROR: &str =
-    "Finish your recording, export, or upload before updating or restarting Cap.";
+    "Finish your recording, export, or upload before updating or restarting Vexy Screensese.";
 
 #[derive(Serialize, Deserialize, Type, Clone, Copy, PartialEq, Eq, Debug, Default)]
 #[serde(rename_all = "camelCase")]
@@ -181,7 +181,12 @@ fn pick_higher_version(a: Option<Update>, b: Option<Update>) -> Option<Update> {
     }
 }
 
+const UPDATES_ENABLED: bool = false;
+
 pub async fn check(app: &AppHandle) -> Result<Option<Update>, String> {
+    if !UPDATES_ENABLED {
+        return Ok(None);
+    }
     let channel = current_channel(app);
 
     let stable = check_channel(app, UpdateChannel::Stable, channel == UpdateChannel::Stable).await;
@@ -385,7 +390,7 @@ pub fn spawn_background_loop(app: AppHandle) {
                         }
                     };
 
-                    // Safe while Cap runs: the .app bundle is swapped in place
+                    // Safe while Vexy Screensese runs: the .app bundle is swapped in place
                     // and takes effect on relaunch.
                     if let Err(err) = update.install(bytes) {
                         warn!("Failed to install nightly update {version}: {err}");

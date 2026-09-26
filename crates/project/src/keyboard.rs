@@ -62,7 +62,11 @@ impl KeyboardEvents {
             .map_err(|e| format!("Failed to serialize keyboard events: {e}"))?;
         bytes.extend(payload);
         std::fs::write(path, bytes)
-            .map_err(|e| format!("Failed to write keyboard events file: {e}"))
+            .map_err(|e| format!("Failed to write keyboard events file: {e}"))?;
+        if let Ok(json) = serde_json::to_vec(self) {
+            let _ = std::fs::write(path.with_extension("json"), json);
+        }
+        Ok(())
     }
 }
 

@@ -22,7 +22,7 @@ DEFAULT_RECORDINGS_DIR = (
 	Path.home()
 	/ "Library"
 	/ "Application Support"
-	/ "so.cap.desktop.dev"
+	/ "dev.vexy.screensese.dev"
 	/ "recordings"
 )
 NUMERIC_COLUMNS = {
@@ -177,9 +177,9 @@ def parse_args():
 def find_app_pid(explicit_pid):
 	if explicit_pid is not None:
 		if run(["kill", "-0", explicit_pid], check=False).returncode != 0:
-			raise RuntimeError(f"Cap process {explicit_pid} is not running")
+			raise RuntimeError(f"Vexy Screensese process {explicit_pid} is not running")
 		return explicit_pid
-	result = run(["pgrep", "-x", "cap-desktop"], check=False)
+	result = run(["pgrep", "-x", "vexy-screensese"], check=False)
 	pids = [int(value) for value in result.stdout.split() if value.isdigit()]
 	if not pids:
 		raise RuntimeError(
@@ -237,7 +237,7 @@ def compile_action_sender(artifacts_dir):
 
 def load_targets(cap_binary):
 	if not cap_binary.exists():
-		raise RuntimeError(f"Cap CLI not found at {cap_binary}")
+		raise RuntimeError(f"Vexy Screensese CLI not found at {cap_binary}")
 	result = run([cap_binary, "targets", "--json"], timeout=60)
 	return json.loads(result.stdout)
 
@@ -298,7 +298,7 @@ def choose_targets(targets, args):
 def expected_preview_backend(recordings_dir):
 	store_path = recordings_dir.parent / "store"
 	if not store_path.exists():
-		raise RuntimeError(f"Cap settings store not found at {store_path}")
+		raise RuntimeError(f"Vexy Screensese settings store not found at {store_path}")
 	store = json.loads(store_path.read_text())
 	settings = store.get("general_settings", {})
 	return (
@@ -316,7 +316,7 @@ def deep_link(action, app_pid, action_sender):
 		[
 			action_sender,
 			app_pid,
-			f"cap-desktop://action?{query}",
+			f"vexy-screensese://action?{query}",
 		]
 	)
 
@@ -330,7 +330,7 @@ def visible_camera_windows(snapshot):
 	return [
 		window
 		for window in snapshot["windows"]
-		if window["name"] == "Cap Camera"
+		if window["name"] == "Vexy Screensese Camera"
 		and window["on_screen"]
 		and window["bounds"].get("Width", 0) > 0
 		and window["bounds"].get("Height", 0) > 0
@@ -347,7 +347,7 @@ def wait_for_camera_window(app_pid, action_sender, timeout=8):
 		time.sleep(0.25)
 	names = [window["name"] for window in latest["windows"]] if latest else []
 	raise RuntimeError(
-		f"Cap Camera window is not on-screen for PID {app_pid}; windows={names}"
+		f"Vexy Screensese Camera window is not on-screen for PID {app_pid}; windows={names}"
 	)
 
 
@@ -1102,7 +1102,7 @@ def project_validation_errors(
 			)
 		for name, snapshot in camera_window_checks.items():
 			if not visible_camera_windows(snapshot):
-				errors.append(f"Cap Camera window was not on-screen at {name}")
+				errors.append(f"Vexy Screensese Camera window was not on-screen at {name}")
 		if not camera_capture["selected"]:
 			errors.append("the selected camera was not locked into the Instant pipeline")
 		if not camera_capture["native_sender_attached"]:

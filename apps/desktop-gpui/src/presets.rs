@@ -100,7 +100,7 @@ impl PresetsStore {
         }
     }
 
-    /// New recordings go back to Cap's own defaults.
+    /// New recordings go back to Vexy Screensese's own defaults.
     pub fn clear_default(&mut self) {
         self.default = None;
     }

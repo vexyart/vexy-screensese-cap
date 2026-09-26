@@ -15,7 +15,7 @@
 //! by cubic-bezier(P1 = left.out_easing ?? [0.65, 0],
 //! P2 = right.in_easing ?? [0.35, 1]).
 //!
-//! Cap addition: `transition_in`/`transition_out` ease the whole effect from
+//! Vexy Screensese addition: `transition_in`/`transition_out` ease the whole effect from
 //! the flat frame (zoom at the exact fill distance, all angles zero) into the
 //! pose, so a segment always enters and leaves gracefully.
 

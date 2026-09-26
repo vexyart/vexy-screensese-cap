@@ -61,7 +61,7 @@ async fn export_latest_recording_benchmark() -> Result<(), Box<dyn std::error::E
 
     if recordings.is_empty() {
         return Err(
-            "No recordings found. Add a Cap recording before running this benchmark.".into(),
+            "No recordings found. Add a Vexy Screensese recording before running this benchmark.".into(),
         );
     }
 
@@ -88,7 +88,7 @@ async fn export_latest_recording_benchmark() -> Result<(), Box<dyn std::error::E
 pub fn get_recordings_dir() -> Option<PathBuf> {
     let mut candidates: Vec<PathBuf> = Vec::new();
 
-    for app_name in ["Cap - Development", "Cap"] {
+    for app_name in ["Vexy Screensese - Development", "Vexy Screensese"] {
         if let Some(proj_dirs) = ProjectDirs::from("so", "cap", app_name) {
             candidates.push(proj_dirs.data_dir().join("recordings"));
         }
@@ -96,7 +96,7 @@ pub fn get_recordings_dir() -> Option<PathBuf> {
 
     if let Some(base_dirs) = BaseDirs::new() {
         let data_dir = base_dirs.data_dir();
-        for identifier in ["so.cap.desktop.dev", "so.cap.desktop"] {
+        for identifier in ["dev.vexy.screensese.dev", "dev.vexy.screensese"] {
             candidates.push(data_dir.join(identifier).join("recordings"));
         }
     }

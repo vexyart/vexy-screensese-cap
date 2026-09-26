@@ -7051,7 +7051,7 @@ impl EditorWindow {
         self.apply_project_preset(next, window, cx);
     }
 
-    /// The built-in Default row: Cap's own look, with this project's timeline
+    /// The built-in Default row: Vexy Screensese's own look, with this project's timeline
     /// and clips kept.
     fn apply_default_preset(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mut next = crate::presets::default_project_config();

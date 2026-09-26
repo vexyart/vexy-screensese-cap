@@ -162,7 +162,7 @@ fn admit_identifier(requested: bool, identifier: &str) -> Result<bool, String> {
         return Ok(false);
     }
     if identifier
-        .strip_prefix("so.cap.desktop.stop-editor-benchmark.")
+        .strip_prefix("dev.vexy.screensese.stop-editor-benchmark.")
         .is_some_and(|suffix| !suffix.is_empty())
     {
         Ok(true)
@@ -298,7 +298,7 @@ fn select_exact_fixture<T>(
     windows: impl Iterator<Item = (T, Option<String>)>,
 ) -> Result<T, String> {
     let mut matching =
-        windows.filter(|(_, name)| name.as_deref() == Some("Cap Stop benchmark fixture"));
+        windows.filter(|(_, name)| name.as_deref() == Some("Vexy Screensese Stop benchmark fixture"));
     let window = matching
         .next()
         .ok_or("Exact benchmark fixture window is absent")?
@@ -362,7 +362,7 @@ fn arm_frame_capture(app: &tauri::AppHandle, project: Option<&Path>) -> Result<(
     if !app
         .config()
         .identifier
-        .starts_with("so.cap.desktop.stop-editor-benchmark.")
+        .starts_with("dev.vexy.screensese.stop-editor-benchmark.")
     {
         return Err("Frame capture requires a private benchmark app identifier".into());
     }
@@ -724,15 +724,15 @@ mod invocation_tests {
     #[test]
     fn app_admission_rejects_normal_and_empty_private_identifiers() {
         for identifier in [
-            "so.cap.desktop",
-            "so.cap.desktop.dev",
-            "so.cap.desktop.stop-editor-benchmark.",
-            "other.so.cap.desktop.stop-editor-benchmark.test",
+            "dev.vexy.screensese",
+            "dev.vexy.screensese.dev",
+            "dev.vexy.screensese.stop-editor-benchmark.",
+            "other.dev.vexy.screensese.stop-editor-benchmark.test",
         ] {
             assert!(!admit_identifier(false, identifier).unwrap());
             assert!(admit_identifier(true, identifier).is_err());
         }
-        let private = "so.cap.desktop.stop-editor-benchmark.test";
+        let private = "dev.vexy.screensese.stop-editor-benchmark.test";
         assert!(!admit_identifier(false, private).unwrap());
         assert!(admit_identifier(true, private).unwrap());
     }
@@ -759,8 +759,8 @@ mod parity_capture_tests {
         assert_eq!(
             select_exact_fixture(
                 [
-                    (1, Some("Cap Stop benchmark fixture".into())),
-                    (2, Some("Cap Stop benchmark fixture extra".into()))
+                    (1, Some("Vexy Screensese Stop benchmark fixture".into())),
+                    (2, Some("Vexy Screensese Stop benchmark fixture extra".into()))
                 ]
                 .into_iter()
             )
@@ -770,8 +770,8 @@ mod parity_capture_tests {
         assert!(
             select_exact_fixture(
                 [
-                    (1, Some("Cap Stop benchmark fixture".into())),
-                    (2, Some("Cap Stop benchmark fixture".into()))
+                    (1, Some("Vexy Screensese Stop benchmark fixture".into())),
+                    (2, Some("Vexy Screensese Stop benchmark fixture".into()))
                 ]
                 .into_iter()
             )

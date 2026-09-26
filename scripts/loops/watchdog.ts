@@ -10,7 +10,7 @@ import registry from "../../emails/resources.json";
 import type { Journey } from "../../emails/types";
 import { LoopsApi } from "./api";
 
-export const healthUrl = "https://cap.so/api/cron/sync-loops/health";
+export const healthUrl = "https://screensese.vexy.dev/api/cron/sync-loops/health";
 
 export function healthyReport(value: unknown, now = Date.now()) {
 	if (!value || typeof value !== "object") return false;

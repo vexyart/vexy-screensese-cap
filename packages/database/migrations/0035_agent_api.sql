@@ -32,7 +32,7 @@ CREATE TABLE `agent_api_keys` (
 	`id` varchar(15) NOT NULL,
 	`userId` varchar(15) NOT NULL,
 	`tokenHash` varchar(64) NOT NULL,
-	`name` varchar(100) NOT NULL DEFAULT 'Cap CLI',
+	`name` varchar(100) NOT NULL DEFAULT 'Vexy Screensese CLI',
 	`scopes` json NOT NULL,
 	`expiresAt` timestamp NOT NULL,
 	`revokedAt` timestamp,

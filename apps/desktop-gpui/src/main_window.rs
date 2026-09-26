@@ -89,7 +89,7 @@ pub enum Mode {
 }
 
 fn effective_recording_mode(preferred: Mode, editor_recording: bool) -> Mode {
-    if editor_recording {
+    if editor_recording || preferred == Mode::Instant {
         Mode::Studio
     } else {
         preferred
@@ -1495,7 +1495,7 @@ impl MainWindow {
         };
         if !recover
             && !crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this recording?",
                 "Yes",
                 "No",
@@ -2273,7 +2273,7 @@ impl MainWindow {
             }
             let available = storage.available_bytes as f64 / 1_073_741_824.0;
             let detail = if can_start {
-                format!("Only {available:.2} GB is available on your recording drive. Cap will stop automatically if storage gets too low, preserving your recording.")
+                format!("Only {available:.2} GB is available on your recording drive. Vexy Screensese will stop automatically if storage gets too low, preserving your recording.")
             } else {
                 format!("Only {available:.2} GB is available on your recording drive. Free up space so at least 512 MB is available before recording.")
             };
@@ -2946,7 +2946,7 @@ impl MainWindow {
                 // reaches `CapWindowId::Main`'s `CloseRequested` arm -- and
                 // that arm *prevents* the close and hides the window
                 // (`lib.rs:5644-5697`). With the tray present, closing the main
-                // window must not quit Cap. Deferred out of the listener: the
+                // window must not quit Vexy Screensese. Deferred out of the listener: the
                 // hide path touches the window registry and orders the NSWindow
                 // out, neither of which may happen inside this update.
                 .on_click(cx.listener(|_, _, _window, cx| {
@@ -3255,7 +3255,7 @@ impl MainWindow {
                         .flex_col()
                         .gap(px(8.))
                         .text_size(px(12.))
-                        .child("Recording paused. Cap will hide before resuming.")
+                        .child("Recording paused. Vexy Screensese will hide before resuming.")
                         .child(
                             div()
                                 .id("resume-clean-recording")
@@ -4350,7 +4350,7 @@ impl MainWindow {
     ) {
         cx.spawn_in(window, async move |this, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this recording?",
                 "Yes",
                 "No",
@@ -4384,7 +4384,7 @@ impl MainWindow {
     ) {
         cx.spawn_in(window, async move |this, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this screenshot?",
                 "Yes",
                 "No",
@@ -5158,7 +5158,7 @@ impl MainWindow {
         let locked = self.session.read(cx).editor_recording_target().is_some();
 
         div().flex().flex_col().gap(px(8.)).w_full().children(
-            [Mode::Instant, Mode::Studio, Mode::Screenshot].map(|mode| {
+            [Mode::Studio, Mode::Screenshot].map(|mode| {
                 let selected = mode == effective_mode;
 
                 div()
@@ -5364,8 +5364,7 @@ impl MainWindow {
                     .items_center()
                     .gap(px(4.))
                     .when(!recording_clip, |this| {
-                        this.child(self.render_logo())
-                            .child(self.render_plan_badge())
+                        this
                     })
                     .when(recording_clip, |this| {
                         this.child(
@@ -5404,6 +5403,7 @@ impl MainWindow {
     /// border-gray-5 px-1 py-0.5 bg-gray-3 hover:bg-gray-5`, a button; Pro and
     /// Commercial are a non-interactive span on `--blue-400`. Which one
     /// applies is [`PlanBadge::current`], the license query's resolution.
+    #[allow(dead_code)]
     fn render_plan_badge(&self) -> impl IntoElement {
         let theme = self.theme;
 
@@ -5450,6 +5450,7 @@ impl MainWindow {
     ///
     /// The app ships two files rather than recolouring one, so this picks the
     /// same way it does.
+    #[allow(dead_code)]
     fn render_logo(&self) -> impl IntoElement {
         img(if self.theme.is_dark() {
             "icons/logo-full-dark.svg"
@@ -5601,7 +5602,6 @@ impl MainWindow {
             .border_1()
             .border_color(theme.body_border(5))
             .bg(theme.body_fill(3))
-            .child(button(Mode::Instant, "mode-instant", 0))
             .child(button(Mode::Studio, "mode-studio", 1))
             .child(button(Mode::Screenshot, "mode-screenshot", 2))
             // `absolute -left-1.5 -top-2 p-1 rounded-full bg-gray-5`, hanging

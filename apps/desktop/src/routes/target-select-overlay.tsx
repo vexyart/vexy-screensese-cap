@@ -2160,14 +2160,6 @@ function RecordingControls(props: {
 					checked: rawOptions.mode === "studio",
 				}),
 				await CheckMenuItem.new({
-					text: "Instant Mode",
-					action: () => {
-						setOptions("mode", "instant");
-						commands.setRecordingMode("instant");
-					},
-					checked: rawOptions.mode === "instant",
-				}),
-				await CheckMenuItem.new({
 					text: "Screenshot Mode",
 					action: () => {
 						setOptions("mode", "screenshot");

@@ -18,10 +18,10 @@ export type PublicCollectionGridColumns = Schema.Schema.Type<
 
 /**
  * Which logo (if any) is shown in the public collection header.
- * - `cap`: the Cap logo
+ * - `cap`: the Vexy Screensese logo
  * - `organization`: the organization's own icon
  * - `custom`: a logo uploaded specifically for this collection (`logoUrl`)
- * - `none`: no logo (and no "Powered by Cap" footer)
+ * - `none`: no logo (and no "Powered by Vexy Screensese" footer)
  */
 export const PublicCollectionLogoMode = Schema.Literal(
 	"cap",

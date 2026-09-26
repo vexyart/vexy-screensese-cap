@@ -82,8 +82,7 @@
 	"workspaces": [
 		"apps/*",
 		"packages/*",
-		"crates/tauri-plugin-*",
-		"infra"
+		"crates/tauri-plugin-*"
 	],
 	"trustedDependencies": [
 		"@parcel/watcher",

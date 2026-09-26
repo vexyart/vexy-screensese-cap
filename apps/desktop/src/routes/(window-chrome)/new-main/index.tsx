@@ -96,8 +96,6 @@ import {
 } from "~/utils/tauri";
 import { openTeleprompter } from "~/utils/teleprompter";
 import { restartAfterUpdate } from "~/utils/updater";
-import IconCapLogoFull from "~icons/cap/logo-full";
-import IconCapLogoFullDark from "~icons/cap/logo-full-dark";
 import IconLucideAppWindowMac from "~icons/lucide/app-window-mac";
 import IconLucideArrowLeft from "~icons/lucide/arrow-left";
 import IconLucideBug from "~icons/lucide/bug";
@@ -1689,8 +1687,8 @@ function createUpdateCheck() {
 		let shouldUpdate: boolean | undefined;
 		try {
 			shouldUpdate = await dialog.confirm(
-				`Version ${update.version} of Cap is available, would you like to install it?`,
-				{ title: "Update Cap", okLabel: "Update", cancelLabel: "Ignore" },
+				`Version ${update.version} of Vexy Screensese is available, would you like to install it?`,
+				{ title: "Update Vexy Screensese", okLabel: "Update", cancelLabel: "Ignore" },
 			);
 		} catch (e) {
 			console.error("Failed to show update dialog:", e);
@@ -1713,8 +1711,8 @@ function createUpdateReadyToast() {
 				<div class="flex flex-col gap-2.5 px-4 py-3 rounded-xl border shadow-lg bg-gray-1 border-gray-4 text-gray-12 w-[min(24rem,calc(100vw-2rem))]">
 					<p class="text-sm">
 						{update.installed
-							? `Cap ${update.version} has been installed — restart to apply`
-							: `Cap ${update.version} is ready to install`}
+							? `Vexy Screensese ${update.version} has been installed — restart to apply`
+							: `Vexy Screensese ${update.version} is ready to install`}
 					</p>
 					<div class="flex gap-2 items-center">
 						<button
@@ -1730,7 +1728,7 @@ function createUpdateReadyToast() {
 										toast.error(
 											typeof error === "string"
 												? error
-												: "Unable to restart Cap safely.",
+												: "Unable to restart Vexy Screensese safely.",
 										);
 									})
 									.finally(() => setInstallingUpdate(false));
@@ -3024,18 +3022,18 @@ function Page() {
 							: "Clean Studio recording"
 					}
 				>
-					<strong>Record without Cap's preview and controls</strong>
+					<strong>Record without Vexy Screensese's preview and controls</strong>
 					<p class="text-sm">
 						{cleanCapture.data?.mode === "instant"
-							? "Any selected camera will be included in the video with its preview appearance. Cap's preview and controls will hide."
-							: "Any selected camera will keep recording as a separate editable track. Cap's preview and controls will hide."}
+							? "Any selected camera will be included in the video with its preview appearance. Vexy Screensese's preview and controls will hide."
+							: "Any selected camera will keep recording as a separate editable track. Vexy Screensese's preview and controls will hide."}
 					</p>
 					<p class="text-sm">
 						Press <strong>{cleanCapture.data?.shortcut}</strong> to start, then
 						use it to stop.{" "}
 						{cleanCapture.data?.mode === "instant"
-							? "Open Cap to stop and show controls."
-							: "Open Cap to pause and show controls."}
+							? "Open Vexy Screensese to stop and show controls."
+							: "Open Vexy Screensese to pause and show controls."}
 					</p>
 					<button
 						type="button"
@@ -3145,43 +3143,7 @@ function Page() {
 						when={editorRecordingFlow()}
 						fallback={
 							<div class="flex items-center space-x-1">
-								<a
-									class="*:w-[92px] *:h-auto text-(--text-primary)"
-									target="_blank"
-									href={
-										auth.data
-											? new URL("/dashboard", serverUrl()).toString()
-											: serverUrl()
-									}
-								>
-									<IconCapLogoFullDark class="hidden dark:block" />
-									<IconCapLogoFull class="block dark:hidden" />
-								</a>
-								<ErrorBoundary fallback={null}>
-									<Suspense>
-										<Show
-											when={license.data?.type !== "pro"}
-											fallback={
-												<span class="text-[0.6rem] ml-2 rounded-lg border border-gray-5 px-1 py-0.5 bg-(--blue-400) text-gray-1 dark:text-gray-12">
-													{license.data?.type === "commercial"
-														? "Commercial"
-														: "Pro"}
-												</span>
-											}
-										>
-											<button
-												type="button"
-												onClick={() => {
-													void commands.showWindow("Upgrade");
-												}}
-												class="text-[0.6rem] ml-2 rounded-lg border border-gray-5 px-1 py-0.5 bg-gray-3 hover:bg-gray-5"
-											>
-												Personal
-											</button>
-										</Show>
-									</Suspense>
-								</ErrorBoundary>
-							</div>
+								</div>
 						}
 					>
 						{(flow) => (
@@ -3400,7 +3362,7 @@ function Page() {
 						<Show when={cleanCapture.data?.phase === "paused"}>
 							<div class="mb-3 flex items-center justify-between gap-2 rounded-lg bg-gray-3 p-2 text-sm">
 								<div class="min-w-0">
-									<span>Recording paused. Cap will hide before resuming.</span>
+									<span>Recording paused. Vexy Screensese will hide before resuming.</span>
 								</div>
 								<button
 									type="button"

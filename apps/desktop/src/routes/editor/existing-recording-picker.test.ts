@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { getExistingRecordingPickerOptions } from "./existing-recording-picker";
 
 describe("existing recording picker", () => {
-	it("selects Cap project directories on Windows", () => {
+	it("selects Vexy Screensese project directories on Windows", () => {
 		expect(
-			getExistingRecordingPickerOptions("windows", "C:\\Cap\\recordings"),
+			getExistingRecordingPickerOptions("windows", "C:\\Vexy Screensese\\recordings"),
 		).toEqual({
-			defaultPath: "C:\\Cap\\recordings",
+			defaultPath: "C:\\Vexy Screensese\\recordings",
 			directory: true,
 			multiple: false,
 		});
@@ -20,7 +20,7 @@ describe("existing recording picker", () => {
 				getExistingRecordingPickerOptions(platform, "/Cap/recordings"),
 			).toEqual({
 				defaultPath: "/Cap/recordings",
-				filters: [{ name: "Cap Recording", extensions: ["cap"] }],
+				filters: [{ name: "Vexy Screensese Recording", extensions: ["cap"] }],
 				multiple: false,
 			});
 		},

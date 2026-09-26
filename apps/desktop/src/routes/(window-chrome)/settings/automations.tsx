@@ -67,9 +67,7 @@ import { Section, SectionCard, SettingsPageContent } from "./Setting";
 const ALL_TRIGGERS: Trigger[] = [
 	"screenshotTaken",
 	"studioRecordingFinished",
-	"instantRecordingFinished",
 	"recordingStarted",
-	"uploadCompleted",
 	"videoImported",
 	"recordingDeleted",
 ];
@@ -78,7 +76,6 @@ const ALL_ACTION_TYPES: ActionType[] = [
 	"copyToClipboard",
 	"saveToLocation",
 	"export",
-	"upload",
 	"revealInFileManager",
 	"openFile",
 	"recognizeTextToClipboard",
@@ -217,7 +214,7 @@ const TEMPLATES: Template[] = [
 	{
 		id: "ocr-screenshot",
 		name: "Pull the text out of screenshots",
-		description: "Cap reads the text in your screenshot and copies it for you.",
+		description: "Vexy Screensese reads the text in your screenshot and copies it for you.",
 		icon: IconLucideScanText,
 		build: () =>
 			buildRule({
@@ -263,52 +260,24 @@ const TEMPLATES: Template[] = [
 			}),
 	},
 	{
-		id: "upload-share",
-		name: "Upload and grab the share link",
+		id: "vexy-all",
+		name: "Captions, keystrokes and clicks for every recording",
 		description:
-			"Finish a recording and the link is waiting on your clipboard.",
-		icon: IconLucideLink,
-		build: () =>
-			buildRule({
-				name: "Upload and grab the share link",
-				trigger: "studioRecordingFinished",
-				actions: [defaultActionForType("upload")],
-			}),
-	},
-	{
-		id: "notify-upload",
-		name: "Ping me when an upload is ready",
-		description: "Get a gentle desktop nudge once your recording is shareable.",
-		icon: IconLucideBell,
-		build: () =>
-			buildRule({
-				name: "Ping me when an upload is ready",
-				trigger: "uploadCompleted",
-				actions: [
-					{
-						type: "notify",
-						titleTemplate: "Cap",
-						bodyTemplate: "Your recording is ready to share.",
-					},
-				],
-			}),
-	},
-	{
-		id: "webhook-share",
-		name: "Tell Slack when you share something",
-		description: "Send the share link to Slack, Discord, or your own webhook.",
+			"When a recording finishes, run the screensese exporter on it: subtitles, an events file, and videos with the overlays. Needs the exporter installed.",
 		icon: IconLucideWebhook,
 		build: () =>
 			buildRule({
-				name: "Tell Slack when you share something",
-				trigger: "instantRecordingFinished",
+				name: "Captions, keystrokes and clicks for every recording",
+				trigger: "studioRecordingFinished",
 				actions: [
 					{
-						type: "webhook",
-						url: "",
-						method: "POST",
-						headers: {},
-						bodyTemplate: '{"text":"{share_link}"}',
+						type: "runCommand",
+						program:
+							'PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/ffmpeg-full/bin:/usr/local/bin:$PATH" screensese all "$CAP_PROJECT_PATH"',
+						args: [],
+						cwd: null,
+						env: {},
+						useShell: true,
 					},
 				],
 			}),
@@ -520,7 +489,7 @@ export default function AutomationsSettings() {
 			<SettingsPageContent>
 				<Section
 					title="Automations"
-					description="Run actions automatically when something happens in Cap. Rules are shared with the Cap CLI."
+					description="Run actions automatically when something happens in Vexy Screensese. Rules are shared with the Vexy Screensese CLI."
 				>
 					<Suspense
 						fallback={<div class="h-24 rounded-xl bg-gray-3 animate-pulse" />}

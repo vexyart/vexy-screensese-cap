@@ -171,7 +171,7 @@ impl StopItem {
 
     #[zbus(property)]
     fn title(&self) -> &str {
-        "Stop Cap recording"
+        "Stop Vexy Screensese recording"
     }
 
     #[zbus(property)]

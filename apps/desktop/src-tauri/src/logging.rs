@@ -169,10 +169,15 @@ pub async fn upload_log_file(app: &AppHandle) -> Result<(), String> {
     upload_log_file_inner(app, None).await
 }
 
+const LOG_UPLOAD_OFFERED: bool = false;
+
 pub(crate) async fn upload_log_file_inner(
     app: &AppHandle,
     report: Option<String>,
 ) -> Result<(), String> {
+    if !LOG_UPLOAD_OFFERED {
+        return Err("Vexy Screensese has no server to send logs to; they stay on this computer".into());
+    }
     let logs_dir = app
         .state::<ArcLock<crate::App>>()
         .read()

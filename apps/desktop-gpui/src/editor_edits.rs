@@ -1836,7 +1836,7 @@ pub fn ensure_timeline(project: &mut ProjectConfiguration, clip_display_duration
 /// handles, in the **recording** domain so the pixel and transition terms are
 /// scaled by `timescale`. Deliberate deviation from the source's
 /// `max(1s, 100px)`: at fit-to-window zoom the 100px term alone forbids
-/// trimming below several seconds, and Cap's own Clips feature emits
+/// trimming below several seconds, and Vexy Screensese's own Clips feature emits
 /// sub-second segments -- so the floor here is a tenth of a second plus a
 /// 20px grabbability floor (a 20px box is still fully covered by its
 /// handles). The transition term is a correctness constraint -- a crossfade

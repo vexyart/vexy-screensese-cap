@@ -1286,19 +1286,19 @@ impl CapWindowId {
 
     pub fn title(&self) -> String {
         match self {
-            Self::Settings => "Cap Settings".to_string(),
-            Self::WindowCaptureOccluder { .. } => "Cap Window Capture Occluder".to_string(),
-            Self::CaptureArea => "Cap Capture Area".to_string(),
-            Self::RecordingControls => "Cap Recording Controls".to_string(),
-            Self::Editor { .. } => "Cap Editor".to_string(),
-            Self::ScreenshotEditor { .. } => "Cap Screenshot Editor".to_string(),
-            Self::ModeSelect => "Cap Mode Selection".to_string(),
-            Self::Onboarding => "Welcome to Cap".to_string(),
-            Self::Camera => "Cap Camera".to_string(),
-            Self::RecordingsOverlay => "Cap Recordings Overlay".to_string(),
-            Self::TargetSelectOverlay { .. } => "Cap Target Select".to_string(),
-            Self::Teleprompter => "Cap Teleprompter".to_string(),
-            _ => "Cap".to_string(),
+            Self::Settings => "Vexy Screensese Settings".to_string(),
+            Self::WindowCaptureOccluder { .. } => "Vexy Screensese Window Capture Occluder".to_string(),
+            Self::CaptureArea => "Vexy Screensese Capture Area".to_string(),
+            Self::RecordingControls => "Vexy Screensese Recording Controls".to_string(),
+            Self::Editor { .. } => "Vexy Screensese Editor".to_string(),
+            Self::ScreenshotEditor { .. } => "Vexy Screensese Screenshot Editor".to_string(),
+            Self::ModeSelect => "Vexy Screensese Mode Selection".to_string(),
+            Self::Onboarding => "Welcome to Vexy Screensese".to_string(),
+            Self::Camera => "Vexy Screensese Camera".to_string(),
+            Self::RecordingsOverlay => "Vexy Screensese Recordings Overlay".to_string(),
+            Self::TargetSelectOverlay { .. } => "Vexy Screensese Target Select".to_string(),
+            Self::Teleprompter => "Vexy Screensese Teleprompter".to_string(),
+            _ => "Vexy Screensese".to_string(),
         }
     }
 
@@ -3719,12 +3719,12 @@ fn position_traffic_lights_impl(
 // Capture exclusion (WDA_EXCLUDEFROMCAPTURE / NSWindowSharingType::None) also hides
 // the window from "capture-based" displays such as virtual/indirect/dummy-HDMI or
 // mirrored monitors, making it invisible and unreachable. We therefore only protect
-// Cap's own windows while a recording is actually active, which is the only time the
+// Vexy Screensese's own windows while a recording is actually active, which is the only time the
 // exclusion is meaningful.
 //
 // On known capture-based remote displays (Shadow and RDP), recording-gated exclusion hides the recording
 // controls from the user and trips DRM detectors (Shadow error S:102), so exclusion
-// is skipped entirely there — Cap's windows then appear in recordings, which is the
+// is skipped entirely there — Vexy Screensese's windows then appear in recordings, which is the
 // lesser evil. Overridable via the CAP_WINDOW_CAPTURE_EXCLUSION env var.
 #[cfg(target_os = "windows")]
 pub fn capture_exclusion_hides_ui() -> bool {
@@ -3740,7 +3740,7 @@ pub fn capture_exclusion_hides_ui() -> bool {
                 %reason,
                 "Skipping window capture exclusion: this desktop is viewed through a \
                  capture-based stream, so excluded windows would be invisible to the user. \
-                 Cap's windows will appear in recordings."
+                 Vexy Screensese's windows will appear in recordings."
             ),
             None => info!("Window capture exclusion re-enabled"),
         }

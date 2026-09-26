@@ -128,7 +128,12 @@ fn qualifies(
             && remote != current)
 }
 
+const UPDATES_ENABLED: bool = false;
+
 async fn available_version(channel: UpdateChannel) -> Result<Option<Version>, String> {
+    if !UPDATES_ENABLED {
+        return Ok(None);
+    }
     let current = Version::parse(env!("CARGO_PKG_VERSION")).map_err(|error| error.to_string())?;
     let stable = remote_version(UpdateChannel::Stable)
         .await
@@ -277,7 +282,7 @@ pub(crate) fn schedule_startup_check(cx: &mut App) {
                 if manual {
                     crate::platform::activate_app();
                     crate::platform::alert_dialog(
-                        "Cap is busy",
+                        "Vexy Screensese is busy",
                         "Finish your recording, export, upload, import, or transcription task before checking for updates.",
                     );
                     cx.update(|cx| finish_manual_check(cx, true));
@@ -315,7 +320,7 @@ pub(crate) fn schedule_startup_check(cx: &mut App) {
                         crate::platform::activate_app();
                         crate::platform::alert_dialog(
                             "No Update Available",
-                            "You're already using the latest version of Cap.",
+                            "You're already using the latest version of Vexy Screensese.",
                         );
                         cx.update(|cx| finish_manual_check(cx, true));
                     }
@@ -326,7 +331,7 @@ pub(crate) fn schedule_startup_check(cx: &mut App) {
                     if manual {
                         crate::platform::activate_app();
                         crate::platform::alert_dialog(
-                            "Update Cap",
+                            "Update Vexy Screensese",
                             &format!("Couldn't check for updates: {error}"),
                         );
                         cx.update(|cx| finish_manual_check(cx, true));
@@ -343,7 +348,7 @@ pub(crate) fn schedule_startup_check(cx: &mut App) {
                 if manual {
                     crate::platform::activate_app();
                     crate::platform::alert_dialog(
-                        "Cap is busy",
+                        "Vexy Screensese is busy",
                         "Finish your recording, export, upload, import, or transcription task before checking for updates.",
                     );
                     cx.update(|cx| finish_manual_check(cx, true));
@@ -355,8 +360,8 @@ pub(crate) fn schedule_startup_check(cx: &mut App) {
 
             crate::platform::activate_app();
             if crate::platform::confirm_dialog(
-                "Update Cap",
-                &format!("Version {version} of Cap is available. Would you like to install it?"),
+                "Update Vexy Screensese",
+                &format!("Version {version} of Vexy Screensese is available. Would you like to install it?"),
                 "Update",
                 "Ignore",
                 false,

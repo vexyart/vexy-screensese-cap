@@ -1,6 +1,6 @@
-# Cap Export Benchmark Results
+# Vexy Screensese Export Benchmark Results
 
-This document tracks performance benchmarks for Cap's export system over time. Each benchmark run is timestamped, enabling comparison across different versions, configurations, and hardware.
+This document tracks performance benchmarks for Vexy Screensese's export system over time. Each benchmark run is timestamped, enabling comparison across different versions, configurations, and hardware.
 
 ## Quick Reference
 

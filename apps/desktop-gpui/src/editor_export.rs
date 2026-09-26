@@ -52,7 +52,7 @@ pub enum ExportDestination {
 }
 
 impl ExportDestination {
-    const ALL: &'static [Self] = &[Self::File, Self::Clipboard, Self::Link];
+    const ALL: &'static [Self] = &[Self::File, Self::Clipboard];
 
     fn label(self) -> &'static str {
         match self {
@@ -81,7 +81,6 @@ impl ExportDestination {
     fn from_slug(slug: &str) -> Self {
         match slug {
             "clipboard" => Self::Clipboard,
-            "link" => Self::Link,
             _ => Self::File,
         }
     }
@@ -736,7 +735,7 @@ impl EditorWindow {
             .summary()
             .map(|summary| summary.pretty_name.clone())
             .filter(|name| !name.trim().is_empty())
-            .unwrap_or_else(|| "Cap Recording".into());
+            .unwrap_or_else(|| "Vexy Screensese Recording".into());
         let Some(ui) = self.export.as_mut() else {
             return;
         };
@@ -2502,7 +2501,7 @@ impl EditorWindow {
                                     .child(if ui.reuploading {
                                         "Your latest edit is ready at the same link"
                                     } else {
-                                        "Your Cap has been uploaded successfully"
+                                        "Your Vexy Screensese has been uploaded successfully"
                                     }),
                             )
                         },
@@ -2617,7 +2616,7 @@ impl EditorWindow {
                                 ui::ButtonVariant::Gray,
                                 ui::ButtonSize::Md,
                             )
-                            .label("Open File")
+                            .label("Reveal File")
                             .on_click(move |_, _, _| {
                                 if let Some(path) = &path {
                                     library::open_path(path);

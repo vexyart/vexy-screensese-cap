@@ -14,7 +14,7 @@
 //!   source: the scale is `min(320/w, 180/h)` with no `.min(1.0)` clamp, so a
 //!   160x90 capture comes back as a full-bleed 320x180.
 //! * The capture itself (`mac.rs:7-42`): a display filter with **no** window
-//!   exclusions — Cap's own windows deliberately appear in display thumbnails —
+//!   exclusions — Vexy Screensese's own windows deliberately appear in display thumbnails —
 //!   a `with_desktop_independent_window` filter for windows, and an
 //!   `sc::StreamCfg` sized 320x180 with the cursor hidden, handed to
 //!   `sc::ScreenshotManager::capture_sample_buf`. The pixel buffer is asked for
@@ -652,7 +652,7 @@ mod platform {
 
     /// `capture_display_thumbnail` (`mac.rs:7-12`).
     ///
-    /// `as_content_filter` excludes nothing, which is not an oversight: Cap's
+    /// `as_content_filter` excludes nothing, which is not an oversight: Vexy Screensese's
     /// own windows show up in display thumbnails in the Tauri app and the
     /// picker is expected to look the same here.
     pub async fn capture_display_thumbnail(
@@ -1452,7 +1452,7 @@ mod tests {
 
     #[test]
     fn window_signature_joins_every_field_the_source_joins() {
-        let list = [window("1", "Cap", "Main"), window("2", "Cap", "Editor")];
+        let list = [window("1", "Vexy Screensese", "Main"), window("2", "Vexy Screensese", "Editor")];
         assert_eq!(
             window_signature(&list),
             "1:Cap:Main:0:0:1920:1080:60|2:Cap:Editor:0:0:1920:1080:60"
@@ -1461,7 +1461,7 @@ mod tests {
 
     #[test]
     fn window_signature_notices_a_move_a_resize_a_rename_and_a_reorder() {
-        let base = [window("1", "Cap", "Main")];
+        let base = [window("1", "Vexy Screensese", "Main")];
 
         let mut moved = base.clone();
         moved[0].position = Some((10., 0.));
@@ -1475,8 +1475,8 @@ mod tests {
         renamed[0].label = "Untitled".into();
         assert_ne!(window_signature(&base), window_signature(&renamed));
 
-        let pair = [window("1", "Cap", "Main"), window("2", "Cap", "Editor")];
-        let swapped = [window("2", "Cap", "Editor"), window("1", "Cap", "Main")];
+        let pair = [window("1", "Vexy Screensese", "Main"), window("2", "Vexy Screensese", "Editor")];
+        let swapped = [window("2", "Vexy Screensese", "Editor"), window("1", "Vexy Screensese", "Main")];
         assert_ne!(window_signature(&pair), window_signature(&swapped));
     }
 
@@ -1567,7 +1567,7 @@ mod tests {
     #[test]
     fn staleness_tracks_the_signature_of_the_captured_list() {
         let mut cache = ThumbnailCache::default();
-        let list = [window("1", "Cap", "Main")];
+        let list = [window("1", "Vexy Screensese", "Main")];
 
         // Nothing captured yet: always stale.
         assert!(cache.windows_stale(&list));

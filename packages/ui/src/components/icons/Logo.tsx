@@ -26,7 +26,7 @@ export const Logo = ({
 				fill="none"
 				style={style}
 				role="img"
-				aria-label="Cap Logo"
+				aria-label="Vexy Screensese Logo"
 				className={className}
 			>
 				{squaredMark && (

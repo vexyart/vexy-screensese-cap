@@ -2,6 +2,7 @@ pub mod benchmark;
 pub mod camera_placement;
 mod capture_pipeline;
 pub mod cursor;
+pub mod vexy_capture;
 pub mod defaults;
 pub mod diagnostics;
 pub mod feeds;
@@ -50,13 +51,29 @@ use thiserror::Error;
 
 use crate::{feeds::camera::CameraFeedLock, sources::screen_capture::ScreenCaptureTarget};
 
-#[derive(specta::Type, Serialize, Deserialize, Clone, Debug, Copy, Default, PartialEq, Eq)]
+#[derive(specta::Type, Serialize, Clone, Debug, Copy, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum RecordingMode {
-    Studio,
     #[default]
+    Studio,
     Instant,
     Screenshot,
+}
+
+impl<'de> Deserialize<'de> for RecordingMode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(rename_all = "camelCase")]
+        enum Stored {
+            Studio,
+            Instant,
+            Screenshot,
+        }
+        Ok(match Stored::deserialize(deserializer)? {
+            Stored::Screenshot => Self::Screenshot,
+            Stored::Studio | Stored::Instant => Self::Studio,
+        })
+    }
 }
 
 #[derive(Clone, Debug, Copy, Default, PartialEq, Eq)]

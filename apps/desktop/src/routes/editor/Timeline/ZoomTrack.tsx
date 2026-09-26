@@ -100,6 +100,28 @@ export function ZoomTrack(props: {
 		}
 	};
 
+	const handleVexyZoom = async (style: "cinema" | "cinema-pan" | "social") => {
+		setIsGeneratingAutoZoom(true);
+		try {
+			const zoomSegments = await commands.generateVexyZoomSegments(style);
+			if (zoomSegments.length === 0) {
+				toast.error(
+					"Nothing to zoom into: the recording already fits this shape, or it has no pointer data.",
+				);
+				return;
+			}
+			// Both styles are worked out for a canvas of a given shape with the recording edge to edge.
+			setProject("aspectRatio", style === "social" ? "vertical" : "wide");
+			setProject("background", "padding", 0);
+			setProject("timeline", "zoomSegments", zoomSegments);
+		} catch (error) {
+			console.error("Failed to generate zoom segments:", error);
+			toast.error(String(error));
+		} finally {
+			setIsGeneratingAutoZoom(false);
+		}
+	};
+
 	const newSegmentMinDuration = () =>
 		Math.max(
 			MIN_NEW_SEGMENT_PIXEL_WIDTH * secsPerPixel(),
@@ -177,12 +199,25 @@ export function ZoomTrack(props: {
 			onMouseEnter={() => setEditorState("timeline", "hoveredTrack", "zoom")}
 			onMouseLeave={() => setEditorState("timeline", "hoveredTrack", null)}
 			onContextMenu={async (e) => {
-				if (!import.meta.env.DEV) return;
-
 				e.preventDefault();
 				const menu = await Menu.new({
 					id: "zoom-track-options",
 					items: [
+						{
+							id: "vexyCinema",
+							text: "Vexy Cinema: rest on the centre, zoom out when the pointer leaves",
+							action: () => void handleVexyZoom("cinema"),
+						},
+						{
+							id: "vexyCinemaPan",
+							text: "Vexy Cinema: rest on the centre, pan to where the pointer goes",
+							action: () => void handleVexyZoom("cinema-pan"),
+						},
+						{
+							id: "vexySocial",
+							text: "Vexy Social: portrait video that glides after the pointer",
+							action: () => void handleVexyZoom("social"),
+						},
 						{
 							id: "generateZoomSegments",
 							text: "Generate zoom segments from clicks",
@@ -327,6 +362,22 @@ export function ZoomTrack(props: {
 									}}
 								>
 									· {isGeneratingAutoZoom() ? "Generating..." : "Generate"}
+								</button>
+								<button
+									type="button"
+									class="cap-empty-lane-action outline-hidden"
+									disabled={isGeneratingAutoZoom()}
+									onClick={() => void handleVexyZoom("cinema")}
+								>
+									· Vexy Cinema
+								</button>
+								<button
+									type="button"
+									class="cap-empty-lane-action outline-hidden"
+									disabled={isGeneratingAutoZoom()}
+									onClick={() => void handleVexyZoom("social")}
+								>
+									· Vexy Social
 								</button>
 								<button
 									type="button"

@@ -20,7 +20,7 @@ use crate::ClipboardContext;
 use crate::general_settings::PostStudioRecordingBehaviour;
 
 const WEBHOOK_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
-const COMMAND_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(300);
+const COMMAND_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(3600);
 
 #[derive(Debug, PartialEq, Eq)]
 enum ClipboardImageSource {

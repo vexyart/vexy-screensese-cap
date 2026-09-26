@@ -1,26 +1,26 @@
-# Cap Contributor Guide
+# Vexy Screensese Contributor Guide
 
 ## Introduction
 
-### What is Cap?
+### What is Vexy Screensese?
 
-Cap is an open source and privacy focused alternative to Loom. It's a video messaging tool that allows you to record, edit and share videos in seconds.
+Vexy Screensese is an open source and privacy focused alternative to Loom. It's a video messaging tool that allows you to record, edit and share videos in seconds.
 
-The development of Cap is still in its early stages, so please bare with us as we build out this guide.
+The development of Vexy Screensese is still in its early stages, so please bare with us as we build out this guide.
 
 ### What is this guide?
 
-This guide is for anyone who wants to contribute to Cap. It's a work in progress, and will be updated regularly.
+This guide is for anyone who wants to contribute to Vexy Screensese. It's a work in progress, and will be updated regularly.
 
 ### How can I contribute?
 
-There are many ways to contribute to Cap. You can:
+There are many ways to contribute to Vexy Screensese. You can:
 
 - [Report a bug](https://github.com/CapSoftware/cap/issues/new)
 - [Suggest a feature (via Discord)](https://discord.com/invite/y8gdQ3WRN3)
 - Submit a PR
 
-## Running Cap
+## Running Vexy Screensese
 
 ### Development Requirements
 
@@ -51,16 +51,16 @@ To run only one of them, use `bun run dev:desktop` or `bun run dev:web` respecti
 ### `@cap/desktop` (desktop app)
 
 When running `@cap/desktop` from a terminal on macOS,
-you will need to grant permissions (screen recording, microphone, etc.) to the terminal, not the Cap app.
+you will need to grant permissions (screen recording, microphone, etc.) to the terminal, not the Vexy Screensese app.
 For example, if you run `bun run dev:desktop` in the macOS `Terminal.app`,
-you will need to grant permissions to it instead of `Cap - Development.app`.
+you will need to grant permissions to it instead of `Vexy Screensese - Development.app`.
 
 #### Where are my recordings stored?
 
-You can find your recordings at `~/Library/Application Support/so.cap.desktop.dev/recordings` on macOS,
-and `%programfiles%/so.cap.desktop.dev/recordings` on Windows.
+You can find your recordings at `~/Library/Application Support/dev.vexy.screensese.dev/recordings` on macOS,
+and `%programfiles%/dev.vexy.screensese.dev/recordings` on Windows.
 
-### `@cap/web` (cap.so website)
+### `@cap/web` (screensese.vexy.dev website)
 
 When running `bun run dev` or `bun run dev:web`, a MySQL database and MinIO S3 server will also be using Docker.
 If you want to _only_ run the `@cap/web` NextJS app, `cd` into `./apps/web` and run `bun run dev`.

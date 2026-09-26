@@ -1,6 +1,8 @@
 #![recursion_limit = "256"]
 
 mod api;
+mod vexy_exporter;
+mod vexy_zoom;
 mod audio;
 mod audio_library;
 mod audio_meter;
@@ -818,7 +820,7 @@ fn build_macos_app_menu(app_handle: &AppHandle) -> tauri::Result<Menu<tauri::Wry
         .product_name
         .as_ref()
         .map(|name| format!("Quit {name}"))
-        .unwrap_or_else(|| "Quit Cap".to_string());
+        .unwrap_or_else(|| "Quit Vexy Screensese".to_string());
 
     let window_menu = Submenu::with_id_and_items(
         app_handle,
@@ -3639,7 +3641,7 @@ fn show_exit_blocked(app: &AppHandle, reason: ExitBlocked) {
     );
     app.dialog()
         .message(reason.message())
-        .title("Cap is still busy")
+        .title("Vexy Screensese is still busy")
         .kind(tauri_plugin_dialog::MessageDialogKind::Warning)
         .show(|_| {});
 }
@@ -3742,7 +3744,7 @@ fn restart_app(app: AppHandle) -> Result<(), String> {
             app.request_restart();
             Ok(())
         }
-        Ok(false) => Err("Cap is already shutting down.".into()),
+        Ok(false) => Err("Vexy Screensese is already shutting down.".into()),
         Err(reason) => Err(reason.message().into()),
     }
 }
@@ -5066,6 +5068,50 @@ async fn update_project_config_in_memory(
 
 #[tauri::command]
 #[specta::specta]
+#[instrument(skip(window, editor_instance))]
+async fn vexy_exporter(
+    window: tauri::Window,
+    editor_instance: WindowEditorInstance,
+    kind: String,
+    output: Option<String>,
+) -> Result<String, String> {
+    use tauri::Emitter;
+    let job = vexy_exporter::job_name();
+    let arguments = vexy_exporter::arguments(&kind, &editor_instance.project_path, output.as_deref(), &job)?;
+    // Only the two renders write a file; for "settings-set" `output` is the JSON to save.
+    let target = matches!(kind.as_str(), "burn" | "overlay")
+        .then(|| output.as_deref().map(std::path::PathBuf::from))
+        .flatten();
+    // Progress goes to the window that asked, and to no other editor that happens to be open.
+    let result = vexy_exporter::run(window.label(), &arguments, |fraction| {
+        let _ = window.emit_to(window.label(), "vexy-exporter-progress", fraction);
+    })
+    .await;
+    if let (Err(_), Some(target)) = (&result, target.as_deref()) {
+        vexy_exporter::remove_partial(target, &job);
+    }
+    result
+}
+
+#[tauri::command]
+#[specta::specta]
+fn vexy_exporter_cancel(window: tauri::Window) -> bool {
+    vexy_exporter::cancel(window.label())
+}
+
+#[tauri::command]
+#[specta::specta]
+#[instrument(skip(editor_instance))]
+async fn generate_vexy_zoom_segments(
+    editor_instance: WindowEditorInstance,
+    style: String,
+) -> Result<Vec<ZoomSegment>, String> {
+    let project = editor_instance.project_config.1.borrow().clone();
+    vexy_zoom::generate(&style, editor_instance.meta(), &editor_instance.recordings, &project)
+}
+
+#[tauri::command]
+#[specta::specta]
 #[instrument(skip(app, editor_instance))]
 async fn generate_zoom_segments_from_clicks(
     app: AppHandle,
@@ -6265,7 +6311,7 @@ async fn editor_delete_project(
 
 async fn open_pricing_page(app: &AppHandle) -> Result<(), String> {
     app.shell()
-        .open("https://cap.so/pricing?ref=desktop", None)
+        .open("https://screensese.vexy.dev/pricing?ref=desktop", None)
         .map_err(|e| e.to_string())
 }
 
@@ -6633,7 +6679,7 @@ fn configure_windows_graphics_recovery(
         cap_rendering::set_force_software_wgpu_adapter(true);
         crash_sentinel::mark_graphics_recovery();
         warn!(
-            "Previous Cap session terminated during GPU initialisation; using Windows software graphics recovery mode for this launch"
+            "Previous Vexy Screensese session terminated during GPU initialisation; using Windows software graphics recovery mode for this launch"
         );
     } else if previous_termination.is_some() {
         info!(
@@ -6700,7 +6746,7 @@ fn configure_camera_blur_recovery(
         crash_sentinel::mark_blur_recovery();
         if stored.is_none() {
             error!(
-                "Previous Cap session died with camera background blur active; disabling blur until the next app update"
+                "Previous Vexy Screensese session died with camera background blur active; disabling blur until the next app update"
             );
         } else {
             warn!("Camera background blur remains disabled by crash recovery for this launch");
@@ -6832,6 +6878,9 @@ fn specta_builder() -> tauri_specta::Builder {
             set_project_config,
             update_project_config_in_memory,
             generate_zoom_segments_from_clicks,
+            generate_vexy_zoom_segments,
+            vexy_exporter,
+            vexy_exporter_cancel,
             generate_keyboard_segments,
             render_screenshot_for_export,
             render_screenshot_project_for_export,
@@ -7087,7 +7136,7 @@ pub async fn run(recording_logging_handle: LoggingHandle, logs_dir: PathBuf) {
                 if let Err(error) = app.run_on_main_thread(move || {
                     handle_single_instance(&handle, args);
                 }) {
-                    warn!(%error, "Could not queue Cap activation");
+                    warn!(%error, "Could not queue Vexy Screensese activation");
                 }
             }
             #[cfg(not(target_os = "linux"))]
@@ -7221,9 +7270,9 @@ pub async fn run(recording_logging_handle: LoggingHandle, logs_dir: PathBuf) {
                         if let Some(pid) = reopen_pid
                         {
                             match tokio::task::spawn_blocking(move || gpui_app::request_gpui_reopen(pid)).await {
-                                Ok(Ok(())) => info!(pid, "Queued a request to reopen Cap GPUI"),
-                                Ok(Err(error)) => warn!(pid, %error, "Could not confirm Cap GPUI reopening; the existing instance remains unchanged"),
-                                Err(error) => warn!(pid, %error, "Cap GPUI reopen forwarding did not finish"),
+                                Ok(Ok(())) => info!(pid, "Queued a request to reopen Vexy Screensese GPUI"),
+                                Ok(Err(error)) => warn!(pid, %error, "Could not confirm Vexy Screensese GPUI reopening; the existing instance remains unchanged"),
+                                Err(error) => warn!(pid, %error, "Vexy Screensese GPUI reopen forwarding did not finish"),
                             }
                         }
                         app.exit(0);
@@ -7338,7 +7387,7 @@ pub async fn run(recording_logging_handle: LoggingHandle, logs_dir: PathBuf) {
                 } else {
                     (
                         option_env!("VITE_SERVER_URL")
-                            .unwrap_or("https://cap.so")
+                            .unwrap_or("https://screensese.vexy.dev")
                             .to_string(),
                         true,
                     )
@@ -7952,7 +8001,7 @@ fn handle_single_instance(app: &AppHandle, args: Vec<String>) {
 
     let action_urls = args
         .iter()
-        .filter(|arg| arg.starts_with("cap-desktop://"))
+        .filter(|arg| arg.starts_with("vexy-screensese://"))
         .filter_map(|arg| tauri::Url::parse(arg).ok())
         .collect::<Vec<_>>();
     if !action_urls.is_empty() {
@@ -7973,7 +8022,7 @@ fn handle_single_instance(app: &AppHandle, args: Vec<String>) {
             .show(&app)
             .await
             {
-                warn!(%error, "Could not show Cap recording controls");
+                warn!(%error, "Could not show Vexy Screensese recording controls");
             }
         });
         return;
@@ -8060,7 +8109,7 @@ struct StartupOpenQueue {
 impl StartupOpenQueue {
     fn request(&mut self, urls: Vec<tauri::Url>) -> Result<Option<StartupOpenDispatch>, String> {
         if self.cancelled {
-            return Err("Cap startup stopped before the project could be opened".into());
+            return Err("Vexy Screensese startup stopped before the project could be opened".into());
         }
         if self.destination == Some(StartupOpenDestination::Desktop) {
             return Ok(Some(StartupOpenDispatch {
@@ -8077,7 +8126,7 @@ impl StartupOpenQueue {
                 continue;
             }
             if self.urls.len() + self.gpui_dispatched.len() + additions.len() >= 64 {
-                return Err("Too many projects were requested while Cap was starting".into());
+                return Err("Too many projects were requested while Vexy Screensese was starting".into());
             }
             additions.push(url);
         }
@@ -8153,11 +8202,11 @@ impl Drop for StartupOpenGuard {
 fn queue_macos_startup_urls(app: &AppHandle, urls: Vec<tauri::Url>) -> Result<(), String> {
     let gate = app
         .try_state::<StartupOpenGate>()
-        .ok_or_else(|| "Cap startup is not ready to receive projects".to_string())?;
+        .ok_or_else(|| "Vexy Screensese startup is not ready to receive projects".to_string())?;
     let dispatch = gate
         .0
         .lock()
-        .map_err(|_| "Cap startup file-open state is unavailable".to_string())?
+        .map_err(|_| "Vexy Screensese startup file-open state is unavailable".to_string())?
         .request(urls)?;
     if let Some(dispatch) = dispatch {
         dispatch_macos_startup_urls(app, dispatch);
@@ -8201,7 +8250,7 @@ fn dispatch_macos_startup_urls(app: &AppHandle, dispatch: StartupOpenDispatch) {
 
     if dispatch.destination == StartupOpenDestination::Gpui {
         let Some(redirect) = app.try_state::<gpui_app::StartupRedirectState>() else {
-            warn!("Cap GPUI startup forwarding state is unavailable");
+            warn!("Vexy Screensese GPUI startup forwarding state is unavailable");
             return;
         };
         if redirect.begin_forwarding() {
@@ -8219,7 +8268,7 @@ fn dispatch_macos_startup_urls(app: &AppHandle, dispatch: StartupOpenDispatch) {
                     if let Some(pid) = forwarded {
                         forwarded_pid = Some(pid);
                     } else {
-                        warn!("Could not forward the requested project batch to Cap GPUI");
+                        warn!("Could not forward the requested project batch to Vexy Screensese GPUI");
                     }
                     let next = app.try_state::<StartupOpenGate>().and_then(|gate| {
                         gate.0
@@ -8242,7 +8291,7 @@ fn dispatch_macos_startup_urls(app: &AppHandle, dispatch: StartupOpenDispatch) {
                         gpui_app::activate_instance(pid);
                     })
                 {
-                    warn!(%error, "Could not activate Cap GPUI after forwarding a project");
+                    warn!(%error, "Could not activate Vexy Screensese GPUI after forwarding a project");
                 }
                 if app
                     .try_state::<gpui_app::StartupRedirectState>()
@@ -8253,7 +8302,7 @@ fn dispatch_macos_startup_urls(app: &AppHandle, dispatch: StartupOpenDispatch) {
             });
         } else {
             cancel_macos_startup_opens(app);
-            warn!("Cap GPUI handoff already finished before the project could be forwarded");
+            warn!("Vexy Screensese GPUI handoff already finished before the project could be forwarded");
         }
         return;
     }
@@ -9229,12 +9278,12 @@ fn open_project_from_path(path: &Path, app: AppHandle) -> Result<(), String> {
     {
         let gate = app
             .try_state::<StartupOpenGate>()
-            .ok_or_else(|| "Cap startup is not ready to receive projects".to_string())?;
+            .ok_or_else(|| "Vexy Screensese startup is not ready to receive projects".to_string())?;
         let ready = {
             let queue = gate
                 .0
                 .lock()
-                .map_err(|_| "Cap startup file-open state is unavailable".to_string())?;
+                .map_err(|_| "Vexy Screensese startup file-open state is unavailable".to_string())?;
             !queue.cancelled && queue.destination == Some(StartupOpenDestination::Desktop)
         };
         if !ready {
@@ -10524,7 +10573,7 @@ mod screenshot_share_cache_tests {
     fn sharing(content_hash: Option<&str>) -> SharingMeta {
         SharingMeta {
             id: String::from("video-id"),
-            link: String::from("https://cap.so/s/video-id"),
+            link: String::from("https://screensese.vexy.dev/s/video-id"),
             content_hash: content_hash.map(str::to_string),
         }
     }
@@ -10534,7 +10583,7 @@ mod screenshot_share_cache_tests {
         let link =
             screenshot_share_link_for_hash(Some(&sharing(Some("hash-a"))), "hash-a").unwrap();
 
-        assert_eq!(link, "https://cap.so/s/video-id");
+        assert_eq!(link, "https://screensese.vexy.dev/s/video-id");
     }
 
     #[test]

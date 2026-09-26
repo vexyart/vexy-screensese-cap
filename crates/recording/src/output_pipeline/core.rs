@@ -835,7 +835,7 @@ const WIRELESS_GAP_THRESHOLD: Duration = Duration::from_millis(160);
 const AUDIO_WALL_CLOCK_TOLERANCE: Duration = Duration::from_millis(100);
 const AUDIO_OVERLAP_TOLERANCE: Duration = Duration::from_millis(5);
 const LONG_SILENCE_LOG_THRESHOLD: Duration = Duration::from_secs(1);
-/// Cap on individual synthesized-silence frames; long fills are emitted as a
+/// Vexy Screensese on individual synthesized-silence frames; long fills are emitted as a
 /// sequence of frames so a multi-second dead zone doesn't allocate one giant
 /// buffer.
 const SILENCE_FRAME_MAX: Duration = Duration::from_secs(1);

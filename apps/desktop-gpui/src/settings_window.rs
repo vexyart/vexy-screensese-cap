@@ -1,3 +1,4 @@
+#![allow(dead_code, unused_variables)]
 //! The settings window: sidebar, General page, Tauri-compatible store.
 //!
 //! Transcribed from `apps/desktop/src/routes/(window-chrome)/settings.tsx`
@@ -149,9 +150,9 @@ impl Page {
         }
     }
 
-    /// The `icon` field. Cap's own icon set where the TSX uses `IconCap*`,
+    /// The `icon` field. Vexy Screensese's own icon set where the TSX uses `IconCap*`,
     /// Lucide's where it uses `IconLucide*` -- except Screenshots, whose
-    /// `IconLucideImage` is served by the Cap picture glyph already embedded
+    /// `IconLucideImage` is served by the Vexy Screensese picture glyph already embedded
     /// for the main window's screenshots button.
     fn icon(self) -> &'static str {
         match self {
@@ -254,7 +255,7 @@ const INSTANT_RESOLUTION_TIERS: &[(u32, &str, &str)] = &[
     (
         1920,
         "1080p",
-        "Clear text and a practical upload size. Recommended with Cap Pro.",
+        "Clear text and a practical upload size. Recommended with Vexy Screensese Pro.",
     ),
     (
         2560,
@@ -269,7 +270,7 @@ const INSTANT_RESOLUTION_TIERS: &[(u32, &str, &str)] = &[
 ];
 
 /// `FREE_INSTANT_MODE_MAX_RESOLUTION`.
-const FREE_INSTANT_MODE_MAX_RESOLUTION: u32 = 1280;
+const FREE_INSTANT_MODE_MAX_RESOLUTION: u32 = 1920;
 
 #[derive(Clone, Copy)]
 enum InstantQualityNotice {
@@ -326,7 +327,7 @@ enum RecordingsTab {
 }
 
 impl RecordingsTab {
-    const ALL: &'static [RecordingsTab] = &[Self::All, Self::Instant, Self::Studio];
+    const ALL: &'static [RecordingsTab] = &[Self::All, Self::Studio];
 
     /// The tab's `id`, which for the two mode tabs is the mode's own
     /// serialized name -- `emptyMessage()` interpolates it directly.
@@ -1037,7 +1038,7 @@ impl SettingsWindow {
     fn delete_recording(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         cx.spawn_in(window, async move |this, cx| {
             let confirmed = crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this recording?",
                 "Yes",
                 "No",
@@ -1162,7 +1163,7 @@ impl SettingsWindow {
     fn delete_screenshot(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         cx.spawn_in(window, async move |this, cx| {
             let confirmed = crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this screenshot?",
                 "Yes",
                 "No",
@@ -1654,7 +1655,6 @@ impl SettingsWindow {
                         window.start_window_move();
                     }),
             )
-            .child(self.render_profile(cx))
             .child(self.render_nav(cx))
             .child(self.render_account(cx))
     }
@@ -1758,7 +1758,7 @@ impl SettingsWindow {
             .flex_1()
             .min_h_0()
             .overflow_y_scroll()
-            .children(Page::ALL.iter().copied().map(|page| {
+            .children(Page::ALL.iter().copied().filter(|page| !matches!(page, Page::Integrations | Page::License | Page::Feedback | Page::Changelog)).map(|page| {
                 let selected = page == self.page;
                 div()
                     .id(SharedString::from(page.slug()))
@@ -1830,7 +1830,7 @@ impl SettingsWindow {
                     .id("settings-previous-versions")
                     .child("View previous versions")
                     .hover(|style| style.text_color(theme.settings_text()))
-                    .on_click(|_, _, cx| cx.open_url("https://cap.so/download/versions")),
+                    .on_click(|_, _, cx| cx.open_url("https://screensese.vexy.dev/download/versions")),
             )
             .child(
                 div()
@@ -1855,26 +1855,6 @@ impl SettingsWindow {
             .border_t_1()
             .border_color(theme.settings_border())
             .child(update_links)
-            .child({
-                let signed_in = store::auth_snapshot().signed_in();
-                let (variant, label) = if self.sign_in_pending {
-                    (ui::ButtonVariant::Gray, "Cancel Sign In")
-                } else if signed_in {
-                    (ui::ButtonVariant::Gray, "Sign Out")
-                } else {
-                    (ui::ButtonVariant::Primary, "Sign In")
-                };
-                self.button(
-                    "settings-sign-in",
-                    (variant, None),
-                    label,
-                    false,
-                    cx,
-                    |this, window, cx| this.toggle_sign_in(window, cx),
-                )
-                .full_width()
-                .height(px(34.))
-            })
     }
 
     fn toggle_sign_in(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -3016,7 +2996,7 @@ impl SettingsWindow {
 
         self.section(
             "Appearance",
-            Some("Match Cap to your system theme or pick a fixed look."),
+            Some("Match Vexy Screensese to your system theme or pick a fixed look."),
             None,
             vec![self.card(true).child(tiles).into_any_element()],
         )
@@ -3026,13 +3006,13 @@ impl SettingsWindow {
     fn render_app_section(&self, cx: &mut Context<Self>) -> impl IntoElement {
         self.section(
             "App",
-            Some("Choose how Cap shows up on your system."),
+            Some("Choose how Vexy Screensese shows up on your system."),
             None,
             vec![
                 self.rows(vec![
                     self.setting_row(
                         "Always show dock icon",
-                        Some("Keep Cap in the dock even when no windows are open."),
+                        Some("Keep Vexy Screensese in the dock even when no windows are open."),
                         // The row is the *inverse* of the stored key.
                         self.toggle(
                             "hide-dock-icon",
@@ -3055,7 +3035,7 @@ impl SettingsWindow {
                         "System notifications",
                         Some(
                             "Show notifications for clipboard copies, saved files, and more. \
-                             You may need to allow Cap in your system's notification settings.",
+                             You may need to allow Vexy Screensese in your system's notification settings.",
                         ),
                         self.toggle(
                             "enable-notifications",
@@ -3169,7 +3149,7 @@ impl SettingsWindow {
                 .child(div().text_size(px(12.)).line_height(px(18.)).text_color(theme.settings_muted()).child(format!("{summary} Resolution is limited by the screen or area you record.")))
                 .when(!self.has_cap_pro, |this| this.child(
                     div().flex().flex_col().items_start().gap(px(12.)).pt(px(12.)).border_t_1().border_color(theme.settings_border())
-                        .child(div().text_size(px(12.)).line_height(px(18.)).child("720p is included. Cap Pro unlocks 1080p, 1440p and 4K for Instant recordings."))
+                        .child(div().text_size(px(12.)).line_height(px(18.)).child("720p is included. Vexy Screensese Pro unlocks 1080p, 1440p and 4K for Instant recordings."))
                         .child(ui::Button::settings(&theme, "instant-quality-pricing", ui::ButtonVariant::Gray, ui::ButtonSize::Sm)
                             .label("View plans ↗").on_click(|_, _, cx| cx.open_url(crate::auth::PRICING_URL)))
                 ))
@@ -3341,7 +3321,7 @@ impl SettingsWindow {
                     ),
                     self.setting_row(
                         "Delete Instant recordings after upload",
-                        Some("Cap removes the local file once it has uploaded successfully."),
+                        Some("Vexy Screensese removes the local file once it has uploaded successfully."),
                         self.toggle(
                             "delete-after-upload",
                             settings.delete_instant_recordings_after_upload,
@@ -3538,7 +3518,7 @@ impl SettingsWindow {
 
         self.section(
             "Storage",
-            Some("Where Cap saves your recordings."),
+            Some("Where Vexy Screensese saves your recordings."),
             None,
             vec![
                 self.card(true)
@@ -3913,7 +3893,7 @@ impl SettingsWindow {
                                 div()
                                     .text_size(px(12.))
                                     .font_weight(FontWeight::MEDIUM)
-                                    .child("Recommended Cap windows are not excluded"),
+                                    .child("Recommended Vexy Screensese windows are not excluded"),
                             )
                             .child(div().text_size(px(10.)).line_height(px(14.)).child(format!(
                                 "Camera, settings, or recording windows can appear as black \
@@ -3976,7 +3956,7 @@ impl SettingsWindow {
                                     .text_size(px(12.))
                                     .line_height(px(16.))
                                     .text_color(theme.settings_muted())
-                                    .child("Which release channel Cap updates from."),
+                                    .child("Which release channel Vexy Screensese updates from."),
                             ),
                     )
                     .child(self.segmented::<UpdateChannel>(
@@ -4012,7 +3992,7 @@ impl SettingsWindow {
 
         self.section(
             "Updates",
-            Some("Choose which Cap builds you receive."),
+            Some("Choose which Vexy Screensese builds you receive."),
             None,
             vec![self.card(false).child(body).into_any_element()],
         )
@@ -4032,7 +4012,7 @@ impl SettingsWindow {
                     .flex()
                     .flex_col()
                     .gap(px(6.))
-                    .child(div().text_size(px(13.)).child("Cap Server URL"))
+                    .child(div().text_size(px(13.)).child("Vexy Screensese Server URL"))
                     .child(self.text_field(Field::ServerUrl, cx)),
             )
             .child(
@@ -4074,7 +4054,7 @@ impl SettingsWindow {
 
         self.section(
             "Self-host",
-            Some("Only change this if you are running your own instance of Cap Web."),
+            Some("Only change this if you are running your own instance of Vexy Screensese Web."),
             None,
             vec![self.card(true).child(body).into_any_element()],
         )
@@ -4123,7 +4103,7 @@ impl SettingsWindow {
                     self.setting_row(
                         "Share anonymous telemetry",
                         Some(
-                            "Cap uses anonymous telemetry to improve reliability and fix bugs. We \
+                            "Vexy Screensese uses anonymous telemetry to improve reliability and fix bugs. We \
                          never collect recording contents, window titles, file paths, or \
                          personal information.",
                         ),
@@ -4530,8 +4510,8 @@ mod tests {
             Some("http://localhost:3000".to_string())
         );
         // `new URL()` throws on these, and the handler never runs.
-        assert_eq!(origin_of("cap.so"), None);
-        assert_eq!(origin_of("ftp://cap.so"), None);
+        assert_eq!(origin_of("screensese.vexy.dev"), None);
+        assert_eq!(origin_of("ftp://screensese.vexy.dev"), None);
         assert_eq!(origin_of(""), None);
     }
 
@@ -4600,21 +4580,21 @@ mod tests {
     #[test]
     fn default_exclusions_are_covered_by_title() {
         let default = WindowExclusion {
-            window_title: Some("Cap Camera".into()),
+            window_title: Some("Vexy Screensese Camera".into()),
             ..Default::default()
         };
         assert!(covers_default_exclusion(&default, &default));
         assert!(covers_default_exclusion(
             &WindowExclusion {
-                owner_name: Some("Cap".into()),
-                window_title: Some("Cap Camera".into()),
+                owner_name: Some("Vexy Screensese".into()),
+                window_title: Some("Vexy Screensese Camera".into()),
                 ..Default::default()
             },
             &default
         ));
         assert!(!covers_default_exclusion(
             &WindowExclusion {
-                window_title: Some("Cap Settings".into()),
+                window_title: Some("Vexy Screensese Settings".into()),
                 ..Default::default()
             },
             &default
@@ -4733,9 +4713,9 @@ mod tests {
     #[test]
     fn the_three_tabs_are_all_instant_studio() {
         let ids: Vec<&str> = RecordingsTab::ALL.iter().map(|tab| tab.id()).collect();
-        assert_eq!(ids, ["all", "instant", "studio"]);
+        assert_eq!(ids, ["all", "studio"]);
         let labels: Vec<&str> = RecordingsTab::ALL.iter().map(|tab| tab.label()).collect();
-        assert_eq!(labels, ["Show all", "Instant", "Studio"]);
+        assert_eq!(labels, ["Show all", "Studio"]);
         assert_eq!(RecordingsTab::All.icon(), None, "Show all has no glyph");
         assert_eq!(RecordingsTab::Studio.icon(), Some("icons/film-cut.svg"));
         assert_eq!(RecordingsTab::Instant.icon(), Some("icons/instant.svg"));

@@ -23,13 +23,13 @@ name = "studio-finalization-benchmark"
 path = "../../crates/recording/examples/studio-finalization-benchmark.rs"
 
 [package.metadata.bundle]
-name = "Cap GPUI"
-identifier = "so.cap.desktop.gpui"
+name = "Vexy Screensese GPUI"
+identifier = "dev.vexy.screensese.gpui"
 icon = ["assets/dock-icon.png"]
 category = "public.app-category.productivity"
 osx_minimum_system_version = "12.3"
 osx_info_plist_exts = ["resources/Info.plist"]
-osx_url_schemes = ["cap-desktop"]
+osx_url_schemes = ["vexy-screensese"]
 
 [dependencies]
 cap-audio = { path = "../../crates/audio" }

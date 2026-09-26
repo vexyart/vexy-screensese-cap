@@ -27,7 +27,7 @@ describe("marketing delivery templates", () => {
 	test("logo and text share the same zero left padding", () => {
 		const mjml = renderMjml(freeWelcome);
 		expect(mjml).toContain(`width="${logo.width}px" align="left"`);
-		expect(mjml).toContain('src="img/cap-logo.png" alt="Cap"');
+		expect(mjml).toContain('src="img/cap-logo.png" alt="Vexy Screensese"');
 		expect(mjml).toContain('padding="0 0 24px"');
 		expect(mjml).toContain('padding="0 0 16px"');
 	});

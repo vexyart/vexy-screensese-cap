@@ -1,7 +1,7 @@
 //! Resolves the credentials `cap upload` needs without making an agent hunt for an API key.
 //!
 //! Priority: explicit `CAP_API_KEY`/`CAP_SERVER_URL` env vars (for CI/headless), then the login the
-//! desktop app already stored. The CLI is the same product as Cap Desktop, so if the user is signed
+//! desktop app already stored. The CLI is the same product as Vexy Screensese Desktop, so if the user is signed
 //! in there, `cap upload` just works — no key to copy, no env var to set. The desktop persists its
 //! auth as plain JSON via tauri-plugin-store, so we read it directly without any Tauri dependency.
 
@@ -14,19 +14,19 @@ use serde_json::Value;
 use crate::atomic;
 use crate::{OutputFormat, write_json};
 
-pub const DEFAULT_SERVER: &str = "https://cap.so";
+pub const DEFAULT_SERVER: &str = "https://screensese.vexy.dev";
 const AGENT_KEYRING_SERVICE: &str = "so.cap.cli";
 const AGENT_KEYRING_USER: &str = "agent-api";
 const AGENT_GRANTS_KEYRING_USER: &str = "agent-access-grants";
 // Prod first, then the dev bundle, so a released install wins on a machine that has both.
-const DESKTOP_BUNDLE_IDS: [&str; 2] = ["so.cap.desktop", "so.cap.desktop.dev"];
+const DESKTOP_BUNDLE_IDS: [&str; 2] = ["dev.vexy.screensese", "dev.vexy.screensese.dev"];
 
 #[derive(Serialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum CredentialSource {
     /// CAP_API_KEY env var.
     Env,
-    /// The login stored by Cap Desktop.
+    /// The login stored by Vexy Screensese Desktop.
     Desktop,
 }
 
@@ -76,23 +76,23 @@ fn normalize_server(server: String) -> String {
 
 fn validate_agent_server(server: String) -> Result<String, String> {
     let server = normalize_server(server);
-    let url = url::Url::parse(&server).map_err(|_| "The Cap server URL is invalid".to_string())?;
+    let url = url::Url::parse(&server).map_err(|_| "The Vexy Screensese server URL is invalid".to_string())?;
     if !url.username().is_empty()
         || url.password().is_some()
         || url.query().is_some()
         || url.fragment().is_some()
     {
         return Err(
-            "The Cap server URL cannot include credentials, a query, or a fragment".to_string(),
+            "The Vexy Screensese server URL cannot include credentials, a query, or a fragment".to_string(),
         );
     }
     let hostname = url
         .host_str()
-        .ok_or_else(|| "The Cap server URL must include a host".to_string())?;
+        .ok_or_else(|| "The Vexy Screensese server URL must include a host".to_string())?;
     let is_loopback = matches!(hostname, "localhost" | "127.0.0.1" | "::1" | "[::1]");
     if url.scheme() != "https" && !(url.scheme() == "http" && is_loopback) {
         return Err(
-            "Cap CLI agent credentials require HTTPS. HTTP is allowed only for loopback development servers."
+            "Vexy Screensese CLI agent credentials require HTTPS. HTTP is allowed only for loopback development servers."
                 .to_string(),
         );
     }
@@ -467,8 +467,8 @@ pub fn resolve() -> Result<Credentials, String> {
     }
 
     Err(
-        "Not signed in. Run `cap auth login` (needs a browser), sign in to Cap Desktop (the CLI \
-         reuses its login), or create a CLI API key in the Cap dashboard under Settings -> Account \
+        "Not signed in. Run `cap auth login` (needs a browser), sign in to Vexy Screensese Desktop (the CLI \
+         reuses its login), or create a CLI API key in the Vexy Screensese dashboard under Settings -> Account \
          and set it as CAP_API_KEY."
             .to_string(),
     )
@@ -567,7 +567,7 @@ async fn verify_agent_status(credentials: &AgentCredentials) -> AgentVerificatio
                 expires_at: None,
                 scopes: None,
                 hint: Some(
-                    "The credential is present, but the Cap server could not be reached"
+                    "The credential is present, but the Vexy Screensese server could not be reached"
                         .to_string(),
                 ),
             };
@@ -581,7 +581,7 @@ async fn verify_agent_status(credentials: &AgentCredentials) -> AgentVerificatio
             expires_at: None,
             scopes: None,
             hint: Some(
-                "The Cap server rejected this credential. Run `cap auth login` again".to_string(),
+                "The Vexy Screensese server rejected this credential. Run `cap auth login` again".to_string(),
             ),
         };
     }
@@ -593,7 +593,7 @@ async fn verify_agent_status(credentials: &AgentCredentials) -> AgentVerificatio
             expires_at: None,
             scopes: None,
             hint: Some(format!(
-                "The credential is present, but Cap could not verify it (HTTP {})",
+                "The credential is present, but Vexy Screensese could not verify it (HTTP {})",
                 response.status()
             )),
         };
@@ -607,7 +607,7 @@ async fn verify_agent_status(credentials: &AgentCredentials) -> AgentVerificatio
                 status: AuthVerificationStatus::Unavailable,
                 expires_at: None,
                 scopes: None,
-                hint: Some("Cap returned an invalid authentication status".to_string()),
+                hint: Some("Vexy Screensese returned an invalid authentication status".to_string()),
             };
         }
     };
@@ -622,7 +622,7 @@ async fn verify_agent_status(credentials: &AgentCredentials) -> AgentVerificatio
         expires_at: status.expires_at,
         scopes: Some(status.scopes),
         hint: (!status.authenticated).then(|| {
-            "The Cap server rejected this credential. Run `cap auth login` again".to_string()
+            "The Vexy Screensese server rejected this credential. Run `cap auth login` again".to_string()
         }),
     }
 }
@@ -721,7 +721,7 @@ pub async fn status(format: OutputFormat) -> Result<(), String> {
                     AuthStatusSource::Env => "environment credential",
                     AuthStatusSource::Keyring => "OS credential store",
                     AuthStatusSource::File => "permission-restricted file",
-                    AuthStatusSource::Desktop => "Cap Desktop login",
+                    AuthStatusSource::Desktop => "Vexy Screensese Desktop login",
                     AuthStatusSource::None => "none",
                 };
                 println!("authenticated: yes (via {source})");
@@ -756,18 +756,18 @@ mod tests {
     #[test]
     fn agent_servers_require_https_except_for_loopback_development() {
         assert_eq!(
-            validate_agent_server("https://cap.so/".to_string()).unwrap(),
-            "https://cap.so"
+            validate_agent_server("https://screensese.vexy.dev/".to_string()).unwrap(),
+            "https://screensese.vexy.dev"
         );
         assert!(validate_agent_server("http://127.0.0.1:3000".to_string()).is_ok());
         assert!(validate_agent_server("http://[::1]:3000".to_string()).is_ok());
         assert!(validate_agent_server("http://localhost:3000".to_string()).is_ok());
         for server in [
-            "http://cap.so",
-            "ftp://cap.so",
-            "https://user:secret@cap.so",
-            "https://cap.so?token=secret",
-            "https://cap.so#secret",
+            "http://screensese.vexy.dev",
+            "ftp://screensese.vexy.dev",
+            "https://user:secret@screensese.vexy.dev",
+            "https://screensese.vexy.dev?token=secret",
+            "https://screensese.vexy.dev#secret",
         ] {
             assert!(validate_agent_server(server.to_string()).is_err());
         }

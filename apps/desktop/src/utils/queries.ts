@@ -297,6 +297,9 @@ export function createOptionsQuery() {
 	if (state.cameraID !== undefined && !isStoredCameraId(state.cameraID)) {
 		setState("cameraID", null);
 	}
+	createEffect(() => {
+		if ((state.mode as string) === "instant") setState("mode", "studio");
+	});
 
 	const setOptions = new Proxy(setState, {
 		apply(target, thisArg, args) {

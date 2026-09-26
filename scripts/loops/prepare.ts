@@ -69,7 +69,7 @@ const profiles = source.map((contact) => {
 	const matchingUsers = byEmail.get(email) ?? [];
 	if (matchingUsers.length > 1)
 		throw new Error(
-			"Multiple Cap identities match an email; resolve before importing",
+			"Multiple Vexy Screensese identities match an email; resolve before importing",
 		);
 	const user = matchingUsers[0];
 	const video = user ? videoMap.get(user.id) : undefined;

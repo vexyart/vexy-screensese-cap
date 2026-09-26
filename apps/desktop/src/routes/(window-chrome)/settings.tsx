@@ -237,31 +237,11 @@ export default function Settings(props: RouteSectionProps) {
 			icon: IconCapCaptions,
 		},
 		{
-			href: "integrations",
-			name: "Integrations",
-			icon: IconLucideUnplug,
-		},
-		{
-			href: "license",
-			name: "Plan & license",
-			icon: IconLucideGift,
-		},
-		{
 			href: "experimental",
 			name: "Experimental",
 			icon: IconCapSettings,
 		},
-		{
-			href: "feedback",
-			name: "Feedback",
-			icon: IconLucideMessageSquarePlus,
-		},
-		{
-			href: "changelog",
-			name: "Changelog",
-			icon: IconLucideBell,
-		},
-	];
+		];
 	const accountName = createMemo(() => {
 		if (!auth()) return "Click to sign in";
 		if (!userProfile.isSuccess) return "Signed in";
@@ -432,7 +412,7 @@ export default function Settings(props: RouteSectionProps) {
 
 			if (!update) {
 				await dialog.message(
-					"You're already using the latest version of Cap.",
+					"You're already using the latest version of Vexy Screensese.",
 					{
 						title: "No Update Available",
 						kind: "info",
@@ -442,8 +422,8 @@ export default function Settings(props: RouteSectionProps) {
 			}
 
 			const shouldUpdate = await dialog.confirm(
-				`Version ${update.version} of Cap is available, would you like to install it?`,
-				{ title: "Update Cap", okLabel: "Update", cancelLabel: "Ignore" },
+				`Version ${update.version} of Vexy Screensese is available, would you like to install it?`,
+				{ title: "Update Vexy Screensese", okLabel: "Update", cancelLabel: "Ignore" },
 			);
 
 			if (shouldUpdate) navigate("/update");
@@ -451,11 +431,11 @@ export default function Settings(props: RouteSectionProps) {
 			console.error("Failed to check for updates:", e);
 			const openDownload = await dialog
 				.confirm(
-					"Couldn't check for updates automatically. You can download the latest version of Cap from cap.so/download \u2014 your data won't be lost.",
-					{ title: "Update Cap", okLabel: "Download", cancelLabel: "Later" },
+					"Couldn't check for updates automatically. You can download the latest version of Vexy Screensese from screensese.vexy.dev/download \u2014 your data won't be lost.",
+					{ title: "Update Vexy Screensese", okLabel: "Download", cancelLabel: "Later" },
 				)
 				.catch(() => false);
-			if (openDownload) await shell.open("https://cap.so/download");
+			if (openDownload) await shell.open("https://screensese.vexy.dev/download");
 		} finally {
 			setIsCheckingForUpdates(false);
 		}
@@ -470,7 +450,7 @@ export default function Settings(props: RouteSectionProps) {
 				<div class="cap-settings-window-spacer" data-tauri-drag-region />
 				<button
 					type="button"
-					class="cap-settings-profile flex h-11 gap-2 items-center mx-2 mt-2 mb-3 px-2 py-1.5 rounded-lg text-left transition-colors hover:bg-gray-3"
+					class="cap-settings-profile hidden h-11 gap-2 items-center mx-2 mt-2 mb-3 px-2 py-1.5 rounded-lg text-left transition-colors hover:bg-gray-3"
 					data-tauri-drag-region="false"
 					onClick={handleProfileClick}
 				>
@@ -539,7 +519,7 @@ export default function Settings(props: RouteSectionProps) {
 										type="button"
 										class="text-gray-11 hover:text-gray-12 underline transition-colors"
 										onClick={() =>
-											shell.open("https://cap.so/download/versions")
+											shell.open("https://screensese.vexy.dev/download/versions")
 										}
 									>
 										View previous versions
@@ -558,21 +538,7 @@ export default function Settings(props: RouteSectionProps) {
 							</div>
 						)}
 					</Show>
-					<Show
-						when={authLoaded()}
-						fallback={
-							<div class="h-9 w-full rounded-lg bg-gray-4 animate-pulse" />
-						}
-					>
-						{auth() ? (
-							<Button onClick={handleAuth} variant="gray" class="w-full">
-								Sign Out
-							</Button>
-						) : (
-							<SignInButton>Sign In</SignInButton>
-						)}
-					</Show>
-				</div>
+					</div>
 			</div>
 			<div class="cap-settings-content overflow-y-hidden flex-1 min-w-0">
 				<CapErrorBoundary>

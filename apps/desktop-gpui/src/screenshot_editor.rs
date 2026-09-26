@@ -2328,7 +2328,7 @@ impl ScreenshotEditorWindow {
         let bundle = self.bundle.clone();
         cx.spawn_in(window, async move |_this, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Vexy Screensese",
                 "Are you sure you want to delete this screenshot?",
                 "Yes",
                 "No",
@@ -4269,7 +4269,7 @@ impl ScreenshotEditorWindow {
     }
 
     /// `ScreenshotEditorSkeleton` (`screenshot-editor-skeleton.tsx`): the
-    /// header's three clusters as `rounded-lg` placeholders, and the Cap logo
+    /// header's three clusters as `rounded-lg` placeholders, and the Vexy Screensese logo
     /// spinning over a flat preview.
     fn render_skeleton(&self, _window: &Window) -> impl IntoElement {
         let theme = self.theme;

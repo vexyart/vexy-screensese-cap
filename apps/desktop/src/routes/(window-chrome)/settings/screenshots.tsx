@@ -325,14 +325,6 @@ function ScreenshotItem(props: {
 				</TooltipIconButton>
 
 				<TooltipIconButton
-					tooltipText={props.shareTooltipText}
-					onClick={props.onCreateShareableLink}
-					disabled={props.isSharing}
-				>
-					<IconLucideLink class="size-4" />
-				</TooltipIconButton>
-
-				<TooltipIconButton
 					tooltipText="Delete"
 					onClick={async () => {
 						if (

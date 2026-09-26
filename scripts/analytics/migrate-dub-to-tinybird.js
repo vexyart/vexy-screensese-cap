@@ -2481,7 +2481,7 @@ export const REGIONS = {
 	"SC-02": "Anse Boileau",
 	"SC-03": "Anse Etoile",
 	"SC-05": "Anse Royale",
-	"SC-04": "Au Cap",
+	"SC-04": "Au Vexy Screensese",
 	"SC-06": "Baie Lazare",
 	"SC-07": "Baie Sainte Anne",
 	"SC-08": "Beau Vallon",

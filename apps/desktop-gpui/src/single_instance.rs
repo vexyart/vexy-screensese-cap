@@ -44,16 +44,16 @@ pub fn acquire() {
             Ok(Some(lock)) => lock,
             Ok(None) => std::process::exit(0),
             Err(error) => {
-                tracing::error!(%error, "Could not acquire the Cap GPUI instance lock");
+                tracing::error!(%error, "Could not acquire the Vexy Screensese GPUI instance lock");
                 std::process::exit(1);
             }
         };
         if INSTANCE_LOCK.set(lock).is_err() {
-            tracing::error!("The Cap GPUI instance lock was initialized twice");
+            tracing::error!("The Vexy Screensese GPUI instance lock was initialized twice");
             std::process::exit(1);
         }
         if let Err(error) = publish_macos_pidfile(&path) {
-            tracing::error!(%error, "Could not publish the Cap GPUI instance pidfile");
+            tracing::error!(%error, "Could not publish the Vexy Screensese GPUI instance pidfile");
             std::process::exit(1);
         }
     }
@@ -67,11 +67,11 @@ pub fn acquire() {
         && is_cap_gpui(pid)
     {
         match forward_linux_reopen(&path, pid as u32) {
-            Ok(()) => tracing::info!(pid, "Requested the existing Cap GPUI controls"),
+            Ok(()) => tracing::info!(pid, "Requested the existing Vexy Screensese GPUI controls"),
             Err(error) => tracing::warn!(
                 pid,
                 %error,
-                "Could not reopen Cap GPUI; the existing instance remains unchanged"
+                "Could not reopen Vexy Screensese GPUI; the existing instance remains unchanged"
             ),
         }
         std::process::exit(0);
@@ -88,13 +88,13 @@ pub fn acquire() {
 
     #[cfg(target_os = "linux")]
     if let Err(error) = start_linux_reopen(&path) {
-        tracing::error!(%error, "could not start Cap GPUI activation");
+        tracing::error!(%error, "could not start Vexy Screensese GPUI activation");
         std::process::exit(1);
     }
 
     #[cfg(target_os = "macos")]
     if let Err(error) = start_deep_link_forwarding(&path) {
-        tracing::error!(%error, "could not start Cap GPUI deep-link forwarding");
+        tracing::error!(%error, "could not start Vexy Screensese GPUI deep-link forwarding");
         std::process::exit(1);
     }
 }
@@ -167,7 +167,7 @@ impl MacInstanceLock {
             || metadata.mode() & 0o077 != 0
         {
             return Err(std::io::Error::other(
-                "The Cap GPUI instance lock is not a private file",
+                "The Vexy Screensese GPUI instance lock is not a private file",
             ));
         }
         if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
@@ -181,7 +181,7 @@ impl MacInstanceLock {
         let current = path.symlink_metadata()?;
         if !current.is_file() || current.dev() != metadata.dev() || current.ino() != metadata.ino()
         {
-            return Err(std::io::Error::other("The Cap GPUI instance lock changed"));
+            return Err(std::io::Error::other("The Vexy Screensese GPUI instance lock changed"));
         }
         Ok(Some(Self {
             file,
@@ -199,7 +199,7 @@ impl Drop for MacInstanceLock {
         if self.owner_pid == unsafe { libc::getpid() }
             && unsafe { libc::flock(self.file.as_raw_fd(), libc::LOCK_UN) } != 0
         {
-            tracing::warn!(error = %std::io::Error::last_os_error(), "Could not release the Cap GPUI instance lock");
+            tracing::warn!(error = %std::io::Error::last_os_error(), "Could not release the Vexy Screensese GPUI instance lock");
         }
     }
 }
@@ -216,7 +216,7 @@ fn read_macos_instance_file(path: &Path) -> std::io::Result<String> {
     if !metadata.is_file() || metadata.len() > 128 {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Invalid Cap GPUI instance metadata",
+            "Invalid Vexy Screensese GPUI instance metadata",
         ));
     }
     let mut bytes = Vec::new();
@@ -224,13 +224,13 @@ fn read_macos_instance_file(path: &Path) -> std::io::Result<String> {
     if bytes.len() > 128 {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Cap GPUI instance metadata changed",
+            "Vexy Screensese GPUI instance metadata changed",
         ));
     }
     String::from_utf8(bytes).map_err(|_| {
         std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Invalid Cap GPUI instance metadata encoding",
+            "Invalid Vexy Screensese GPUI instance metadata encoding",
         )
     })
 }
@@ -269,7 +269,7 @@ fn acquire_macos_instance(
     }
     if let Some(pid) = incumbent {
         if let Err(error) = forward_macos_deep_links(path, pid, arguments) {
-            tracing::warn!(pid, %error, "Could not forward to Cap GPUI; the existing instance remains unchanged");
+            tracing::warn!(pid, %error, "Could not forward to Vexy Screensese GPUI; the existing instance remains unchanged");
         }
         if macos_instance_pid(path)? == Some(pid) {
             activate(pid);
@@ -277,7 +277,7 @@ fn acquire_macos_instance(
         return Ok(None);
     }
     if lock.is_none() {
-        tracing::warn!("Cap GPUI is still starting; the existing instance remains unchanged");
+        tracing::warn!("Vexy Screensese GPUI is still starting; the existing instance remains unchanged");
     }
     Ok(lock)
 }
@@ -311,7 +311,7 @@ fn forward_macos_deep_links(
         .take(33)
         .collect::<Vec<_>>();
     if urls.len() > 32 {
-        return Err(std::io::Error::other("Too many forwarded Cap deep links"));
+        return Err(std::io::Error::other("Too many forwarded Vexy Screensese deep links"));
     }
     let started = std::time::Instant::now();
     let timeout = std::time::Duration::from_secs(2);
@@ -330,7 +330,7 @@ fn forward_macos_deep_links(
         if macos_instance_pid(path)? != Some(pid) {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::NotConnected,
-                "The Cap GPUI instance changed before forwarding",
+                "The Vexy Screensese GPUI instance changed before forwarding",
             ));
         }
         send_macos_forwarded_request(endpoint, url, started, timeout)?;
@@ -366,7 +366,7 @@ fn read_macos_forwarding_endpoint(
     {
         return Err(std::io::Error::new(
             std::io::ErrorKind::PermissionDenied,
-            "Cap GPUI endpoint is not private owner metadata",
+            "Vexy Screensese GPUI endpoint is not private owner metadata",
         ));
     }
     let mut contents = String::new();
@@ -374,7 +374,7 @@ fn read_macos_forwarding_endpoint(
     if contents.len() > 128 {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Cap GPUI endpoint changed",
+            "Vexy Screensese GPUI endpoint changed",
         ));
     }
     Ok(parse_forwarding_endpoint(&contents).filter(|endpoint| endpoint.pid == pid))
@@ -391,7 +391,7 @@ fn forwarding_time_remaining(
         .ok_or_else(|| {
             std::io::Error::new(
                 std::io::ErrorKind::TimedOut,
-                "Cap GPUI forwarding timed out",
+                "Vexy Screensese GPUI forwarding timed out",
             )
         })
 }
@@ -423,7 +423,7 @@ fn send_macos_forwarded_request(
             Ok(0) => {
                 return Err(std::io::Error::new(
                     std::io::ErrorKind::WriteZero,
-                    "Cap GPUI closed its forwarding connection",
+                    "Vexy Screensese GPUI closed its forwarding connection",
                 ));
             }
             Ok(written) => pending = &pending[written..],
@@ -443,7 +443,7 @@ fn send_macos_forwarded_request(
                 Ok(_) => {
                     return Err(std::io::Error::new(
                         std::io::ErrorKind::InvalidData,
-                        "Cap GPUI did not acknowledge the reopen request",
+                        "Vexy Screensese GPUI did not acknowledge the reopen request",
                     ));
                 }
                 Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
@@ -465,7 +465,7 @@ fn acknowledge_reopen(
     if !enqueue() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::BrokenPipe,
-            "Cap GPUI could not queue the reopen request",
+            "Vexy Screensese GPUI could not queue the reopen request",
         ));
     }
     writer.write_all(&[REOPEN_ACK])
@@ -576,7 +576,7 @@ fn write_linux_reopen_actions(
     if actions.len() > MAX_FORWARDED_DEEP_LINK_BYTES {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Too many forwarded Cap action bytes",
+            "Too many forwarded Vexy Screensese action bytes",
         ));
     }
     let mut header = linux_reopen_payload(owner);
@@ -596,11 +596,11 @@ fn parse_linux_reopen_action(raw: &str) -> std::io::Result<crate::deeplink::Deep
     let invalid = || {
         std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Invalid forwarded Cap action URL",
+            "Invalid forwarded Vexy Screensese action URL",
         )
     };
     if raw.len() > MAX_FORWARDED_DEEP_LINK_BYTES
-        || !(raw.starts_with("cap-desktop://") || raw.starts_with("cap://"))
+        || !(raw.starts_with("vexy-screensese://") || raw.starts_with("cap://"))
     {
         return Err(invalid());
     }
@@ -623,7 +623,7 @@ fn linux_reopen_action_payload(
         {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
-                "Too many forwarded Cap actions",
+                "Too many forwarded Vexy Screensese actions",
             ));
         }
         payload.extend_from_slice(&(argument.len() as u32).to_be_bytes());
@@ -640,7 +640,7 @@ fn read_linux_reopen_actions(
     let invalid = || {
         std::io::Error::new(
             std::io::ErrorKind::InvalidData,
-            "Invalid forwarded Cap action payload",
+            "Invalid forwarded Vexy Screensese action payload",
         )
     };
     let mut request = [0; 56];
@@ -761,7 +761,7 @@ fn start_linux_reopen(path: &Path) -> std::io::Result<()> {
                 let result = connection
                     .and_then(|mut stream| receive_linux_reopen(&mut stream, owner, &requests));
                 if let Err(error) = result {
-                    tracing::warn!(%error, "Rejected a Cap GPUI activation request");
+                    tracing::warn!(%error, "Rejected a Vexy Screensese GPUI activation request");
                 }
             }
         })?;
@@ -860,7 +860,7 @@ pub fn init_linux_reopen(cx: &mut gpui::App) {
                 if linux_reopen_allowed(current.phase, current.mode(), current.instant_cleanup_safe()) {
                     crate::app_windows::show_main_window(cx);
                 } else {
-                    tracing::info!("Cap controls remain hidden while recording is changing state or cannot pause");
+                    tracing::info!("Vexy Screensese controls remain hidden while recording is changing state or cannot pause");
                 }
             });
         }
@@ -888,7 +888,7 @@ fn acquire_windows_instance(path: &Path) {
     if mutex.is_null() {
         tracing::error!(
             error = last_error,
-            "could not acquire the Cap GPUI instance mutex"
+            "could not acquire the Vexy Screensese GPUI instance mutex"
         );
         std::process::exit(1);
     }
@@ -896,7 +896,7 @@ fn acquire_windows_instance(path: &Path) {
     if last_error == ERROR_ALREADY_EXISTS {
         for _ in 0..40 {
             if let Some(pid) = windows_instance_pid(path) {
-                tracing::info!(pid, "Cap GPUI is already running; bringing it forward");
+                tracing::info!(pid, "Vexy Screensese GPUI is already running; bringing it forward");
                 forward_windows_deep_links(path, pid);
                 activate_windows_instance(pid);
                 break;
@@ -910,12 +910,12 @@ fn acquire_windows_instance(path: &Path) {
 
     if INSTANCE_MUTEX.set(mutex as usize).is_err() {
         let _ = unsafe { CloseHandle(mutex) };
-        tracing::error!("the Cap GPUI instance mutex was initialized twice");
+        tracing::error!("the Vexy Screensese GPUI instance mutex was initialized twice");
         std::process::exit(1);
     }
 
     if let Err(error) = start_deep_link_forwarding(path) {
-        tracing::error!(%error, "could not start Cap GPUI deep-link forwarding");
+        tracing::error!(%error, "could not start Vexy Screensese GPUI deep-link forwarding");
         std::process::exit(1);
     }
 }
@@ -959,16 +959,16 @@ fn start_deep_link_forwarding(path: &Path) -> std::io::Result<()> {
                                 let result = stream.set_write_timeout(Some(std::time::Duration::from_secs(2)))
                                     .and_then(|()| acknowledge_reopen(&mut stream, crate::deeplink::submit_reopen));
                                 if let Err(error) = result {
-                                    tracing::warn!(%error, "could not acknowledge the Cap GPUI reopen request");
+                                    tracing::warn!(%error, "could not acknowledge the Vexy Screensese GPUI reopen request");
                                 }
                             }
                             Err(error) => {
-                                tracing::warn!(%error, "rejected a forwarded Cap deep link");
+                                tracing::warn!(%error, "rejected a forwarded Vexy Screensese deep link");
                             }
                         }
                     }
                     Err(error) => {
-                        tracing::warn!(%error, "could not accept a forwarded Cap deep link");
+                        tracing::warn!(%error, "could not accept a forwarded Vexy Screensese deep link");
                     }
                 }
             }
@@ -1036,7 +1036,7 @@ fn forward_windows_deep_links(path: &Path, pid: u32) {
         endpoint
     });
     let Some(endpoint) = endpoint else {
-        tracing::warn!("could not find the running Cap GPUI deep-link endpoint");
+        tracing::warn!("could not find the running Vexy Screensese GPUI deep-link endpoint");
         return;
     };
 
@@ -1049,7 +1049,7 @@ fn forward_windows_deep_links(path: &Path, pid: u32) {
                 stream.write_all(url.as_bytes())
             });
         if let Err(error) = result {
-            tracing::warn!(%error, "could not forward a Cap deep link to the running instance");
+            tracing::warn!(%error, "could not forward a Vexy Screensese deep link to the running instance");
         }
     }
 }
@@ -1072,7 +1072,7 @@ fn is_forwardable_deep_link(url: &str) -> bool {
     !url.is_empty()
         && url.len() <= MAX_FORWARDED_DEEP_LINK_BYTES
         && reqwest::Url::parse(url)
-            .is_ok_and(|parsed| matches!(parsed.scheme(), "cap-desktop" | "cap"))
+            .is_ok_and(|parsed| matches!(parsed.scheme(), "vexy-screensese" | "cap"))
 }
 
 #[cfg(any(windows, target_os = "macos", test))]
@@ -1445,9 +1445,9 @@ mod tests {
 
     #[test]
     fn forwarded_deep_links_only_accept_cap_schemes() {
-        assert!(is_forwardable_deep_link("cap-desktop://auth?token=test"));
+        assert!(is_forwardable_deep_link("vexy-screensese://auth?token=test"));
         assert!(is_forwardable_deep_link("cap://action?value=test"));
-        assert!(!is_forwardable_deep_link("https://cap.so"));
+        assert!(!is_forwardable_deep_link("https://screensese.vexy.dev"));
         assert!(!is_forwardable_deep_link("cap-desktop-evil://auth"));
         assert!(!is_forwardable_deep_link(&format!(
             "cap://action?value={}",
@@ -1463,7 +1463,7 @@ mod tests {
             }
         });
         let url = reqwest::Url::parse_with_params(
-            "cap-desktop://action",
+            "vexy-screensese://action",
             &[("value", action.to_string())],
         )
         .unwrap();
@@ -1537,7 +1537,7 @@ mod tests {
     #[test]
     fn forwarded_deep_links_require_the_owner_secret_and_bounded_payload() {
         let secret = 0x0123_4567_89ab_cdef_u64;
-        let url = "cap-desktop://auth?token=test";
+        let url = "vexy-screensese://auth?token=test";
         let mut payload = secret.to_be_bytes().to_vec();
         payload.extend_from_slice(&(url.len() as u32).to_be_bytes());
         payload.extend_from_slice(url.as_bytes());
@@ -1851,7 +1851,7 @@ int main(int argc, char **argv) {
         assert!(
             acquire_macos_instance(
                 &path,
-                ["cap-desktop://auth?token=fixture".into()].into_iter(),
+                ["vexy-screensese://auth?token=fixture".into()].into_iter(),
                 |pid| activated = Some(pid)
             )
             .unwrap()
@@ -1879,7 +1879,7 @@ int main(int argc, char **argv) {
         };
         write_forwarding_endpoint(&path.with_extension("ipc"), endpoint).unwrap();
         let before = identity(&path.with_extension("ipc"));
-        let url = "cap-desktop://auth?token=fixture".to_string();
+        let url = "vexy-screensese://auth?token=fixture".to_string();
         let error = forward_macos_deep_links(&path, 789, [url.clone()].into_iter()).unwrap_err();
         assert_eq!(error.kind(), std::io::ErrorKind::TimedOut);
         assert!(forward_macos_deep_links(&path, 123, std::iter::repeat_n(url, 33)).is_err());
@@ -1963,7 +1963,7 @@ int main(int argc, char **argv) {
                     );
                     acknowledge_reopen(&mut stream, || queued.send(()).is_ok()).unwrap();
                 } else {
-                    let url = "cap-desktop://auth?token=fixture";
+                    let url = "vexy-screensese://auth?token=fixture";
                     let mut expected = endpoint.secret.to_be_bytes().to_vec();
                     expected.extend_from_slice(&(url.len() as u32).to_be_bytes());
                     expected.extend_from_slice(url.as_bytes());
@@ -1978,7 +1978,7 @@ int main(int argc, char **argv) {
             send_macos_forwarded_request(endpoint, None, Instant::now(), Duration::from_secs(2));
         let deep_link = send_macos_forwarded_request(
             endpoint,
-            Some("cap-desktop://auth?token=fixture"),
+            Some("vexy-screensese://auth?token=fixture"),
             Instant::now(),
             Duration::from_secs(2),
         );
@@ -2093,7 +2093,7 @@ int main(int argc, char **argv) {
             urls
         });
         let urls = [
-            "cap-desktop://auth?token=fixture".to_string(),
+            "vexy-screensese://auth?token=fixture".to_string(),
             "cap://action?value=\"stop_recording\"".to_string(),
         ];
         let mut activated = None;
@@ -2272,7 +2272,7 @@ mod linux_reopen_tests {
 
     fn action_url(action: &DeepLinkAction) -> String {
         reqwest::Url::parse_with_params(
-            "cap-desktop://action",
+            "vexy-screensese://action",
             &[("value", serde_json::to_string(action).unwrap())],
         )
         .unwrap()
@@ -2463,7 +2463,7 @@ mod linux_reopen_tests {
                 .unwrap()
                 .is_empty()
         );
-        for scheme in ["cap", "cap-desktop"] {
+        for scheme in ["cap", "vexy-screensese"] {
             let raw = format!("{scheme}://action?value=%22stop_recording%22");
             assert_eq!(
                 parse_linux_reopen_action(&raw).unwrap(),

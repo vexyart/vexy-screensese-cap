@@ -1,4 +1,4 @@
-# Cap Playback Performance Findings
+# Vexy Screensese Playback Performance Findings
 
 > **SELF-HEALING DOCUMENT**: This file is designed to maintain complete context for playback performance work. After any work session, UPDATE this file with your findings before ending.
 

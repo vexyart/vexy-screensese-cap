@@ -35,7 +35,7 @@ use crate::{
 
 /// `productName` in `tauri.conf.json`, which is what macOS renames the first
 /// submenu to and what the About/Hide/Quit labels interpolate.
-pub const APP_NAME: &str = "Cap";
+pub const APP_NAME: &str = "Vexy Screensese";
 
 /// `env!("CARGO_PKG_VERSION")`, exactly as `build_tray_menu` spells it -- this
 /// crate's version, which is the gpui app's own (0.1.x) rather than the
@@ -54,7 +54,7 @@ actions!(
         HideSelf,
         /// `PredefinedMenuItem::hide_others` -- ⌥⌘H.
         HideOthers,
-        /// The Cap menu's explicit Quit item -- ⌘Q.
+        /// The Vexy Screensese menu's explicit Quit item -- ⌘Q.
         Quit,
         /// `PredefinedMenuItem::close_window` -- ⌘W. Present twice in the
         /// Tauri menu (File and Window), one action either way.
@@ -457,7 +457,7 @@ fn apply_quit_action(action: QuitAction, cx: &mut App) {
                     cx.global_mut::<QuitCoordinator>().gate.cancel_exit();
                     tracing::error!(%error, "quit canceled because editor changes could not be saved");
                     cx.spawn(async move |_| {
-                        platform::alert_dialog("Cap is still open", &error);
+                        platform::alert_dialog("Vexy Screensese is still open", &error);
                     })
                     .detach();
                     return;
@@ -471,16 +471,16 @@ fn apply_quit_action(action: QuitAction, cx: &mut App) {
             cx.global_mut::<QuitCoordinator>().observer = None;
             let message = RecordingSession::global(cx).update(cx, |session, cx| {
                 let message = match session.error.as_deref() {
-                    Some(error) => format!("Quit canceled: {error}. Cap will stay open so you can finish or recover the recording."),
-                    None if action == QuitAction::TimedOut => "Quit canceled because recording shutdown is still pending. Cap will stay open. Use Stop once available, then try Quit again.".into(),
-                    None => "Quit canceled because recording shutdown could not be confirmed. Cap will stay open. Use Stop, then try Quit again.".into(),
+                    Some(error) => format!("Quit canceled: {error}. Vexy Screensese will stay open so you can finish or recover the recording."),
+                    None if action == QuitAction::TimedOut => "Quit canceled because recording shutdown is still pending. Vexy Screensese will stay open. Use Stop once available, then try Quit again.".into(),
+                    None => "Quit canceled because recording shutdown could not be confirmed. Vexy Screensese will stay open. Use Stop, then try Quit again.".into(),
                 };
                 session.error = Some(message.clone());
                 cx.notify();
                 message
             });
             tracing::warn!(%message);
-            cx.spawn(async move |_| platform::alert_dialog("Cap is still open", &message))
+            cx.spawn(async move |_| platform::alert_dialog("Vexy Screensese is still open", &message))
                 .detach();
         }
     }
@@ -881,16 +881,16 @@ mod tests {
             menus,
             vec![
                 (
-                    "Cap".to_string(),
+                    "Vexy Screensese".to_string(),
                     vec![
-                        "About Cap".to_string(),
+                        "About Vexy Screensese".to_string(),
                         "-".into(),
                         "Services".into(),
                         "-".into(),
-                        "Hide Cap".into(),
+                        "Hide Vexy Screensese".into(),
                         "Hide Others".into(),
                         "-".into(),
-                        "Quit Cap".into(),
+                        "Quit Vexy Screensese".into(),
                     ]
                 ),
                 ("File".into(), vec!["Close Window".into()]),

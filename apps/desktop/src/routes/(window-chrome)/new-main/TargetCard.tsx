@@ -472,34 +472,6 @@ export default function TargetCard(props: TargetCardProps) {
 								<IconLucideSave class="size-3.5" />
 							</div>
 						</Tooltip>
-						<Tooltip
-							content={screenshotShareStatusText(screenshotShareStatus())}
-						>
-							<div
-								role="button"
-								tabIndex={-1}
-								aria-disabled={isSharingScreenshot()}
-								onClick={handleShareScreenshot}
-								class={cx(
-									"flex-1 flex items-center justify-center p-1 rounded-sm hover:bg-gray-5 text-gray-11 hover:text-gray-12 transition-colors",
-									isSharingScreenshot() &&
-										"pointer-events-none opacity-60 hover:bg-transparent",
-								)}
-							>
-								<Show
-									when={isSharingScreenshot()}
-									fallback={<IconCapLink class="size-3.5" />}
-								>
-									<ProgressCircle
-										variant="primary"
-										progress={
-											screenshotShareStatus() === "uploading" ? 0.65 : 0.25
-										}
-										size="xs"
-									/>
-								</Show>
-							</div>
-						</Tooltip>
 					</div>
 				</Show>
 				<Show when={local.variant === "recording"}>
@@ -526,7 +498,7 @@ export default function TargetCard(props: TargetCardProps) {
 										</div>
 									</Tooltip>
 								</Show>
-								<Show when={!isStudio}>
+								<Show when={false && !isStudio}>
 									<Show
 										when={hasProgress}
 										fallback={

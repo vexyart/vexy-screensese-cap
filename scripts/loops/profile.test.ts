@@ -153,7 +153,7 @@ test("a desktop license prevents Pro upsell onboarding even with no cloud subscr
 		},
 	];
 	assert.equal(classifyProfile(value).capAudience, "customer");
-	assert.equal(classifyProfile(value).capPlanName, "Cap Desktop");
+	assert.equal(classifyProfile(value).capPlanName, "Vexy Screensese Desktop");
 	value.licenses[0].nextRenewalDate = "2025-01-01T00:00:00.000Z";
 	assert.equal(classifyProfile(value).capAudience, "unknown");
 });

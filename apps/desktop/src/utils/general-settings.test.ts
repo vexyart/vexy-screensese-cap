@@ -13,20 +13,20 @@ import {
 describe("general-settings", () => {
 	it("normalizes transcription hints from text input", () => {
 		expect(
-			parseTranscriptionHints(" Cap \n\nTypeScript\nCap\nGitHub\n"),
-		).toEqual(["Cap", "TypeScript", "GitHub"]);
+			parseTranscriptionHints(" Vexy Screensese \n\nTypeScript\nCap\nGitHub\n"),
+		).toEqual(["Vexy Screensese", "TypeScript", "GitHub"]);
 	});
 
 	it("formats transcription hints for the textarea", () => {
-		expect(formatTranscriptionHints(["Cap", "TypeScript", "Cap"])).toBe(
-			"Cap\nTypeScript",
+		expect(formatTranscriptionHints(["Vexy Screensese", "TypeScript", "Vexy Screensese"])).toBe(
+			"Vexy Screensese\nTypeScript",
 		);
 	});
 
 	it("normalizes transcription hints from a list", () => {
 		expect(
-			normalizeTranscriptionHints([" Cap ", "", "TypeScript", "Cap", "GitHub"]),
-		).toEqual(["Cap", "TypeScript", "GitHub"]);
+			normalizeTranscriptionHints([" Vexy Screensese ", "", "TypeScript", "Vexy Screensese", "GitHub"]),
+		).toEqual(["Vexy Screensese", "TypeScript", "GitHub"]);
 	});
 
 	it("defaults transcription hints when missing", () => {

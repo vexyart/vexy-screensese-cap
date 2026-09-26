@@ -19,7 +19,7 @@ import {
 	syncLoopsContact,
 } from "../../packages/database/loops/worker";
 
-const email = "hello+loops-runtime-test@cap.so";
+const email = "hello+loops-runtime-test@screensese.vexy.dev";
 const config: LoopsRuntimeConfig = {
 	listId: "test-list",
 	enrollmentAfter: new Date("2026-09-11T00:00:00Z"),

@@ -319,7 +319,7 @@ fn first_linux_picker_target<T, R>(
     candidates.into_iter().find_map(|candidate| {
         if !candidate.is_viewable
             || (candidate.owner_pid == Some(own_pid)
-                && candidate.title.as_deref() == Some("Cap Target Select"))
+                && candidate.title.as_deref() == Some("Vexy Screensese Target Select"))
         {
             return None;
         }
@@ -966,12 +966,12 @@ mod linux_picker_tests {
     fn selects_underlying_window_after_picker_and_configured_exclusion() {
         let exclusion = WindowExclusion {
             bundle_identifier: None,
-            owner_name: Some("Cap".into()),
-            window_title: Some("Cap Camera".into()),
+            owner_name: Some("Vexy Screensese".into()),
+            window_title: Some("Vexy Screensese Camera".into()),
         };
         let candidates = [
-            candidate("Cap Target Select", Some(42), true),
-            candidate("Cap Camera", Some(42), true),
+            candidate("Vexy Screensese Target Select", Some(42), true),
+            candidate("Vexy Screensese Camera", Some(42), true),
             candidate("Moving fixture", Some(100), true),
             candidate("Lower window", Some(101), true),
         ];
@@ -979,24 +979,24 @@ mod linux_picker_tests {
 
         let selected = first_linux_picker_target(candidates, 42, |title| {
             described.push(title);
-            (!exclusion.matches(None, Some("Cap"), Some(title))).then_some(title)
+            (!exclusion.matches(None, Some("Vexy Screensese"), Some(title))).then_some(title)
         });
 
         assert_eq!(selected, Some("Moving fixture"));
-        assert_eq!(described, ["Cap Camera", "Moving fixture"]);
+        assert_eq!(described, ["Vexy Screensese Camera", "Moving fixture"]);
     }
 
     #[test]
     fn skips_own_picker_when_no_windows_are_configured_for_exclusion() {
         let candidates = [
-            candidate("Cap Target Select", Some(42), true),
-            candidate("Cap Camera", Some(42), true),
+            candidate("Vexy Screensese Target Select", Some(42), true),
+            candidate("Vexy Screensese Camera", Some(42), true),
             candidate("Moving fixture", Some(100), true),
         ];
 
         assert_eq!(
             first_linux_picker_target(candidates, 42, Some),
-            Some("Cap Camera")
+            Some("Vexy Screensese Camera")
         );
     }
 
@@ -1004,13 +1004,13 @@ mod linux_picker_tests {
     fn does_not_exclude_foreign_or_unknown_owner_by_picker_title() {
         for owner_pid in [Some(100), None] {
             let candidates = [
-                candidate("Cap Target Select", owner_pid, true),
+                candidate("Vexy Screensese Target Select", owner_pid, true),
                 candidate("Moving fixture", Some(101), true),
             ];
 
             assert_eq!(
                 first_linux_picker_target(candidates, 42, Some),
-                Some("Cap Target Select")
+                Some("Vexy Screensese Target Select")
             );
         }
     }
@@ -1037,7 +1037,7 @@ mod linux_picker_tests {
     #[test]
     fn returns_no_target_when_every_candidate_is_ineligible() {
         let candidates = [
-            candidate("Cap Target Select", Some(42), true),
+            candidate("Vexy Screensese Target Select", Some(42), true),
             candidate("Hidden window", Some(100), false),
             candidate("Excluded window", Some(101), true),
         ];

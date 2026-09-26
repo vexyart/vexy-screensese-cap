@@ -52,7 +52,7 @@ export const apiClient = initClient(contract, {
 	api,
 });
 export const licenseApiClient = initClient(licenseContract, {
-	baseUrl: `https://l.cap.so/api`,
+	baseUrl: `https://screensese.vexy.dev/api`,
 	api,
 });
 
@@ -78,7 +78,7 @@ export async function protectedHeaders() {
 	const { authorization } = await maybeProtectedHeaders();
 	if (!authorization)
 		throw new Error(
-			"Please sign in to continue. Alternatively, email hello@cap.so or join our Discord at cap.link/discord",
+			"Please sign in to continue. Alternatively, email hello@screensese.vexy.dev or join our Discord at cap.link/discord",
 		);
 	return { authorization };
 }

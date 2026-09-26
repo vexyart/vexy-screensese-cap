@@ -9,7 +9,7 @@ import {
 } from "./desktop-memory-soak-lib.js";
 
 describe("desktop-memory-soak", () => {
-	it("classifies Cap and media processes", () => {
+	it("classifies Vexy Screensese and media processes", () => {
 		expect(classifyProcess(DEFAULTS.appCommandPrefix)).toMatchObject({
 			group: "cap",
 			kind: "cap-main",

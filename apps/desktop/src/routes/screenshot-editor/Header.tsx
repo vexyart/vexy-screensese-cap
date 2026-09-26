@@ -158,12 +158,6 @@ export function Header() {
 					leftIcon={<IconLucideSave class="size-4" />}
 				/>
 
-				<EditorButton
-					tooltipText={shareTooltip()}
-					onClick={() => exportImage("share")}
-					disabled={isExporting()}
-					leftIcon={<IconLucideLink class="size-4" />}
-				/>
 
 				<DropdownMenu gutter={8} placement="bottom-end">
 					<EditorButton<typeof DropdownMenu.Trigger>

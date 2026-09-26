@@ -370,7 +370,7 @@
 					"primaryKey": false,
 					"notNull": true,
 					"autoincrement": false,
-					"default": "'Cap CLI'"
+					"default": "'Vexy Screensese CLI'"
 				},
 				"scopes": {
 					"name": "scopes",

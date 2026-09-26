@@ -151,7 +151,7 @@ fn default_post() -> String {
 }
 
 fn default_notify_title() -> String {
-    "Cap Automation".to_string()
+    "Vexy Screensese Automation".to_string()
 }
 
 #[derive(Serialize, Deserialize, Type, Debug, Clone, Copy, PartialEq, Eq, Default)]

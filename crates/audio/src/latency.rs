@@ -1,4 +1,4 @@
-//! Audio latency correction module for Cap.
+//! Audio latency correction module for Vexy Screensese.
 //!
 //! This module provides comprehensive audio latency detection and correction to maintain
 //! proper audio-video synchronization. It handles measuring hardware buffer delays and

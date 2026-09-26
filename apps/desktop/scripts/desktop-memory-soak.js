@@ -159,7 +159,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-	console.log("Cap desktop memory soak test");
+	console.log("Vexy Screensese desktop memory soak test");
 	console.log("");
 	console.log("Usage:");
 	console.log("  bun run --cwd apps/desktop test:memory [options]");
@@ -215,10 +215,10 @@ function printHelp() {
 	);
 	console.log("");
 	console.log(
-		"The script launches the target Cap binary, rewrites the selected store with temporary hotkeys, tracks Cap, WindowServer, related WebKit helpers, and camera/audio daemons, and restores the store afterward.",
+		"The script launches the target Vexy Screensese binary, rewrites the selected store with temporary hotkeys, tracks Vexy Screensese, WindowServer, related WebKit helpers, and camera/audio daemons, and restores the store afterward.",
 	);
 	console.log(
-		"Quit any other Cap instance before running this so WindowServer noise stays attributable to the dev build.",
+		"Quit any other Vexy Screensese instance before running this so WindowServer noise stays attributable to the dev build.",
 	);
 }
 
@@ -359,7 +359,7 @@ async function waitForApp(options) {
 	}
 
 	throw new Error(
-		`Cap did not launch within ${options.launchTimeoutSeconds} seconds: ${options.appCommandPrefix}`,
+		`Vexy Screensese did not launch within ${options.launchTimeoutSeconds} seconds: ${options.appCommandPrefix}`,
 	);
 }
 
@@ -438,7 +438,7 @@ async function main() {
 	const otherCapProcesses = listOtherCapProcesses(options);
 	if (otherCapProcesses.length > 0) {
 		throw new Error(
-			`Quit other Cap processes before running the soak test: ${otherCapProcesses.map((processInfo) => processInfo.command).join(", ")}`,
+			`Quit other Vexy Screensese processes before running the soak test: ${otherCapProcesses.map((processInfo) => processInfo.command).join(", ")}`,
 		);
 	}
 
@@ -509,7 +509,7 @@ async function main() {
 			const phase = options.manual
 				? await rl
 						.question(
-							`Cycle ${cycle}/${options.cycles}: start and stop a recording in Cap, then press Enter.`,
+							`Cycle ${cycle}/${options.cycles}: start and stop a recording in Vexy Screensese, then press Enter.`,
 						)
 						.then(() =>
 							collectPhase(

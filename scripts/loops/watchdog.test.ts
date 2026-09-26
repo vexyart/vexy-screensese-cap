@@ -359,7 +359,7 @@ describe("health response boundaries", () => {
 	test("health reads never follow redirects with the secret", async () => {
 		expect(
 			await checkSyncHealth("secret", async (url, options) => {
-				expect(url).toBe("https://cap.so/api/cron/sync-loops/health");
+				expect(url).toBe("https://screensese.vexy.dev/api/cron/sync-loops/health");
 				expect(options.redirect).toBe("error");
 				expect(options.cache).toBe("no-store");
 				return Response.json({

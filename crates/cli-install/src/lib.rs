@@ -16,14 +16,14 @@ use std::{
 #[cfg(unix)]
 pub mod appimage;
 
-const CAP_DIR_NAME: &str = ".cap";
+const CAP_DIR_NAME: &str = ".screensese";
 const BIN_DIR_NAME: &str = "bin";
 const CLI_BINARY_STEM: &str = "cap-cli";
 
 #[cfg(windows)]
-const SHIM_NAME: &str = "cap.cmd";
+const SHIM_NAME: &str = "screensese.cmd";
 #[cfg(not(windows))]
-const SHIM_NAME: &str = "cap";
+const SHIM_NAME: &str = "screensese";
 
 #[cfg(windows)]
 const CLI_BINARY_NAME: &str = "cap-cli.exe";
@@ -56,10 +56,10 @@ fn install_dir() -> Result<PathBuf, String> {
     let cap_bin = home.join(CAP_DIR_NAME).join(BIN_DIR_NAME);
     let local_bin = home.join(".local/bin");
 
-    // Prefer whichever candidate already holds a Cap-managed shim, so `status` and `install` agree
+    // Prefer whichever candidate already holds a Vexy Screensese-managed shim, so `status` and `install` agree
     // regardless of whether they run from the GUI or a terminal (whose PATHs differ). Without this,
     // a shim the web installer placed in ~/.local/bin reads as "not installed" from a GUI launch.
-    // Also match a shim pointing at a different/older Cap install so `install` repoints it in place
+    // Also match a shim pointing at a different/older Vexy Screensese install so `install` repoints it in place
     // rather than leaving it stranded and creating a second shim elsewhere.
     if let Ok(target) = target_path() {
         for candidate in [&cap_bin, &local_bin] {
@@ -91,7 +91,7 @@ fn target_path() -> Result<PathBuf, String> {
         return Ok(path);
     }
 
-    let exe = env::current_exe().map_err(|e| format!("Could not locate Cap executable: {e}"))?;
+    let exe = env::current_exe().map_err(|e| format!("Could not locate Vexy Screensese executable: {e}"))?;
     // When `cap` runs through the installed shim (a symlink), macOS `current_exe()` returns the
     // symlink path; resolve it to the real binary so the sibling `cap-cli` resolves to the bundled
     // one rather than a non-existent path next to the shim (which made status() report installed:false
@@ -99,7 +99,7 @@ fn target_path() -> Result<PathBuf, String> {
     let exe = resolve_path_for_target_lookup(exe);
     let dir = exe
         .parent()
-        .ok_or_else(|| "Could not locate Cap executable directory".to_string())?;
+        .ok_or_else(|| "Could not locate Vexy Screensese executable directory".to_string())?;
 
     for candidate in cli_binary_candidates(dir) {
         if candidate.exists() {
@@ -220,7 +220,7 @@ fn path_contains_install_dir(install_dir: &Path) -> bool {
 fn shim_points_to(shim_path: &Path, target_path: &Path) -> Result<bool, String> {
     match fs::read_link(shim_path) {
         // The web installer may symlink to a literal app path that the desktop's canonicalized
-        // current_exe spells differently; compare the resolved paths too so a Cap-managed shim is still
+        // current_exe spells differently; compare the resolved paths too so a Vexy Screensese-managed shim is still
         // recognized by status/install/uninstall.
         Ok(link) => Ok(link == target_path || same_file(&link, target_path)),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(false),
@@ -434,7 +434,7 @@ pub fn status() -> Result<CliInstallStatus, String> {
     let installed = target_exists && shim_points_to(&shim_path, &target_path)?;
     let conflict = if shim_exists && !installed && !shim_is_cap_managed(&shim_path) {
         Some(format!(
-            "{} already exists and is not managed by Cap",
+            "{} already exists and is not managed by Vexy Screensese",
             display_path(&shim_path)
         ))
     } else if !target_exists {
@@ -499,11 +499,11 @@ pub fn install() -> Result<CliInstallStatus, String> {
     fs::create_dir_all(&install_dir).map_err(|e| format!("Could not create CLI directory: {e}"))?;
 
     if path_is_present(&shim_path) {
-        // Repoint our own shim and any other Cap-managed shim (e.g. one left by a previous or moved
+        // Repoint our own shim and any other Vexy Screensese-managed shim (e.g. one left by a previous or moved
         // install, or by the web installer); only refuse to clobber a genuinely foreign file.
         if !shim_points_to(&shim_path, &target_path)? && !shim_is_cap_managed(&shim_path) {
             return Err(format!(
-                "{} already exists and is not managed by Cap",
+                "{} already exists and is not managed by Vexy Screensese",
                 display_path(&shim_path)
             ));
         }
@@ -650,7 +650,7 @@ fn append_path_export(profile: &Path, install_dir: &str) -> bool {
         .create(true)
         .append(true)
         .open(profile)
-        .and_then(|mut file| writeln!(file, "\n# Added by Cap\n{line}"))
+        .and_then(|mut file| writeln!(file, "\n# Added by Vexy Screensese\n{line}"))
         .is_ok()
 }
 
@@ -734,7 +734,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let shim = dir.path().join(SHIM_NAME);
 
-        // A symlink to a cap-cli binary is Cap-managed even when it points at a different/moved install
+        // A symlink to a cap-cli binary is Vexy Screensese-managed even when it points at a different/moved install
         // (the target need not exist — a dangling link from a moved app still counts).
         std::os::unix::fs::symlink("/elsewhere/Cap.app/Contents/MacOS/cap-cli", &shim).unwrap();
         assert!(shim_is_cap_managed(&shim));
@@ -752,17 +752,17 @@ mod tests {
             assert!(shim_is_cap_managed(&shim));
         }
 
-        // A symlink to anything else is not Cap-managed.
+        // A symlink to anything else is not Vexy Screensese-managed.
         fs::remove_file(&shim).unwrap();
         std::os::unix::fs::symlink("/bin/ls", &shim).unwrap();
         assert!(!shim_is_cap_managed(&shim));
 
-        // A regular (non-symlink) file is not Cap-managed, so install refuses to clobber it.
+        // A regular (non-symlink) file is not Vexy Screensese-managed, so install refuses to clobber it.
         fs::remove_file(&shim).unwrap();
         fs::write(&shim, b"#!/bin/sh\n").unwrap();
         assert!(!shim_is_cap_managed(&shim));
 
-        // A missing path is not Cap-managed.
+        // A missing path is not Vexy Screensese-managed.
         fs::remove_file(&shim).unwrap();
         assert!(!shim_is_cap_managed(&shim));
 
@@ -798,8 +798,8 @@ mod tests {
     #[test]
     fn windows_cap_cmd_detection_requires_generated_shape() {
         assert_eq!(
-            windows_shim_target(b"@echo off\n\"C:\\Program Files\\Cap\\cap-cli.exe\" %*\n"),
-            Some(&b"C:\\Program Files\\Cap\\cap-cli.exe"[..])
+            windows_shim_target(b"@echo off\n\"C:\\Program Files\\Vexy Screensese\\cap-cli.exe\" %*\n"),
+            Some(&b"C:\\Program Files\\Vexy Screensese\\cap-cli.exe"[..])
         );
         assert_eq!(
             windows_shim_target(b"@echo off\n\"C:/Program Files/Cap/cap-cli.exe\" %*\n"),
@@ -812,7 +812,7 @@ mod tests {
         );
         assert!(
             windows_shim_target(
-                b"@echo off\n\"C:\\Program Files\\Cap\\cap-cli.exe\" %*\necho done\n"
+                b"@echo off\n\"C:\\Program Files\\Vexy Screensese\\cap-cli.exe\" %*\necho done\n"
             )
             .is_none()
         );
@@ -820,11 +820,11 @@ mod tests {
 
     #[test]
     fn windows_cap_cmd_detection_handles_tauri_sidecar_targets() {
-        let target = b"C:\\Program Files\\Cap\\cap-cli-x86_64-pc-windows-msvc.exe";
+        let target = b"C:\\Program Files\\Vexy Screensese\\cap-cli-x86_64-pc-windows-msvc.exe";
 
         assert_eq!(
             windows_shim_target(
-                b"@echo off\n\"C:\\Program Files\\Cap\\cap-cli-x86_64-pc-windows-msvc.exe\" %*\n"
+                b"@echo off\n\"C:\\Program Files\\Vexy Screensese\\cap-cli-x86_64-pc-windows-msvc.exe\" %*\n"
             ),
             Some(&target[..])
         );
@@ -840,28 +840,28 @@ mod tests {
     fn windows_command_path_strips_verbatim_prefixes() {
         assert_eq!(
             windows_command_path(Path::new(
-                "\\\\?\\C:\\Users\\Renee\\AppData\\Local\\Programs\\Cap\\cap-cli.exe"
+                "\\\\?\\C:\\Users\\Renee\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe"
             )),
-            "C:\\Users\\Renee\\AppData\\Local\\Programs\\Cap\\cap-cli.exe"
+            "C:\\Users\\Renee\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe"
         );
         assert_eq!(
-            windows_command_path(Path::new("\\\\?\\UNC\\server\\share\\Cap\\cap-cli.exe")),
-            "\\\\server\\share\\Cap\\cap-cli.exe"
+            windows_command_path(Path::new("\\\\?\\UNC\\server\\share\\Vexy Screensese\\cap-cli.exe")),
+            "\\\\server\\share\\Vexy Screensese\\cap-cli.exe"
         );
     }
 
     #[test]
     fn windows_cap_cmd_detection_handles_web_installer_targets() {
-        let target = b"%LOCALAPPDATA%\\Programs\\Cap\\cap-cli.exe";
+        let target = b"%LOCALAPPDATA%\\Programs\\Vexy Screensese\\cap-cli.exe";
         assert_eq!(
             windows_shim_target(
-                b"\xef\xbb\xbf@echo off\r\n\"%LOCALAPPDATA%\\Programs\\Cap\\cap-cli.exe\" %*\r\n"
+                b"\xef\xbb\xbf@echo off\r\n\"%LOCALAPPDATA%\\Programs\\Vexy Screensese\\cap-cli.exe\" %*\r\n"
             ),
             Some(&target[..])
         );
         assert!(windows_shim_target_matches(
             target,
-            "C:\\Users\\Renee\\AppData\\Local\\Programs\\Cap\\cap-cli.exe",
+            "C:\\Users\\Renee\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe",
             |name| match name {
                 "LOCALAPPDATA" => Some("C:\\Users\\Renee\\AppData\\Local".to_string()),
                 _ => None,
@@ -869,20 +869,20 @@ mod tests {
         ));
         assert_eq!(
             windows_env_prefixed_path(
-                "C:\\Users\\Renee\\AppData\\Local\\Programs\\Cap\\cap-cli.exe",
+                "C:\\Users\\Renee\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe",
                 |name| match name {
                     "LOCALAPPDATA" => Some("C:\\Users\\Renee\\AppData\\Local".to_string()),
                     _ => None,
                 },
             )
             .as_deref(),
-            Some("%LOCALAPPDATA%\\Programs\\Cap\\cap-cli.exe")
+            Some("%LOCALAPPDATA%\\Programs\\Vexy Screensese\\cap-cli.exe")
         );
         assert_eq!(
             windows_shim_target(
-                b"@echo off\n\"C:\\Users\\Ren\xe9\\AppData\\Local\\Programs\\Cap\\cap-cli.exe\" %*\n"
+                b"@echo off\n\"C:\\Users\\Ren\xe9\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe\" %*\n"
             ),
-            Some(&b"C:\\Users\\Ren\xe9\\AppData\\Local\\Programs\\Cap\\cap-cli.exe"[..])
+            Some(&b"C:\\Users\\Ren\xe9\\AppData\\Local\\Programs\\Vexy Screensese\\cap-cli.exe"[..])
         );
     }
 }

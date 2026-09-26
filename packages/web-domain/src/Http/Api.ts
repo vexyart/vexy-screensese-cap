@@ -5,8 +5,8 @@ export class ApiContract extends HttpApi.make("cap-web-api")
 	.add(ExtensionHttpApi.prefix(EXTENSION_HTTP_PREFIX))
 	.annotateContext(
 		OpenApi.annotations({
-			title: "Cap HTTP API",
-			description: "Internal API used by Cap Desktop and external services",
+			title: "Vexy Screensese HTTP API",
+			description: "Internal API used by Vexy Screensese Desktop and external services",
 		}),
 	)
 	.prefix("/api") {}

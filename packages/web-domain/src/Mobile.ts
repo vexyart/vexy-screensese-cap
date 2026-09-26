@@ -875,8 +875,8 @@ export class MobileApiContract extends HttpApi.make("cap-mobile-api")
 	.add(MobileHttpApi)
 	.annotateContext(
 		OpenApi.annotations({
-			title: "Cap Mobile API",
-			description: "Authenticated API used by the Cap iOS app",
+			title: "Vexy Screensese Mobile API",
+			description: "Authenticated API used by the Vexy Screensese iOS app",
 		}),
 	)
 	.prefix("/api/mobile") {}

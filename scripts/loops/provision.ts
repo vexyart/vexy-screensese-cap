@@ -470,7 +470,7 @@ try {
 			{
 				name: segmentName,
 				description:
-					"Managed by Cap lifecycle v1. Verify current consent and entitlements before scheduling.",
+					"Managed by Vexy Screensese lifecycle v1. Verify current consent and entitlements before scheduling.",
 				filter: audienceFilter(template.audience, template.promotional),
 			} as { name: string },
 			`segment:${template.key}`,

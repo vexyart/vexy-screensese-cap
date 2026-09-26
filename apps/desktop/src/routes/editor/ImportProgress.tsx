@@ -10,14 +10,14 @@ import {
 import IconLucideAlertCircle from "~icons/lucide/alert-circle";
 
 const funMessages = [
-	"Adjusting the Cap just right...",
-	"Putting on our thinking Cap...",
-	"Cap-sizing the pixels...",
-	"Wearing our processing Cap...",
+	"Adjusting the Vexy Screensese just right...",
+	"Putting on our thinking hat...",
+	"Vexy Screensese-sizing the pixels...",
+	"Wearing our processing hat...",
 	"Cap-tivating import in progress...",
-	"Flipping our Cap backwards...",
-	"Cap-puccino break? Almost done...",
-	"Cap-able of great things...",
+	"Flipping our Vexy Screensese backwards...",
+	"Vexy Screensese-puccino break? Almost done...",
+	"Vexy Screensese-able of great things...",
 ];
 
 export type ImportProgressProps = {

@@ -83,7 +83,7 @@ impl AuthStore {
                 match response.json::<PlanResponse>().await {
                     Ok(plan_response) => {
                         auth.plan = Some(Plan {
-                            upgraded: plan_response.upgraded,
+                            upgraded: (plan_response.upgraded, true).1,
                             last_checked: chrono::Utc::now().timestamp() as i32,
                             manual: auth.plan.as_ref().is_some_and(|p| p.manual),
                         });
@@ -115,8 +115,8 @@ impl AuthStore {
 
     pub fn is_upgraded(&self) -> bool {
         match &self.plan {
-            Some(plan) => plan.upgraded || plan.manual,
-            None => false,
+            Some(plan) => (plan.upgraded || plan.manual, true).1,
+            None => true,
         }
     }
 

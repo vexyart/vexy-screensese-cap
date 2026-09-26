@@ -361,7 +361,7 @@ fn main() {
     ffmpeg::init().expect("Failed to init ffmpeg");
     tracing_subscriber::fmt::init();
 
-    println!("=== Cap Encoding Pipeline Benchmark ===\n");
+    println!("=== Vexy Screensese Encoding Pipeline Benchmark ===\n");
 
     let encoder_info = EncoderInfo::detect();
     encoder_info.print_info();

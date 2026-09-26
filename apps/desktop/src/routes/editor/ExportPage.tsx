@@ -107,7 +107,7 @@ export const EXPORT_TO_OPTIONS = [
 		label: "Shareable Link",
 		value: "link",
 		icon: IconCapLink,
-		description: "Share via Cap cloud",
+		description: "Share via Vexy Screensese cloud",
 	},
 ] as const;
 
@@ -193,6 +193,20 @@ export function ExportPage() {
 	const organizationSelection = createSelectedOrganization();
 	const organisations = organizationSelection.organizations;
 
+	const originalResolution = () => {
+		const display = editorInstance.recordings.segments[0].display;
+		const size = project.background.crop?.size ?? {
+			x: display.width,
+			y: display.height,
+		};
+		return {
+			label: "Original",
+			value: "original",
+			width: Math.round(size.x),
+			height: Math.round(size.y),
+		};
+	};
+
 	const hasTransparentBackground = () => {
 		const backgroundSource = project.background.source;
 		return (
@@ -239,7 +253,7 @@ export function ExportPage() {
 	const [cursorOnly, setCursorOnly] = createSignal(false);
 
 	const requiresTransparentExport = () => hasTransparentBackground();
-	const disablesLinkExport = () => hasTransparentBackground() || cursorOnly();
+	const disablesLinkExport = () => true;
 	const shouldUseGifMode = () =>
 		!cursorOnly() &&
 		(hasTransparentBackground() ||
@@ -269,6 +283,9 @@ export function ExportPage() {
 
 		if (disablesLinkExport() && _settings.exportTo === "link")
 			ret.exportTo = "file";
+
+		if (!shouldUseGifMode() && _settings.resolution.value === "original")
+			ret.resolution = originalResolution();
 
 		if (shouldUseGifMode()) {
 			if (!["720p", "1080p"].includes(_settings.resolution.value)) {
@@ -957,7 +974,7 @@ export function ExportPage() {
 	};
 
 	const destinationOptions = () =>
-		EXPORT_TO_OPTIONS.map((option) => ({
+		EXPORT_TO_OPTIONS.filter((option) => (option.value as string) !== "link").map((option) => ({
 			value: option.value,
 			label:
 				option.value === "link" && meta().sharing ? "Reupload" : option.label,
@@ -998,6 +1015,7 @@ export function ExportPage() {
 					RESOLUTION_OPTIONS._720p,
 					RESOLUTION_OPTIONS._1080p,
 					RESOLUTION_OPTIONS._4k,
+					originalResolution(),
 				]
 		).map((option) => ({ value: option.value, label: option.label }));
 
@@ -1298,9 +1316,10 @@ export function ExportPage() {
 								options={resolutionOptions()}
 								value={settings.resolution.value}
 								onChange={(value) => {
-									const option = Object.values(RESOLUTION_OPTIONS).find(
-										(candidate) => candidate.value === value,
-									);
+									const option = [
+										...Object.values(RESOLUTION_OPTIONS),
+										originalResolution(),
+									].find((candidate) => candidate.value === value);
 									if (option) updateSettings("resolution", { ...option });
 								}}
 							/>
@@ -1702,7 +1721,7 @@ export function ExportPage() {
 													subtitle={
 														reuploading()
 															? "Your latest edit is ready at the same link"
-															: "Your Cap has been uploaded successfully"
+															: "Your Vexy Screensese has been uploaded successfully"
 													}
 												/>
 											</Match>
@@ -1764,7 +1783,7 @@ export function ExportPage() {
 												}}
 											>
 												<IconCapFile class="size-4" />
-												Open File
+												Reveal File
 											</Button>
 											<Button
 												variant="dark"

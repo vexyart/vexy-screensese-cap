@@ -1,6 +1,6 @@
 # Instant Mode performance profiling
 
-These scripts provide a repeatable macOS profiling harness for the local Cap
+These scripts provide a repeatable macOS profiling harness for the local Vexy Screensese
 desktop app. The harness drives the real Instant Mode pipeline with the selected
 display or window, camera, and microphone. It measures resource usage across
 idle preview, recording startup, active recording, stopping, and post-stop
@@ -93,9 +93,9 @@ repetition counts. Use at least three warmed repetitions and compare the
 audio, frame drops, upload completion, and validation errors before accepting a
 performance change.
 
-Process totals include Cap, its associated WebKit processes, and descendants such
+Process totals include Vexy Screensese, its associated WebKit processes, and descendants such
 as the separate muxer. Shared macOS camera and encoder services are not attributed
-to Cap by this sampler. CPU percentages use one fully occupied core as 100%.
+to Vexy Screensese by this sampler. CPU percentages use one fully occupied core as 100%.
 Physical footprint totals sum per-process values and can include shared pages.
 
 CPU averages include the first sampled interval and weight intervals by elapsed

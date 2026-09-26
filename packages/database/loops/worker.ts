@@ -62,7 +62,7 @@ export async function syncLoopsContact(
 			email,
 			mailingLists: { [config.listId]: true },
 			userId: source.input.user?.id,
-			source: "Cap SSO signup",
+			source: "Vexy Screensese SSO signup",
 			capTeammate: true,
 			capAudience: "teammate",
 			capPromotionalEligible: false,
