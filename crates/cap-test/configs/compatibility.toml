@@ -11,15 +11,15 @@ iterations = 3
 use_discovered = true
 frame_rates = [30, 60]
 resolutions = [
-    { width = 1280, height = 720, label = "720p" },
-    { width = 1920, height = 1080, label = "1080p" },
-    { width = 2560, height = 1440, label = "1440p" },
-    { width = 3840, height = 2160, label = "4K" },
-    { width = 5120, height = 2880, label = "5K" },
-    { width = 2560, height = 1080, label = "UW-1080" },
-    { width = 3440, height = 1440, label = "UW-1440" },
-    { width = 3024, height = 1964, label = "MBP-14" },
-    { width = 3456, height = 2234, label = "MBP-16" },
+  { width = 1280, height = 720, label = "720p" },
+  { width = 1920, height = 1080, label = "1080p" },
+  { width = 2560, height = 1440, label = "1440p" },
+  { width = 3840, height = 2160, label = "4K" },
+  { width = 5120, height = 2880, label = "5K" },
+  { width = 2560, height = 1080, label = "UW-1080" },
+  { width = 3440, height = 1440, label = "UW-1440" },
+  { width = 3024, height = 1964, label = "MBP-14" },
+  { width = 3456, height = 2234, label = "MBP-16" },
 ]
 
 [cameras]
@@ -27,10 +27,10 @@ enabled = true
 frame_rates = [30, 60]
 pixel_formats = ["NV12", "YUYV422", "MJPEG"]
 resolutions = [
-    { width = 640, height = 480, label = "VGA" },
-    { width = 1280, height = 720, label = "720p" },
-    { width = 1920, height = 1080, label = "1080p" },
-    { width = 3840, height = 2160, label = "4K" },
+  { width = 640, height = 480, label = "VGA" },
+  { width = 1280, height = 720, label = "720p" },
+  { width = 1920, height = 1080, label = "1080p" },
+  { width = 3840, height = 2160, label = "4K" },
 ]
 
 [audio.microphones]
@@ -55,12 +55,12 @@ max_av_sync_drift_ms = 100.0
 enabled = true
 duration_secs = 15
 scenarios = [
-    "mic_disconnect_reconnect",
-    "camera_disconnect_reconnect",
-    "display_resolution_change",
-    "system_audio_device_switch",
-    "capture_source_restart",
-    "multi_monitor_recording",
-    "long_duration_stability",
-    "all_devices_combined",
+  "mic_disconnect_reconnect",
+  "camera_disconnect_reconnect",
+  "display_resolution_change",
+  "system_audio_device_switch",
+  "capture_source_restart",
+  "multi_monitor_recording",
+  "long_duration_stability",
+  "all_devices_combined",
 ]

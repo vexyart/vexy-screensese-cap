@@ -65,9 +65,9 @@ muxer.write_h264_data(
 This crate is designed to work with MediaFoundation H264 encoders. After encoding a frame with MediaFoundation:
 
 1. The encoder produces an `IMFSample` containing H264 data
-2. Pass the sample to `write_sample()`
-3. The muxer extracts the H264 data and timing information
-4. The data is muxed into the output container
+1. Pass the sample to `write_sample()`
+1. The muxer extracts the H264 data and timing information
+1. The data is muxed into the output container
 
 ## Timestamp Handling
 

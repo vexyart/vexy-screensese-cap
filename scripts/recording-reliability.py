@@ -75,7 +75,9 @@ def strict_json(text):
             result[key] = value
         return result
 
-    return json.loads(text, parse_constant=invalid_constant, object_pairs_hook=unique_pairs)
+    return json.loads(
+        text, parse_constant=invalid_constant, object_pairs_hook=unique_pairs
+    )
 
 
 def capture_events(text, project):
@@ -85,7 +87,9 @@ def capture_events(text, project):
     if any(event.get("type") == "error" or event.get("error") for event in events):
         raise ValueError("Recording emitted an error event")
     if [event.get("type") for event in events] != ["started", "stopped"]:
-        raise ValueError("Expected exactly one started event followed by one stopped event")
+        raise ValueError(
+            "Expected exactly one started event followed by one stopped event"
+        )
     for event in events:
         if Path(event.get("path", "")).resolve() != project:
             raise ValueError("Recording event references a different project")
@@ -113,11 +117,15 @@ def media_metrics(probe, expected_duration, fps, kind):
         raise ValueError(f"Missing {kind} stream")
     measurements = []
     for stream in matching:
-        duration = finite_number(stream.get("duration", probe.get("format", {}).get("duration")))
+        duration = finite_number(
+            stream.get("duration", probe.get("format", {}).get("duration"))
+        )
         frames = int(stream.get("nb_read_frames", "0"))
         tolerance = max(1.0, expected_duration * 0.1)
         if not expected_duration - tolerance <= duration <= expected_duration + 2:
-            raise ValueError(f"{kind} duration {duration} does not match {expected_duration}s")
+            raise ValueError(
+                f"{kind} duration {duration} does not match {expected_duration}s"
+            )
         if frames < 2:
             raise ValueError(f"{kind} stream has fewer than two decoded frames")
         if kind == "video":
@@ -125,12 +133,18 @@ def media_metrics(probe, expected_duration, fps, kind):
                 raise ValueError("Video has invalid dimensions")
             if frames / duration < fps * 0.8:
                 raise ValueError("Video decoded cadence is below 80% of requested fps")
-        measurements.append({"stream": stream, "durationSeconds": duration, "decodedFrames": frames})
+        measurements.append(
+            {"stream": stream, "durationSeconds": duration, "decodedFrames": frames}
+        )
     return measurements
 
 
 def packet_timestamps(probe):
-    streams = {stream["index"] for stream in probe.get("streams", []) if stream.get("codec_type") in {"video", "audio"}}
+    streams = {
+        stream["index"]
+        for stream in probe.get("streams", [])
+        if stream.get("codec_type") in {"video", "audio"}
+    }
     previous, counts = {}, {}
     for packet in probe.get("packets", []):
         index = packet.get("stream_index")
@@ -138,9 +152,13 @@ def packet_timestamps(probe):
             continue
         dts, pts = packet.get("dts"), packet.get("pts")
         if type(dts) is not int or type(pts) is not int:
-            raise ValueError("Media packet has no integer decode/presentation timestamp")
+            raise ValueError(
+                "Media packet has no integer decode/presentation timestamp"
+            )
         if index in previous and dts <= previous[index]:
-            raise ValueError("Input packet decode timestamps are not strictly increasing")
+            raise ValueError(
+                "Input packet decode timestamps are not strictly increasing"
+            )
         previous[index] = dts
         counts[index] = counts.get(index, 0) + 1
     if not streams or set(counts) != streams:
@@ -153,7 +171,11 @@ def audio_levels(stderr):
     if not levels:
         raise ValueError("Audio analysis produced no RMS measurement")
     audible = [float(level) for level in levels if level not in {"inf", "-inf"}]
-    if not audible or not all(math.isfinite(level) for level in audible) or max(audible) <= -60:
+    if (
+        not audible
+        or not all(math.isfinite(level) for level in audible)
+        or max(audible) <= -60
+    ):
         raise ValueError("Requested audio is silent or below the -60 dBFS RMS floor")
     return {"maximumRmsDbfs": max(audible), "floorDbfs": -60}
 
@@ -163,7 +185,11 @@ def contained_file(path, project):
     if not supplied.is_absolute():
         supplied = project / supplied
     resolved = supplied.resolve(strict=True)
-    if not resolved.is_relative_to(project) or not resolved.is_file() or resolved.stat().st_size == 0:
+    if (
+        not resolved.is_relative_to(project)
+        or not resolved.is_file()
+        or resolved.stat().st_size == 0
+    ):
         raise ValueError("Media must be a nonempty file inside the owned project")
     for part in [supplied, *supplied.parents]:
         if part == project.parent:
@@ -174,28 +200,60 @@ def contained_file(path, project):
 
 
 def project_media(report, project, mode, camera, mic, system_audio):
-    if report.get("valid") is not True or report.get("error") or report.get("problems") or report.get("missing"):
+    if (
+        report.get("valid") is not True
+        or report.get("error")
+        or report.get("problems")
+        or report.get("missing")
+    ):
         raise ValueError("CLI project validation is not clean")
-    if report.get("recordingType") != mode or Path(report.get("projectPath", "")).resolve() != project:
-        raise ValueError("Project validation identity differs from the requested recording")
+    if (
+        report.get("recordingType") != mode
+        or Path(report.get("projectPath", "")).resolve() != project
+    ):
+        raise ValueError(
+            "Project validation identity differs from the requested recording"
+        )
     checks = report.get("checks")
     if not isinstance(checks, list):
         raise ValueError("Project validation has no checks")
     roles = {"output": "video"} if mode == "instant" else {"displayVideo": "video"}
     if mode == "studio":
-        roles.update({role: kind for role, kind, wanted in [
-            ("camera", "video", camera), ("mic", "audio", mic), ("systemAudio", "audio", system_audio)
-        ] if wanted})
+        roles.update(
+            {
+                role: kind
+                for role, kind, wanted in [
+                    ("camera", "video", camera),
+                    ("mic", "audio", mic),
+                    ("systemAudio", "audio", system_audio),
+                ]
+                if wanted
+            }
+        )
     files = []
     for role, kind in roles.items():
-        selected = [check for check in checks if check.get("role") == role and check.get("required") is True and check.get("exists") is True]
+        selected = [
+            check
+            for check in checks
+            if check.get("role") == role
+            and check.get("required") is True
+            and check.get("exists") is True
+        ]
         if len(selected) != 1:
-            raise ValueError(f"Expected exactly one required {role} track, found {len(selected)}")
-        files.append({"role": role, "kind": kind, "path": str(contained_file(selected[0]["path"], project))})
+            raise ValueError(
+                f"Expected exactly one required {role} track, found {len(selected)}"
+            )
+        files.append(
+            {
+                "role": role,
+                "kind": kind,
+                "path": str(contained_file(selected[0]["path"], project)),
+            }
+        )
     return files
 
 
-WINDOWS_ADAPTER = r'''
+WINDOWS_ADAPTER = r"""
 param([string]$Request)
 $ErrorActionPreference = "Stop"
 $q = [IO.File]::ReadAllText($Request) | ConvertFrom-Json
@@ -231,7 +289,7 @@ try {
     [IO.File]::WriteAllText($q.result,($r | ConvertTo-Json -Depth 5))
 }
 if ($r.error -or $r.timedOut -or $r.forcedCleanup -or -not $r.cleanupComplete -or $r.exitCode -ne 0) { exit 1 }
-'''
+"""
 
 
 class Runner:
@@ -251,13 +309,33 @@ class Runner:
         timeout = min(timeout, self.deadline - time.monotonic())
         start = time.monotonic_ns()
         env = dict(os.environ, CAP_NO_MODIFY_PATH="1")
-        result = {"name": name, "arguments": list(map(str, arguments)), "stdout": str(stdout), "stderr": str(stderr)}
+        result = {
+            "name": name,
+            "arguments": list(map(str, arguments)),
+            "stdout": str(stdout),
+            "stderr": str(stderr),
+        }
         if os.name == "nt":
-            result.update(self.run_windows(name, arguments, stdout, stderr, timeout, env))
+            result.update(
+                self.run_windows(name, arguments, stdout, stderr, timeout, env)
+            )
         else:
             with stdout.open("xb") as out, stderr.open("xb") as err:
-                process = subprocess.Popen(arguments, cwd=self.root, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
-                result.update(pid=process.pid, timedOut=False, forcedCleanup=False, cleanupComplete=False)
+                process = subprocess.Popen(
+                    arguments,
+                    cwd=self.root,
+                    env=env,
+                    stdin=subprocess.DEVNULL,
+                    stdout=out,
+                    stderr=err,
+                    start_new_session=True,
+                )
+                result.update(
+                    pid=process.pid,
+                    timedOut=False,
+                    forcedCleanup=False,
+                    cleanupComplete=False,
+                )
                 try:
                     while process.poll() is None:
                         if (time.monotonic_ns() - start) / 1e9 >= timeout:
@@ -266,7 +344,10 @@ class Runner:
                         if shutil.disk_usage(self.root).free < RESERVE_BYTES:
                             result["error"] = "Storage reserve reached"
                             break
-                        if any(path.stat().st_size > MAX_LOG_BYTES for path in [stdout, stderr]):
+                        if any(
+                            path.stat().st_size > MAX_LOG_BYTES
+                            for path in [stdout, stderr]
+                        ):
                             result["error"] = "Command log limit reached"
                             break
                         time.sleep(0.05)
@@ -289,28 +370,78 @@ class Runner:
                             result["cleanupComplete"] = True
                 result["exitCode"] = process.returncode
         result["commandLifetimeSeconds"] = (time.monotonic_ns() - start) / 1e9
-        result["timingBoundary"] = "Command launch through observed exit and owned cleanup; not Stop latency"
-        result["passed"] = result.get("exitCode") == 0 and result.get("cleanupComplete") is True and not result.get("timedOut") and not result.get("forcedCleanup") and not result.get("error")
-        if any(path.exists() and path.stat().st_size > MAX_LOG_BYTES for path in [stdout, stderr]):
-            result.update(passed=False, error="Command log exceeded the bounded parser limit")
+        result["timingBoundary"] = (
+            "Command launch through observed exit and owned cleanup; not Stop latency"
+        )
+        result["passed"] = (
+            result.get("exitCode") == 0
+            and result.get("cleanupComplete") is True
+            and not result.get("timedOut")
+            and not result.get("forcedCleanup")
+            and not result.get("error")
+        )
+        if any(
+            path.exists() and path.stat().st_size > MAX_LOG_BYTES
+            for path in [stdout, stderr]
+        ):
+            result.update(
+                passed=False, error="Command log exceeded the bounded parser limit"
+            )
         self.commands.append(result)
         write_json(self.root / f"{name}.command.json", result)
         if not result["passed"]:
             raise RuntimeError(f"Command failed or cleanup was incomplete: {name}")
-        return stdout.read_text(encoding="utf-8", errors="strict"), stderr.read_text(encoding="utf-8", errors="replace")
+        return stdout.read_text(encoding="utf-8", errors="strict"), stderr.read_text(
+            encoding="utf-8", errors="replace"
+        )
 
     def run_windows(self, name, arguments, stdout, stderr, timeout, env):
         if not self.windows_source:
-            raise RuntimeError("Windows requires --windows-job-source with the reviewed CapOwnedProcess launcher")
+            raise RuntimeError(
+                "Windows requires --windows-job-source with the reviewed CapOwnedProcess launcher"
+            )
         if sha256(self.windows_source) != self.binaries[str(self.windows_source)]:
             raise RuntimeError("Windows process supervisor source changed")
         adapter = self.root / f"{name}.ps1"
         adapter.write_text(WINDOWS_ADAPTER, encoding="utf-8")
-        request, receipt = self.root / f"{name}.request.json", self.root / f"{name}.job.json"
-        write_json(request, {"source": str(self.windows_source), "binary": str(arguments[0]), "arguments": subprocess.list2cmdline(list(map(str, arguments[1:]))), "directory": str(self.root), "stdout": str(stdout), "stderr": str(stderr), "timeout": timeout, "result": str(receipt), "reserve": RESERVE_BYTES, "logLimit": MAX_LOG_BYTES})
-        powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        request, receipt = (
+            self.root / f"{name}.request.json",
+            self.root / f"{name}.job.json",
+        )
+        write_json(
+            request,
+            {
+                "source": str(self.windows_source),
+                "binary": str(arguments[0]),
+                "arguments": subprocess.list2cmdline(list(map(str, arguments[1:]))),
+                "directory": str(self.root),
+                "stdout": str(stdout),
+                "stderr": str(stderr),
+                "timeout": timeout,
+                "result": str(receipt),
+                "reserve": RESERVE_BYTES,
+                "logLimit": MAX_LOG_BYTES,
+            },
+        )
+        powershell = (
+            Path(os.environ["SystemRoot"])
+            / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        )
         with (self.root / f"{name}.supervisor.log").open("xb") as log:
-            process = subprocess.Popen([str(powershell), "-NoProfile", "-NonInteractive", "-File", str(adapter), str(request)], env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+            process = subprocess.Popen(
+                [
+                    str(powershell),
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-File",
+                    str(adapter),
+                    str(request),
+                ],
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=log,
+            )
             try:
                 process.wait(timeout=timeout + 30)
             except BaseException:
@@ -334,62 +465,206 @@ def checked_json(stdout, stderr):
 def check_media(runner, args, prefix, media):
     path = Path(media["path"])
     before = sha256(path)
-    write_json(runner.root / f"{prefix}-media-before.json", {**media, "bytes": path.stat().st_size, "sha256Before": before})
-    stdout, stderr = runner.run(prefix + "-probe", [str(args.ffprobe), "-v", "error", "-count_frames", "-show_streams", "-show_format", "-show_packets", "-show_entries", "packet=stream_index,dts,pts:stream:format", "-of", "json", str(path)])
+    write_json(
+        runner.root / f"{prefix}-media-before.json",
+        {**media, "bytes": path.stat().st_size, "sha256Before": before},
+    )
+    stdout, stderr = runner.run(
+        prefix + "-probe",
+        [
+            str(args.ffprobe),
+            "-v",
+            "error",
+            "-count_frames",
+            "-show_streams",
+            "-show_format",
+            "-show_packets",
+            "-show_entries",
+            "packet=stream_index,dts,pts:stream:format",
+            "-of",
+            "json",
+            str(path),
+        ],
+    )
     if stderr.strip():
         raise ValueError("FFprobe emitted an error while counting decoded frames")
     probe = strict_json(stdout)
     metrics = media_metrics(probe, args.duration, args.fps, media["kind"])
     packets = packet_timestamps(probe)
-    _, errors = runner.run(prefix + "-decode", [str(args.ffmpeg), "-v", "error", "-nostdin", "-xerror", "-err_detect", "explode+crccheck", "-i", str(path), "-map", "0:v?", "-map", "0:a?", "-fps_mode", "passthrough", "-enc_time_base", "demux", "-f", "null", "-"], 120)
+    _, errors = runner.run(
+        prefix + "-decode",
+        [
+            str(args.ffmpeg),
+            "-v",
+            "error",
+            "-nostdin",
+            "-xerror",
+            "-err_detect",
+            "explode+crccheck",
+            "-i",
+            str(path),
+            "-map",
+            "0:v?",
+            "-map",
+            "0:a?",
+            "-fps_mode",
+            "passthrough",
+            "-enc_time_base",
+            "demux",
+            "-f",
+            "null",
+            "-",
+        ],
+        120,
+    )
     if errors.strip():
         raise ValueError("Full decode emitted errors")
-    audio = [stream for stream in probe["streams"] if stream.get("codec_type") == "audio"]
-    needs_audio = media["kind"] == "audio" or (media["role"] == "output" and (args.mic or args.system_audio))
+    audio = [
+        stream for stream in probe["streams"] if stream.get("codec_type") == "audio"
+    ]
+    needs_audio = media["kind"] == "audio" or (
+        media["role"] == "output" and (args.mic or args.system_audio)
+    )
     levels = []
     if needs_audio:
         media_metrics(probe, args.duration, args.fps, "audio")
         for index in range(len(audio)):
-            _, analysis = runner.run(prefix + f"-audio-{index}", [str(args.ffmpeg), "-hide_banner", "-v", "info", "-nostdin", "-xerror", "-i", str(path), "-map", f"0:a:{index}", "-af", "astats=metadata=0:reset=0", "-f", "null", "-"], 120)
+            _, analysis = runner.run(
+                prefix + f"-audio-{index}",
+                [
+                    str(args.ffmpeg),
+                    "-hide_banner",
+                    "-v",
+                    "info",
+                    "-nostdin",
+                    "-xerror",
+                    "-i",
+                    str(path),
+                    "-map",
+                    f"0:a:{index}",
+                    "-af",
+                    "astats=metadata=0:reset=0",
+                    "-f",
+                    "null",
+                    "-",
+                ],
+                120,
+            )
             levels.append(audio_levels(analysis))
     after = sha256(path)
     if before != after:
         raise ValueError("Read-only media verification changed the artifact")
-    return {**media, "bytes": path.stat().st_size, "sha256Before": before, "sha256After": after, "measurements": metrics, "packetCounts": packets, "audio": levels}
+    return {
+        **media,
+        "bytes": path.stat().st_size,
+        "sha256Before": before,
+        "sha256After": after,
+        "measurements": metrics,
+        "packetCounts": packets,
+        "audio": levels,
+    }
 
 
 def run_case(runner, args, label, binary, head, mode):
     project = runner.root / f"{label}-{mode}.cap"
-    row = {"label": label, "head": head, "mode": mode, "project": str(project), "requirements": {key: requirement("PENDING", reason) for key, reason in UNTESTED.items()}}
+    row = {
+        "label": label,
+        "head": head,
+        "mode": mode,
+        "project": str(project),
+        "requirements": {
+            key: requirement("PENDING", reason) for key, reason in UNTESTED.items()
+        },
+    }
     for key in ["clean_local", "decodability", "requested_tracks"]:
         row["requirements"][key] = requirement("PENDING", "Not executed")
     try:
-        if shutil.disk_usage(runner.root).free < RESERVE_BYTES + max(512 * 1024**2, int(args.duration * 8 * 1024**2)):
-            raise RuntimeError("Insufficient free space above the 2 GiB reserve and capture allowance")
-        health = checked_json(*runner.run(label + "-" + mode + "-doctor", [str(binary), "doctor", "--json"], 30))
-        if health.get("captureReady") is not True or health.get("automations", {}).get("enabledCount") != 0:
-            raise RuntimeError("Capture readiness or absence of recording-finished automations is unproved")
-        command = [str(binary), "record", "start", "--mode", mode, "--path", str(project), "--duration", str(args.duration), "--fps", str(args.fps), "--json"]
-        command.extend(["--window", args.window] if args.window else ["--screen", args.screen])
+        if shutil.disk_usage(runner.root).free < RESERVE_BYTES + max(
+            512 * 1024**2, int(args.duration * 8 * 1024**2)
+        ):
+            raise RuntimeError(
+                "Insufficient free space above the 2 GiB reserve and capture allowance"
+            )
+        health = checked_json(
+            *runner.run(
+                label + "-" + mode + "-doctor", [str(binary), "doctor", "--json"], 30
+            )
+        )
+        if (
+            health.get("captureReady") is not True
+            or health.get("automations", {}).get("enabledCount") != 0
+        ):
+            raise RuntimeError(
+                "Capture readiness or absence of recording-finished automations is unproved"
+            )
+        command = [
+            str(binary),
+            "record",
+            "start",
+            "--mode",
+            mode,
+            "--path",
+            str(project),
+            "--duration",
+            str(args.duration),
+            "--fps",
+            str(args.fps),
+            "--json",
+        ]
+        command.extend(
+            ["--window", args.window] if args.window else ["--screen", args.screen]
+        )
         for flag, value in [("--mic", args.mic), ("--camera", args.camera)]:
             if value:
                 command.extend([flag, value])
         if args.system_audio:
             command.append("--system-audio")
-        stdout, stderr = runner.run(label + "-" + mode + "-capture", command, args.duration + 90)
+        stdout, stderr = runner.run(
+            label + "-" + mode + "-capture", command, args.duration + 90
+        )
         if re.search(r"\bERROR\b|^error:", stderr, re.MULTILINE):
             raise ValueError("Recording emitted an error log")
         row["events"] = capture_events(stdout, project)
-        report = checked_json(*runner.run(label + "-" + mode + "-validate", [str(binary), "project", "validate", str(project), "--json"], 30))
-        files = project_media(report, project, mode, args.camera, args.mic, args.system_audio)
-        row["requirements"]["clean_local"] = requirement("PASS", "Started/stopped events and project validation confirmed local completion")
-        row["media"] = [check_media(runner, args, f"{label}-{mode}-{index}", media) for index, media in enumerate(files)]
-        row["requirements"]["decodability"] = requirement("PASS", "Full decode, duration, decoded frame count and file identity checks passed")
+        report = checked_json(
+            *runner.run(
+                label + "-" + mode + "-validate",
+                [str(binary), "project", "validate", str(project), "--json"],
+                30,
+            )
+        )
+        files = project_media(
+            report, project, mode, args.camera, args.mic, args.system_audio
+        )
+        row["requirements"]["clean_local"] = requirement(
+            "PASS",
+            "Started/stopped events and project validation confirmed local completion",
+        )
+        row["media"] = [
+            check_media(runner, args, f"{label}-{mode}-{index}", media)
+            for index, media in enumerate(files)
+        ]
+        row["requirements"]["decodability"] = requirement(
+            "PASS",
+            "Full decode, duration, decoded frame count and file identity checks passed",
+        )
         if mode == "instant" and (args.camera or (args.mic and args.system_audio)):
-            row["requirements"]["requested_tracks"] = requirement("PENDING", "Composited camera or mixed audio requires an independent per-source stimulus oracle; encoded audio was still checked for non-silence")
+            row["requirements"]["requested_tracks"] = requirement(
+                "PENDING",
+                "Composited camera or mixed audio requires an independent per-source stimulus oracle; encoded audio was still checked for non-silence",
+            )
         else:
-            row["requirements"]["requested_tracks"] = requirement("PASS", "Requested separate tracks exist; requested audio passed non-silence checks")
-    except (OSError, ValueError, RuntimeError, TypeError, KeyError, subprocess.SubprocessError) as error:
+            row["requirements"]["requested_tracks"] = requirement(
+                "PASS",
+                "Requested separate tracks exist; requested audio passed non-silence checks",
+            )
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        TypeError,
+        KeyError,
+        subprocess.SubprocessError,
+    ) as error:
         row["error"] = str(error)
         for key in ["clean_local", "decodability", "requested_tracks"]:
             if row["requirements"][key]["status"] == "PENDING":
@@ -400,10 +675,16 @@ def run_case(runner, args, label, binary, head, mode):
 
 
 def arguments(argv=None):
-    parser = argparse.ArgumentParser(description="Retained real-CLI recording evidence. Exit 0=all requirements PASS, 1=FAIL, 2=required coverage PENDING. No signing, upload, servers or library cleanup.")
+    parser = argparse.ArgumentParser(
+        description="Retained real-CLI recording evidence. Exit 0=all requirements PASS, 1=FAIL, 2=required coverage PENDING. No signing, upload, servers or library cleanup."
+    )
     for flag in ["cap", "ffmpeg", "ffprobe", "root"]:
         parser.add_argument("--" + flag, required=True, type=Path)
-    parser.add_argument("--head", required=True, help="Explicit source identity; recorded as an assertion, not inferred from the executable")
+    parser.add_argument(
+        "--head",
+        required=True,
+        help="Explicit source identity; recorded as an assertion, not inferred from the executable",
+    )
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--window")
     target.add_argument("--screen")
@@ -419,22 +700,35 @@ def arguments(argv=None):
     parser.add_argument("--budget-seconds", type=int, default=600)
     parser.add_argument("--windows-job-source", type=Path)
     args = parser.parse_args(argv)
-    if not math.isfinite(args.duration) or not 3 <= args.duration <= 60 or not 1 <= args.fps <= 120:
+    if (
+        not math.isfinite(args.duration)
+        or not 3 <= args.duration <= 60
+        or not 1 <= args.fps <= 120
+    ):
         parser.error("Duration must be 3–60 seconds and fps 1–120")
     if not 1 <= args.iterations <= 3 or not 60 <= args.budget_seconds <= 1800:
         parser.error("Iterations must be 1–3 and total budget 60–1800 seconds")
     if bool(args.baseline_cap) != bool(args.baseline_head):
         parser.error("--baseline-cap and --baseline-head must be supplied together")
     if os.name == "nt" and not args.windows_job_source:
-        parser.error("Windows requires an explicitly supplied reviewed --windows-job-source")
+        parser.error(
+            "Windows requires an explicitly supplied reviewed --windows-job-source"
+        )
     return args
 
 
 def main(argv=None):
     args = arguments(argv)
     root = args.root.absolute()
-    if root.exists() or root.is_symlink() or not root.parent.is_dir() or root.parent.resolve() != root.parent:
-        raise ValueError("--root must be a fresh absent directory under a real existing parent")
+    if (
+        root.exists()
+        or root.is_symlink()
+        or not root.parent.is_dir()
+        or root.parent.resolve() != root.parent
+    ):
+        raise ValueError(
+            "--root must be a fresh absent directory under a real existing parent"
+        )
     identities = {}
     for field in ["cap", "baseline_cap", "ffmpeg", "ffprobe", "windows_job_source"]:
         path = getattr(args, field)
@@ -452,24 +746,73 @@ def main(argv=None):
             if iteration % 2:
                 builds.reverse()
         for name, binary, head in builds:
-            for mode in (["studio", "instant"] if args.mode == "both" else [args.mode]):
-                planned.append({"label": f"{iteration + 1}-{name}", "binary": str(binary), "head": head, "mode": mode})
+            for mode in ["studio", "instant"] if args.mode == "both" else [args.mode]:
+                planned.append(
+                    {
+                        "label": f"{iteration + 1}-{name}",
+                        "binary": str(binary),
+                        "head": head,
+                        "mode": mode,
+                    }
+                )
     root.mkdir(mode=0o700)
-    manifest = {"schemaVersion": 1, "createdUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "platform": platform.platform(), "root": str(root), "candidateHeadAsserted": args.head, "baselineHeadAsserted": args.baseline_head, "binarySha256Before": identities, "plannedCases": planned, "requested": {"window": args.window, "screen": args.screen, "camera": args.camera, "mic": args.mic, "systemAudio": args.system_audio, "fps": args.fps, "durationSeconds": args.duration}, "sourceIdentityVerifiedByRunner": False, "packageProof": False}
+    manifest = {
+        "schemaVersion": 1,
+        "createdUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "platform": platform.platform(),
+        "root": str(root),
+        "candidateHeadAsserted": args.head,
+        "baselineHeadAsserted": args.baseline_head,
+        "binarySha256Before": identities,
+        "plannedCases": planned,
+        "requested": {
+            "window": args.window,
+            "screen": args.screen,
+            "camera": args.camera,
+            "mic": args.mic,
+            "systemAudio": args.system_audio,
+            "fps": args.fps,
+            "durationSeconds": args.duration,
+        },
+        "sourceIdentityVerifiedByRunner": False,
+        "packageProof": False,
+    }
     write_json(root / "manifest.json", manifest)
-    runner = Runner(root, time.monotonic() + args.budget_seconds, identities, args.windows_job_source)
+    runner = Runner(
+        root,
+        time.monotonic() + args.budget_seconds,
+        identities,
+        args.windows_job_source,
+    )
     rows = []
     try:
         for case in planned:
-            rows.append(run_case(runner, args, case["label"], case["binary"], case["head"], case["mode"]))
+            rows.append(
+                run_case(
+                    runner,
+                    args,
+                    case["label"],
+                    case["binary"],
+                    case["head"],
+                    case["mode"],
+                )
+            )
             if time.monotonic() >= runner.deadline:
-                raise RuntimeError("Run budget exhausted; remaining cases are unexecuted")
+                raise RuntimeError(
+                    "Run budget exhausted; remaining cases are unexecuted"
+                )
     except BaseException as error:
         rows.append({"status": "FAIL", "error": f"Runner interrupted: {error}"})
     completed = {(row.get("label"), row.get("mode")) for row in rows}
     for case in planned:
         if (case["label"], case["mode"]) not in completed:
-            rows.append({**case, "status": "PENDING", "reason": "Planned case was not executed before interruption/deadline"})
+            rows.append(
+                {
+                    **case,
+                    "status": "PENDING",
+                    "reason": "Planned case was not executed before interruption/deadline",
+                }
+            )
     after = {}
     for path in identities:
         try:
@@ -477,10 +820,28 @@ def main(argv=None):
         except OSError:
             after[path] = None
     if after != identities:
-        rows.append({"status": "FAIL", "error": "A pinned executable or supervisor source changed during the run"})
-    summary = {**manifest, "binarySha256After": after, "status": aggregate(rows), "cases": rows, "commands": runner.commands, "recordingsRetained": True, "stopLatencyMeasured": False}
+        rows.append(
+            {
+                "status": "FAIL",
+                "error": "A pinned executable or supervisor source changed during the run",
+            }
+        )
+    summary = {
+        **manifest,
+        "binarySha256After": after,
+        "status": aggregate(rows),
+        "cases": rows,
+        "commands": runner.commands,
+        "recordingsRetained": True,
+        "stopLatencyMeasured": False,
+    }
     write_json(root / "summary.json", summary)
-    print(json.dumps({"status": summary["status"], "summary": str(root / "summary.json")}, allow_nan=False))
+    print(
+        json.dumps(
+            {"status": summary["status"], "summary": str(root / "summary.json")},
+            allow_nan=False,
+        )
+    )
     return {"PASS": 0, "FAIL": 1, "PENDING": 2}[summary["status"]]
 
 

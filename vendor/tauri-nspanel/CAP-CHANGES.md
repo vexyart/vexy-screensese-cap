@@ -18,7 +18,7 @@ combined:
    call, dropping the previous one, so each repeat conversion of the same
    window stripped one retain. The overlay reveal path converts on every
    reveal, which reached zero within a handful of cycles.
-2. The `dealloc` override sent `dealloc` to `NSObject`'s implementation
+1. The `dealloc` override sent `dealloc` to `NSObject`'s implementation
    (skipping `NSWindow`'s teardown) and then called the leftover x0 register
    as a function pointer. Any converted window that was ever freed jumped into
    malloc metadata, which is the bus error in the crash reports.
@@ -28,9 +28,7 @@ combined:
 Destroying any converted window that hosts a webview aborted the process with
 `fatal runtime error: Rust cannot catch foreign exceptions`. The exception
 (captured by the vendored tao's run-loop guard) is Foundation's
-`NSRangeException: Cannot remove an observer <WKWindowVisibilityObserver> for
-the key path "contentLayoutRect" from <RawNSPanel> because it is not
-registered as an observer`. WebKit observes the window with KVO as soon as the
+`NSRangeException: Cannot remove an observer <WKWindowVisibilityObserver> for the key path "contentLayoutRect" from <RawNSPanel> because it is not registered as an observer`. WebKit observes the window with KVO as soon as the
 webview is attached; KVO does that by giving the window a dynamic
 `NSKVONotifying_*` subclass; `object_setClass` to `RawNSPanel` discards that
 subclass, so the observer removal at teardown throws. This is upstream

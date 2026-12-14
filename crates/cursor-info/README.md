@@ -129,6 +129,7 @@ let deserialized: CursorShape = serde_json::from_str(&json).unwrap();
 ### Interactive Cursor Viewer
 
 Open `cursors.html` in your browser to:
+
 - View all cursor assets with accurate scaling
 - See hotspot positions visually
 - Copy hotspot coordinates for development
@@ -143,6 +144,7 @@ cargo run --example cli
 ```
 
 This will:
+
 - Display current cursor information
 - Show hash values (macOS) or handle info (Windows)
 - Update in real-time as you move between applications
@@ -152,6 +154,7 @@ This will:
 ### macOS Implementation
 
 macOS cursor detection uses SHA-256 hashing of the cursor's TIFF image data. This approach is necessary because:
+
 - `NSCursor` instances cannot be compared directly
 - Cursors are resolution-independent
 - Hash comparison provides reliable identification
@@ -163,6 +166,7 @@ Windows cursor detection uses `HCURSOR` handle comparison with a cached lookup t
 ## Asset Information
 
 All cursor assets are:
+
 - **Format**: SVG for scalability
 - **Quality**: High-fidelity reproductions of system cursors
 - **Hotspots**: Precisely measured for accurate positioning
@@ -171,6 +175,7 @@ All cursor assets are:
 ### Hotspot Coordinates
 
 Hotspot coordinates are normalized (0.0 to 1.0) relative to the cursor's dimensions:
+
 - `(0.0, 0.0)` = Top-left corner
 - `(1.0, 1.0)` = Bottom-right corner
 - `(0.5, 0.5)` = Center
@@ -180,9 +185,9 @@ Hotspot coordinates are normalized (0.0 to 1.0) relative to the cursor's dimensi
 We welcome contributions! Please:
 
 1. Test on both macOS and Windows when possible
-2. Include hotspot measurements for new cursor assets
-3. Update the HTML viewer when adding new cursors
-4. Run the CLI example to verify cursor detection
+1. Include hotspot measurements for new cursor assets
+1. Update the HTML viewer when adding new cursors
+1. Run the CLI example to verify cursor detection
 
 ## License
 

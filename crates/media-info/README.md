@@ -13,6 +13,7 @@ This crate defines core data structures (`AudioInfo` and `VideoInfo`) that encap
 Represents audio stream parameters and provides conversion utilities between CPAL (Cross-Platform Audio Library) and FFmpeg formats.
 
 **Fields:**
+
 - `sample_format`: FFmpeg sample format
 - `sample_rate`: Audio sample rate in Hz
 - `channels`: Number of audio channels (currently limited to 1-2)
@@ -20,6 +21,7 @@ Represents audio stream parameters and provides conversion utilities between CPA
 - `buffer_size`: Audio buffer size in samples
 
 **Key Methods:**
+
 - `new()`: Create with basic parameters and validation
 - `from_stream_config()`: Create from CPAL's SupportedStreamConfig
 - `from_decoder()`: Create from FFmpeg's audio decoder
@@ -27,6 +29,7 @@ Represents audio stream parameters and provides conversion utilities between CPA
 - `wrap_frame()`: Wrap raw audio data into FFmpeg frames with automatic deinterleaving
 
 **Limitations:**
+
 - Currently supports only mono (1) and stereo (2) channel configurations
 - Maximum channels defined by `MAX_AUDIO_CHANNELS = 2`
 
@@ -35,13 +38,15 @@ Represents audio stream parameters and provides conversion utilities between CPA
 Represents video stream parameters for various pixel formats and provides frame manipulation utilities.
 
 **Fields:**
+
 - `pixel_format`: FFmpeg pixel format
 - `width`: Video width in pixels
-- `height`: Video height in pixels  
+- `height`: Video height in pixels
 - `time_base`: FFmpeg time base for timestamps
 - `frame_rate`: Video frame rate
 
 **Key Methods:**
+
 - `from_raw()`: Create from RawVideoFormat enum
 - `from_raw_ffmpeg()`: Create directly from FFmpeg pixel format
 - `scaled()`: Create scaled version with proportional resizing
@@ -50,6 +55,7 @@ Represents video stream parameters for various pixel formats and provides frame 
 ### RawVideoFormat
 
 Enum mapping common video formats to FFmpeg pixel formats:
+
 - `Bgra` → BGRA
 - `Mjpeg` → YUVJ422P
 - `Uyvy` → UYVY422
@@ -62,9 +68,11 @@ Enum mapping common video formats to FFmpeg pixel formats:
 ## Additional Features
 
 ### PlanarData Trait
+
 Provides safe access to planar audio data, fixing issues with FFmpeg's audio frame data access for multi-channel audio processing.
 
 ### Error Handling
+
 - `AudioInfoError`: Handles validation errors, particularly for unsupported channel configurations
 
 ## Dependencies
@@ -76,8 +84,9 @@ Provides safe access to planar audio data, fixing issues with FFmpeg's audio fra
 ## Use Cases
 
 This crate is designed for applications that need to:
+
 - Capture audio from system devices using CPAL
-- Capture video from various sources  
+- Capture video from various sources
 - Convert raw media data to FFmpeg-compatible formats
 - Encode captured media using FFmpeg codecs
 - Handle format conversions between different media libraries
@@ -85,8 +94,9 @@ This crate is designed for applications that need to:
 ## Integration
 
 The crate serves as a compatibility layer between:
+
 - **CPAL** for audio input/output operations
-- **FFmpeg** for media encoding/decoding operations  
+- **FFmpeg** for media encoding/decoding operations
 - **Raw media data** processing pipelines
 
 This makes it particularly suitable for screen recording, video conferencing, and media streaming applications.

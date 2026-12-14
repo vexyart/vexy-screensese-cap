@@ -32,7 +32,14 @@ def smooth_noise(rng: np.random.Generator, w: int, h: int, cells: int) -> np.nda
     return np.asarray(img, dtype=np.float32) / 255.0
 
 
-def fbm(rng: np.random.Generator, w: int, h: int, base_cells: int, octaves: int, gain: float = 0.5) -> np.ndarray:
+def fbm(
+    rng: np.random.Generator,
+    w: int,
+    h: int,
+    base_cells: int,
+    octaves: int,
+    gain: float = 0.5,
+) -> np.ndarray:
     total = np.zeros((h, w), dtype=np.float32)
     amp = 1.0
     norm = 0.0
@@ -206,14 +213,16 @@ def render(spec: CloudSpec) -> Image.Image:
 
     ys = np.mgrid[0:H, 0:W][0].astype(np.float32) / H
     belly = smoothstep(0.30, spec.base + 0.02, ys)
-    lit = transmittance ** 0.8 * (1.0 - 0.42 * belly)
+    lit = transmittance**0.8 * (1.0 - 0.42 * belly)
     lit = np.clip(lit * (0.92 + 0.16 * (curd - 0.5) * density), 0.0, 1.0)
 
     rim = smoothstep(0.05, 0.45, density) * (1.0 - smoothstep(0.45, 0.9, density))
     rim *= smoothstep(0.55, 1.0, transmittance)
 
     colour = SHADE[None, None, :] + (LIGHT - SHADE)[None, None, :] * lit[..., None]
-    colour = colour * (1.0 - 0.35 * belly[..., None] * (1.0 - lit[..., None])) + DEEP[None, None, :] * (0.35 * belly[..., None] * (1.0 - lit[..., None]))
+    colour = colour * (1.0 - 0.35 * belly[..., None] * (1.0 - lit[..., None])) + DEEP[
+        None, None, :
+    ] * (0.35 * belly[..., None] * (1.0 - lit[..., None]))
     colour = colour + (LIGHT - colour) * (0.45 * rim[..., None])
     colour = np.clip(colour, 0.0, 1.0)
 
@@ -227,14 +236,27 @@ def render(spec: CloudSpec) -> Image.Image:
     if bbox is None:
         raise SystemExit(f"{spec.name}: empty render")
     pad = 24
-    img = img.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(W, bbox[2] + pad), min(H, bbox[3] + pad)))
+    img = img.crop(
+        (
+            max(0, bbox[0] - pad),
+            max(0, bbox[1] - pad),
+            min(W, bbox[2] + pad),
+            min(H, bbox[3] + pad),
+        )
+    )
     scale = spec.export_width / img.width
-    img = img.resize((spec.export_width, max(1, round(img.height * scale))), Image.LANCZOS)
+    img = img.resize(
+        (spec.export_width, max(1, round(img.height * scale))), Image.LANCZOS
+    )
     return img
 
 
 def main() -> None:
-    out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("apps/web/public/backgrounds/clouds")
+    out_dir = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path("apps/web/public/backgrounds/clouds")
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     for spec in CLOUDS:
         img = render(spec)

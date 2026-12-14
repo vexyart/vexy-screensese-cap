@@ -52,12 +52,12 @@ is taken from `CAP_SERVER_URL`, else Vexy Screensese Desktop's configured server
 
 ## Environment variables
 
-| Variable                    | Used by                             | Notes                                                                                 |
-| --------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| `CAP_API_KEY`               | `upload`                            | Overrides auth with a Vexy Screensese auth key (Settings). Optional when signed into Vexy Screensese Desktop. |
-| `CAP_SERVER_URL`            | `upload`                            | Vexy Screensese server base URL. Defaults to Vexy Screensese Desktop's server, else `https://screensese.vexy.dev`.         |
-| `CAP_NO_MODIFY_PATH`        | `desktop install-cli`               | Set to skip editing shell profiles / user PATH.                                       |
-| `CAP_DESKTOP_FORCE_INSTALL` | `install-cli.sh`, `install-cli.ps1` | Force the installer script to replace Vexy Screensese Desktop before linking the CLI.             |
+| Variable                    | Used by                             | Notes                                                                                                              |
+| --------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `CAP_API_KEY`               | `upload`                            | Overrides auth with a Vexy Screensese auth key (Settings). Optional when signed into Vexy Screensese Desktop.      |
+| `CAP_SERVER_URL`            | `upload`                            | Vexy Screensese server base URL. Defaults to Vexy Screensese Desktop's server, else `https://screensese.vexy.dev`. |
+| `CAP_NO_MODIFY_PATH`        | `desktop install-cli`               | Set to skip editing shell profiles / user PATH.                                                                    |
+| `CAP_DESKTOP_FORCE_INSTALL` | `install-cli.sh`, `install-cli.ps1` | Force the installer script to replace Vexy Screensese Desktop before linking the CLI.                              |
 
 ## Typical agent workflow
 

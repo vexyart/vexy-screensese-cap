@@ -20,10 +20,10 @@ swift-rs = { version = "1.0.6", features = ["build"] }
 
 [dependencies]
 tauri = { workspace = true, features = [
-    "macos-private-api",
-    "protocol-asset",
-    "tray-icon",
-    "image-png",
+  "macos-private-api",
+  "protocol-asset",
+  "tray-icon",
+  "image-png",
 ] }
 tauri-specta = { version = "=2.0.0-rc.20", features = ["derive", "typescript"] }
 tauri-plugin-dialog = "2.2.0"
@@ -90,7 +90,9 @@ cap-recording = { path = "../../../crates/recording" }
 cap-timestamp = { path = "../../../crates/timestamp" }
 cap-export = { path = "../../../crates/export" }
 cap-automation = { path = "../../../crates/automation" }
-cap-cli-install = { path = "../../../crates/cli-install", features = ["specta"] }
+cap-cli-install = { path = "../../../crates/cli-install", features = [
+  "specta",
+] }
 cap-enc-ffmpeg = { path = "../../../crates/enc-ffmpeg" }
 cap-media-info = { path = "../../../crates/media-info" }
 scap-targets = { path = "../../../crates/scap-targets" }
@@ -132,17 +134,17 @@ block2 = "0.6.1"
 core-graphics = "0.24.0"
 core-foundation = "0.10.0"
 objc2-app-kit = { version = "0.3.0", features = [
-    "NSWindow",
-    "NSResponder",
-    "NSHapticFeedback",
-    "NSWorkspace",
-    "NSRunningApplication",
+  "NSWindow",
+  "NSResponder",
+  "NSHapticFeedback",
+  "NSWorkspace",
+  "NSRunningApplication",
 ] }
 objc2 = "0.6.0"
 objc2-foundation = { version = "0.3.0", features = [
-    "NSNotification",
-    "NSString",
-    "NSThread",
+  "NSNotification",
+  "NSString",
+  "NSThread",
 ] }
 cocoa = "0.26.0"
 objc = "0.2.7"
@@ -164,20 +166,20 @@ notify-rust = "4.11"
 
 [target.'cfg(target_os= "windows")'.dependencies]
 windows = { workspace = true, features = [
-    "Foundation",
-    "Foundation_Collections",
-    "Globalization",
-    "Graphics_Imaging",
-    "Media_Ocr",
-    "Storage_Streams",
-    "Win32_Foundation",
-    "Win32_System",
-    "Win32_Storage_FileSystem",
-    "Win32_System_Power",
-    "Win32_System_Threading",
-    "Win32_System_WinRT",
-    "Win32_UI_WindowsAndMessaging",
-    "Win32_Graphics_Gdi",
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Storage_Streams",
+  "Win32_Foundation",
+  "Win32_System",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Power",
+  "Win32_System_Threading",
+  "Win32_System_WinRT",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Graphics_Gdi",
 ] }
 windows-sys = { workspace = true }
 winreg = "0.55"

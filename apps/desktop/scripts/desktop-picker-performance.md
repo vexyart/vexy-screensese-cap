@@ -46,12 +46,12 @@ TAURI_CONFIG='{"identifier":"dev.vexy.screensese.picker-benchmark","productName"
 
 On macOS with five cameras, five microphones, one display, and twelve listed windows; the built-in camera and microphone were selected. The baseline used the original Rust selection/discovery paths from `0c403be8a57f7ba4de67140273708a392c8b4050`. Both variants used the same frontend, timing hooks, settings, and build profile. Runs were sequential with no compilation in progress.
 
-| UI measurement | Before | After |
-| --- | ---: | ---: |
-| Tauri first display picker | 1,921 ms | 955 ms |
-| Tauri reopening, median of five alternating display/window openings | 815 ms | 65 ms |
-| GPUI first display picker | 1,046 ms | 679 ms |
-| GPUI reopening, median of five alternating display/window openings | 28 ms | 24 ms |
+| UI measurement                                                      |   Before |  After |
+| ------------------------------------------------------------------- | -------: | -----: |
+| Tauri first display picker                                          | 1,921 ms | 955 ms |
+| Tauri reopening, median of five alternating display/window openings |   815 ms |  65 ms |
+| GPUI first display picker                                           | 1,046 ms | 679 ms |
+| GPUI reopening, median of five alternating display/window openings  |    28 ms |  24 ms |
 
 All 24 openings reached readiness. GPUI reopening was already fast; its improvement is in discovery during startup. Across the optimized Tauri run, native logs showed one microphone setup and one camera setup for all six openings.
 

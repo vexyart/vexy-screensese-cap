@@ -18,8 +18,7 @@ background gradient, a synthetic cursor, and music, and exports an mp4.
 
 ## The skill directory
 
-`<skilldir>` below is the directory this `SKILL.md` was installed into. `cap
-agents install` writes it next to the main `cap` skill, so it is one of:
+`<skilldir>` below is the directory this `SKILL.md` was installed into. `cap agents install` writes it next to the main `cap` skill, so it is one of:
 
 - Claude: `~/.claude/skills/cap-demo`
 - Cursor: `~/.cursor/skills/cap-demo`
@@ -35,8 +34,7 @@ alias cap-demo='node <skilldir>/cap-demo.mjs'
 ## Requirements
 
 - **macOS on Apple Silicon.** Windows/Linux are not supported yet.
-- **Node 18+**, with `playwright-core` vendored into the skill. Run `npm
-  install` once inside `<skilldir>` on first use. It **reuses an already-cached
+- **Node 18+**, with `playwright-core` vendored into the skill. Run `npm install` once inside `<skilldir>` on first use. It **reuses an already-cached
   Chromium** under `~/Library/Caches/ms-playwright`; if none is cached, run
   `npx playwright install chromium` once.
 - **`python3`** and **`ffmpeg`/`ffprobe`** on PATH.

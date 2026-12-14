@@ -27,6 +27,7 @@ cargo test -p cap-rendering-skia
 ```
 
 The test binary will:
+
 - Create a Skia context (GPU-accelerated on macOS via Metal)
 - Test surface creation with various sizes
 - Render a gradient with a green circle
@@ -49,17 +50,20 @@ The test binary will:
 ## Migration Plan Progress
 
 ### Phase 1: Setup and Infrastructure ✅
+
 - [x] Create new crate with Skia dependencies
 - [x] Basic GPU context initialization
 - [x] Surface creation and management
 - [x] Test binary to verify functionality
 
 ### Phase 2: Core Components (In Progress)
+
 - [ ] Frame pipeline implementation
 - [ ] Canvas-based layer system
 - [ ] Uniform/parameter structures
 
 ### Phase 3: Layer Migration (Not Started)
+
 - [ ] Background layer (gradients, solid colors, images)
 - [ ] Display layer (video frames with effects)
 - [ ] Cursor layer
@@ -68,11 +72,13 @@ The test binary will:
 - [ ] Caption/text rendering
 
 ### Phase 4: Integration (Not Started)
+
 - [ ] Update render_video_to_channel
 - [ ] Migrate frame decoding
 - [ ] Update export pipeline
 
 ### Phase 5: Optimization and Cleanup (Not Started)
+
 - [ ] Performance profiling
 - [ ] Remove wgpu dependencies
 - [ ] Clean up old shader files
@@ -80,9 +86,9 @@ The test binary will:
 ## Next Steps
 
 1. Implement the frame pipeline for managing render passes
-2. Create the layer system with Canvas-based rendering
-3. Start migrating individual rendering layers from wgpu shaders to Skia operations
-4. Integrate with the existing video processing pipeline
+1. Create the layer system with Canvas-based rendering
+1. Start migrating individual rendering layers from wgpu shaders to Skia operations
+1. Integrate with the existing video processing pipeline
 
 ## Benefits Over wgpu
 

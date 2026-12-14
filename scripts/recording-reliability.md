@@ -43,13 +43,13 @@ Relevant source seams: `crates/project/src/meta.rs`; `crates/recording/src/recov
 ### Capture and local save
 
 1. Allocate a unique recording generation and persist its requested tracks and recovery identity before treating capture as started. A camera/microphone requested by the user is not an optional success condition merely because its device later fails.
-2. Keep initialization data and completed fragments discoverable. Publish a fragment as complete only after the encoder/muxer closes it and the required storage checkpoint succeeds. Keep the currently incomplete fragment distinguishable from committed fragments.
-3. Use bounded queues. Track dropped frames, audio discontinuities, device loss and encoder failures explicitly. Silent audio is not proof that the requested audio path worked.
-4. On Stop, stop accepting capture samples at a defined boundary, drain owned encoder work, close writers and acknowledge quiescence. Keep capture stopped, local saving and uploading distinguishable in the UI.
-5. Read sealed source fragments without modifying them when producing a final output. Write output and new metadata separately on the same filesystem. Validate expected track inventory, time ranges, packet structure and output decodability at appropriate boundaries.
-6. Install a new generation through a recoverable transaction. Commit metadata only when its referenced outputs exist. Preserve the previous generation and recovery evidence until installation is confirmed.
-7. Treat post-commit cleanup failure as retained cleanup work, not a failed recording. Never turn a usable saved video into an error because a disposable temporary directory could not be removed.
-8. On recovery, retain originals and identify any loss explicitly. A recovered video missing requested audio may be offered as a partial recovered copy; it must not be silently labelled a complete original recording.
+1. Keep initialization data and completed fragments discoverable. Publish a fragment as complete only after the encoder/muxer closes it and the required storage checkpoint succeeds. Keep the currently incomplete fragment distinguishable from committed fragments.
+1. Use bounded queues. Track dropped frames, audio discontinuities, device loss and encoder failures explicitly. Silent audio is not proof that the requested audio path worked.
+1. On Stop, stop accepting capture samples at a defined boundary, drain owned encoder work, close writers and acknowledge quiescence. Keep capture stopped, local saving and uploading distinguishable in the UI.
+1. Read sealed source fragments without modifying them when producing a final output. Write output and new metadata separately on the same filesystem. Validate expected track inventory, time ranges, packet structure and output decodability at appropriate boundaries.
+1. Install a new generation through a recoverable transaction. Commit metadata only when its referenced outputs exist. Preserve the previous generation and recovery evidence until installation is confirmed.
+1. Treat post-commit cleanup failure as retained cleanup work, not a failed recording. Never turn a usable saved video into an error because a disposable temporary directory could not be removed.
+1. On recovery, retain originals and identify any loss explicitly. A recovered video missing requested audio may be offered as a partial recovered copy; it must not be silently labelled a complete original recording.
 
 The proposed source/output separation is not yet a drop-in optimization. The current `finalize_staged` deletes and renames its working inputs. Passing original fragments to it would remove the isolation that currently prevents destructive failures. Similarly, hard links are not independent backups when either name can still be written. A clone optimization needs a real filesystem capability check and safe fallback; ReFS block cloning is not a portable NTFS solution.
 
@@ -82,10 +82,10 @@ The original PR introduced the private copy and repeated full snapshots. Repairs
 Apply optimizations in increasing order of risk:
 
 1. Avoid probing fragments whose probe result is discarded because they are already represented by a validated manifest. Keep fallback behavior for incomplete/unreadable manifests.
-2. Test whether the immediate post-copy original snapshot is redundant with the initial source, independently read staged copy and final source snapshot. Exercise mutations at each boundary before removing a scan.
-3. Measure copy-on-write cloning where available, with fallback that preserves isolation; do not assume all supported filesystems support it or that deferred allocation cannot fail later.
-4. If needed, introduce a narrowly eligible finalizer with separate source/output roots, preserving the existing publication transaction and conservative recovery fallback. Prove ownership/sealing rather than trusting a status enum or size/mtime alone.
-5. Move cloud work off Stop only together with persistent retry and visible cloud state. Background work without restart reconciliation is not a reliability improvement.
+1. Test whether the immediate post-copy original snapshot is redundant with the initial source, independently read staged copy and final source snapshot. Exercise mutations at each boundary before removing a scan.
+1. Measure copy-on-write cloning where available, with fallback that preserves isolation; do not assume all supported filesystems support it or that deferred allocation cannot fail later.
+1. If needed, introduce a narrowly eligible finalizer with separate source/output roots, preserving the existing publication transaction and conservative recovery fallback. Prove ownership/sealing rather than trusting a status enum or size/mtime alone.
+1. Move cloud work off Stop only together with persistent retry and visible cloud state. Background work without restart reconciliation is not a reliability improvement.
 
 Track Stop request → capture acknowledgement → local output ready → editor interactive separately from upload accepted → final object ready. Measure bytes read/written and peak disk demand as well as elapsed time. A debug build, workload mismatch or skipped audio assertion cannot establish release parity.
 

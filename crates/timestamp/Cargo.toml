@@ -13,9 +13,7 @@ workspace-hack = { version = "0.1", path = "../workspace-hack" }
 cidre = { workspace = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-windows = { workspace = true, features = [
-    "Win32_System_Performance",
-] }
+windows = { workspace = true, features = ["Win32_System_Performance"] }
 
 [lints]
 workspace = true

@@ -1,6 +1,7 @@
 Convert a Tauri `WebviewWindow` ([`NSWindow`](https://developer.apple.com/documentation/appkit/nswindow)) to panel ([`NSPanel`](https://developer.apple.com/documentation/appkit/nspanel))
 
 # Install
+
 Install the plugin by adding the following to your `Cargo.toml` file:
 
 ```toml

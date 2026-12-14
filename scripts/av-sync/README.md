@@ -32,12 +32,12 @@ full-screen**. Optional: `av-sync-stimulus.html?interval=1.5` to change spacing
 
 Record one of these modes, then **stop**:
 
-| Mode | What it exercises | How |
-|---|---|---|
-| **Screen + system audio** | screen-video vs audio pipeline (cleanest) | Record the display, system audio on, mic off |
-| **Screen + mic** | mic capture path | Record the display, mic on; speakers must play the click |
-| **Camera + mic** | camera capture path | Point the webcam at the screen, mic on, speakers playing the click |
-| **Mic + system audio together** | the multi-source mixer (known drift path) | Record with **both** mic and system audio on — see note below |
+| Mode                            | What it exercises                         | How                                                                |
+| ------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| **Screen + system audio**       | screen-video vs audio pipeline (cleanest) | Record the display, system audio on, mic off                       |
+| **Screen + mic**                | mic capture path                          | Record the display, mic on; speakers must play the click           |
+| **Camera + mic**                | camera capture path                       | Point the webcam at the screen, mic on, speakers playing the click |
+| **Mic + system audio together** | the multi-source mixer (known drift path) | Record with **both** mic and system audio on — see note below      |
 
 Run each mode you care about for **2–5 minutes** so any drift is visible
 (0.1 ms/min only shows up over minutes).
@@ -79,11 +79,11 @@ If detection misfires (matched pairs ≪ expected, or noisy stddev), tune
 drift slope:      +0.00 ms/min   (r²=0.000)   <- this is what matters
 ```
 
-| drift slope | verdict |
-|---|---|
-| < 10 ms/min | excellent — no meaningful drift |
+| drift slope  | verdict                                   |
+| ------------ | ----------------------------------------- |
+| < 10 ms/min  | excellent — no meaningful drift           |
 | 10–30 ms/min | minor — imperceptible on short recordings |
-| > 30 ms/min | investigate |
+| > 30 ms/min  | investigate                               |
 
 **`r²` is the discriminator.** The tool only treats the slope as real drift when
 `r²` is high (the line explains the offset variance). A slope with low `r²` is

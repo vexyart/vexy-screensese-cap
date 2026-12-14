@@ -9,6 +9,7 @@ music, writes project-config.json, and exports via the Vexy Screensese CLI.
 
 Usage: python3 treat.py <outDir> <slug> [--music ID] [--quality 4k|hd] [--bg-gradient FROM_HEX,TO_HEX]
 """
+
 import argparse
 import colorsys
 import json
@@ -52,9 +53,14 @@ def parse_bg_override(spec):
         h = h.lstrip("#")
         if len(h) != 6:
             raise SystemExit(f"invalid hex color: {h}")
-        return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+        return [int(h[i : i + 2], 16) for i in (0, 2, 4)]
 
-    return {"type": "gradient", "from": hexrgb(parts[0]), "to": hexrgb(parts[1]), "angle": 135}
+    return {
+        "type": "gradient",
+        "from": hexrgb(parts[0]),
+        "to": hexrgb(parts[1]),
+        "angle": 135,
+    }
 
 
 ap = argparse.ArgumentParser()
@@ -80,43 +86,89 @@ scout = tl["scout"]
 
 video = f"{proj}/content/segments/segment-0/display.mp4"
 probe = subprocess.run(
-    ["ffprobe", "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", video],
-    capture_output=True, text=True).stdout.strip()
+    [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        video,
+    ],
+    capture_output=True,
+    text=True,
+).stdout.strip()
 vdur = float(probe)
 dims = subprocess.run(
-    ["ffprobe", "-v", "quiet", "-show_entries", "stream=width,height", "-of", "csv=p=0", video],
-    capture_output=True, text=True).stdout.strip()
+    [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "stream=width,height",
+        "-of",
+        "csv=p=0",
+        video,
+    ],
+    capture_output=True,
+    text=True,
+).stdout.strip()
 W, H = [int(x) for x in dims.split(",")[:2]]
 aspect = W / H
 hx, hy = (1.0, 1.0 / aspect) if aspect >= 1 else (aspect, 1.0)
 
 # Tail-anchored alignment: micro-drift keeps frames flowing to the end.
 offset = events["end"]["t"] - vdur
+
+
 def v(name):
     return max(0.0, events[name]["t"] - offset)
 
+
 # --- camera math ---------------------------------------------------------------
 def rot(axis, deg):
-    t = math.radians(deg); c, s = math.cos(t), math.sin(t)
-    if axis == "x": return [[1, 0, 0], [0, c, -s], [0, s, c]]
-    if axis == "y": return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
+    t = math.radians(deg)
+    c, s = math.cos(t), math.sin(t)
+    if axis == "x":
+        return [[1, 0, 0], [0, c, -s], [0, s, c]]
+    if axis == "y":
+        return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
     return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
 
+
 def mul(a, b):
-    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    return [
+        [sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)
+    ]
+
 
 def aim_pan(p, frac):
-    R = mul(mul(rot("y", p["tiltY"]), mul(rot("x", p["tiltX"]), rot("z", p["roll"]))),
-            mul(rot("y", p["rotateY"]), rot("x", p["rotateX"])))
+    R = mul(
+        mul(rot("y", p["tiltY"]), mul(rot("x", p["tiltX"]), rot("z", p["roll"]))),
+        mul(rot("y", p["rotateY"]), rot("x", p["rotateX"])),
+    )
     u = 0.5 + (frac[0] - 0.5) * 0.9
     vv = 0.5 + (frac[1] - 0.5) * 0.9
     X, Y = (2 * u - 1) * hx, (1 - 2 * vv) * hy
     return (-(R[0][0] * X + R[0][1] * Y), -(R[1][0] * X + R[1][1] * Y))
 
+
 def props(**kw):
-    base = {"tiltX": 0.0, "tiltY": 0.0, "roll": 0.0, "rotateX": 0.0, "rotateY": 0.0,
-            "fov": 45.0, "zoom": 2.0, "panX": 0.0, "panY": 0.0}
-    base.update(kw); return base
+    base = {
+        "tiltX": 0.0,
+        "tiltY": 0.0,
+        "roll": 0.0,
+        "rotateX": 0.0,
+        "rotateY": 0.0,
+        "fov": 45.0,
+        "zoom": 2.0,
+        "panX": 0.0,
+        "panY": 0.0,
+    }
+    base.update(kw)
+    return base
+
 
 def clamp_cut(a, b, ceiling, floor=0.0, min_dur=0.4):
     """Force a (start, end) cut forward within [floor, ceiling] by at least min_dur."""
@@ -124,31 +176,58 @@ def clamp_cut(a, b, ceiling, floor=0.0, min_dur=0.4):
     b = max(a + min_dur, min(b, ceiling))
     return (a, b)
 
+
 def kf(t, val, first):
     k = {"time": t, "value": val}
     k["outEasing" if first else "inEasing"] = [0.0, 0.0] if first else [1.0, 1.0]
     return k
 
+
 def tracks_between(p0, p1, length):
-    return {key: [kf(0.0, p0[key], True), kf(length, p1[key], False)]
-            for key in p0 if abs(p0[key] - p1[key]) > 1e-6}
+    return {
+        key: [kf(0.0, p0[key], True), kf(length, p1[key], False)]
+        for key in p0
+        if abs(p0[key] - p1[key]) > 1e-6
+    }
+
 
 def blur(st, fo, sz):
-    return {"mode": "radial", "strength": st, "falloff": fo, "focusX": 0.5, "focusY": 0.46,
-            "focusSize": sz, "angle": 0.0, "dirPosition": 0.5, "bokeh": True}
+    return {
+        "mode": "radial",
+        "strength": st,
+        "falloff": fo,
+        "focusX": 0.5,
+        "focusY": 0.46,
+        "focusSize": sz,
+        "angle": 0.0,
+        "dirPosition": 0.5,
+        "bokeh": True,
+    }
+
 
 def shot(a, b, p0, p1, bl):
-    return {"start": a, "end": b, "enabled": True, "properties": p0, "blur": bl,
-            "tracks": tracks_between(p0, p1, b - a), "transitionIn": 0.0, "transitionOut": 0.0}
+    return {
+        "start": a,
+        "end": b,
+        "enabled": True,
+        "properties": p0,
+        "blur": bl,
+        "tracks": tracks_between(p0, p1, b - a),
+        "transitionIn": 0.0,
+        "transitionOut": 0.0,
+    }
+
 
 def frac_of(name, default):
     e = events.get(name)
     return (e["x"], e["y"]) if e and "x" in e else default
 
+
 # --- brand background ----------------------------------------------------------
 def brand_gradient():
     accent = scout.get("accent")
     bg = scout.get("pageBg")
+
     def tune(rgb, lo, hi, sat_cap=0.75):
         r, g, b = [c / 255 for c in rgb]
         h, l, s = colorsys.rgb_to_hls(r, g, b)
@@ -156,16 +235,35 @@ def brand_gradient():
         s = min(s, sat_cap)
         r, g, b = colorsys.hls_to_rgb(h, l, s)
         return [int(r * 255), int(g * 255), int(b * 255)]
+
     if accent and bg:
-        return {"type": "gradient", "from": tune(accent, 0.18, 0.42), "to": tune(bg, 0.10, 0.30), "angle": 135}
+        return {
+            "type": "gradient",
+            "from": tune(accent, 0.18, 0.42),
+            "to": tune(bg, 0.10, 0.30),
+            "angle": 135,
+        }
     if accent:
         base = tune(accent, 0.18, 0.42)
-        return {"type": "gradient", "from": base, "to": tune(accent, 0.08, 0.2), "angle": 135}
+        return {
+            "type": "gradient",
+            "from": base,
+            "to": tune(accent, 0.08, 0.2),
+            "angle": 135,
+        }
     if bg and (sum(bg) / 3) > 150:  # light brand -> soft light gradient
-        return {"type": "gradient", "from": tune(bg, 0.86, 0.94, 0.25), "to": tune(bg, 0.72, 0.82, 0.35), "angle": 135}
+        return {
+            "type": "gradient",
+            "from": tune(bg, 0.86, 0.94, 0.25),
+            "to": tune(bg, 0.72, 0.82, 0.35),
+            "angle": 135,
+        }
     return {"type": "gradient", "from": [38, 40, 58], "to": [16, 17, 26], "angle": 135}
 
-bg_source = parse_bg_override(args.bg_gradient) if args.bg_gradient else brand_gradient()
+
+bg_source = (
+    parse_bg_override(args.bg_gradient) if args.bg_gradient else brand_gradient()
+)
 
 # --- editorial cut -------------------------------------------------------------
 HERO = frac_of("hero_frac", (0.5, 0.4))
@@ -183,8 +281,8 @@ else:
     PAGE2 = (0.5, 0.45)
     s1 = v("scroll1_start")
     scroll = v("scroll_start")
-    cutA = (0.25, s1 + 0.9)          # hero through the first scroll's start
-    cutB = (s1 + 1.1, vdur - 0.05)   # arrive in section 2 mid-scroll
+    cutA = (0.25, s1 + 0.9)  # hero through the first scroll's start
+    cutB = (s1 + 1.1, vdur - 0.05)  # arrive in section 2 mid-scroll
 
 # A late-starting or stalled capture can align marker events near zero (see
 # v()'s clamp above), which can push a cut's computed end before its start.
@@ -250,11 +348,23 @@ if "cursorLog" in tl:
         return max(0.0, (t - offset + start_time)) * 1000.0
 
     moves = [
-        {"active_modifiers": [], "cursor_id": "0", "time_ms": ms(m["t"]), "x": m["x"], "y": m["y"]}
+        {
+            "active_modifiers": [],
+            "cursor_id": "0",
+            "time_ms": ms(m["t"]),
+            "x": m["x"],
+            "y": m["y"],
+        }
         for m in tl["cursorLog"]["moves"]
     ]
     clicks = [
-        {"active_modifiers": [], "cursor_num": 1, "cursor_id": "0", "time_ms": ms(c["t"]), "down": c["down"]}
+        {
+            "active_modifiers": [],
+            "cursor_num": 1,
+            "cursor_id": "0",
+            "time_ms": ms(c["t"]),
+            "down": c["down"],
+        }
         for c in tl["cursorLog"]["clicks"]
     ]
     with open(f"{proj}/content/segments/segment-0/cursor.json", "w") as f:
@@ -265,22 +375,55 @@ os.makedirs(f"{proj}/assets/audio", exist_ok=True)
 music_src = resolve_music(music)
 dest = f"{proj}/assets/audio/library-{music}.mp3"
 shutil.copy(music_src, dest)
-mdur = float(subprocess.run(
-    ["ffprobe", "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", dest],
-    capture_output=True, text=True).stdout.strip())
+mdur = float(
+    subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "quiet",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            dest,
+        ],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+)
 
 config = {
     "aspectRatio": None,
     "background": {
         "source": bg_source,
-        "blur": 0.0, "padding": 10.0, "rounding": 7.5, "roundingType": "squircle", "inset": 0,
-        "crop": None, "displayPosition": None, "shadow": 73.6,
-        "advancedShadow": {"size": 14.4, "opacity": 68.1, "blur": 3.8}, "border": None, "frame": None,
+        "blur": 0.0,
+        "padding": 10.0,
+        "rounding": 7.5,
+        "roundingType": "squircle",
+        "inset": 0,
+        "crop": None,
+        "displayPosition": None,
+        "shadow": 73.6,
+        "advancedShadow": {"size": 14.4, "opacity": 68.1, "blur": 3.8},
+        "border": None,
+        "frame": None,
     },
     "timeline": {
         "segments": [
-            {"recordingSegment": 0, "timescale": 1.0, "start": cutA[0], "end": cutA[1], "name": None},
-            {"recordingSegment": 0, "timescale": 1.0, "start": cutB[0], "end": cutB[1], "name": None},
+            {
+                "recordingSegment": 0,
+                "timescale": 1.0,
+                "start": cutA[0],
+                "end": cutA[1],
+                "name": None,
+            },
+            {
+                "recordingSegment": 0,
+                "timescale": 1.0,
+                "start": cutB[0],
+                "end": cutB[1],
+                "name": None,
+            },
         ],
         "zoomSegments": [],
         "camera3dSegments": [
@@ -288,17 +431,28 @@ config = {
             shot(clip_cut, b2, s2a, s2b, blur(18.0, 0.72, 0.5)),
             shot(b2, DUR, s3a, s3b, blur(19.0, 0.67, 0.42)),
         ],
-        "audioSegments": [{
-            "start": 0.0, "end": DUR, "track": 0,
-            "path": f"assets/audio/library-{music}.mp3",
-            "name": music, "enabled": True, "trimStart": 0.0,
-            "volumeDb": 0.0, "fadeIn": 0.5, "fadeOut": 1.5, "duration": mdur,
-        }],
+        "audioSegments": [
+            {
+                "start": 0.0,
+                "end": DUR,
+                "track": 0,
+                "path": f"assets/audio/library-{music}.mp3",
+                "name": music,
+                "enabled": True,
+                "trimStart": 0.0,
+                "volumeDb": 0.0,
+                "fadeIn": 0.5,
+                "fadeOut": 1.5,
+                "duration": mdur,
+            }
+        ],
     },
 }
 with open(f"{proj}/project-config.json", "w") as f:
     json.dump(config, f, indent=1)
-print(f"{slug}: story={story} dur={DUR:.2f} cut={clip_cut:.2f} b2={b2:.2f} offset={offset:.2f} grad={config['background']['source']}")
+print(
+    f"{slug}: story={story} dur={DUR:.2f} cut={clip_cut:.2f} b2={b2:.2f} offset={offset:.2f} grad={config['background']['source']}"
+)
 
 out_mp4 = os.path.join(outDir, f"{slug}-demo.mp4")
 
@@ -311,10 +465,27 @@ def source_fps(path):
     try:
         import re as _re
         from collections import Counter
-        pts = subprocess.run(
-            ["ffprobe", "-v", "quiet", "-select_streams", "v",
-             "-show_entries", "frame=pts_time", "-of", "csv=p=0", path],
-            capture_output=True, text=True).stdout.replace(",", " ").split()
+
+        pts = (
+            subprocess.run(
+                [
+                    "ffprobe",
+                    "-v",
+                    "quiet",
+                    "-select_streams",
+                    "v",
+                    "-show_entries",
+                    "frame=pts_time",
+                    "-of",
+                    "csv=p=0",
+                    path,
+                ],
+                capture_output=True,
+                text=True,
+            )
+            .stdout.replace(",", " ")
+            .split()
+        )
         times = [float(x) for x in pts if x.strip()]
         rates = Counter()
         for a, b in zip(times, times[1:]):
@@ -327,10 +498,26 @@ def source_fps(path):
         pass
     try:
         import re as _re
+
         meta = subprocess.run(
-            ["ffprobe", "-v", "quiet", "-count_frames", "-select_streams", "v",
-             "-show_entries", "stream=nb_read_frames", "-show_entries", "format=duration",
-             "-of", "csv=p=0", path], capture_output=True, text=True).stdout
+            [
+                "ffprobe",
+                "-v",
+                "quiet",
+                "-count_frames",
+                "-select_streams",
+                "v",
+                "-show_entries",
+                "stream=nb_read_frames",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "csv=p=0",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+        ).stdout
         nums = [x for x in _re.split(r"[,\n]", meta) if x.strip()]
         return max(2, min(60, round(int(nums[0]) / float(nums[1]))))
     except Exception:

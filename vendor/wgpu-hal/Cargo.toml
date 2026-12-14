@@ -32,20 +32,13 @@ repository = "https://github.com/gfx-rs/wgpu"
 ignored = ["cfg_aliases"]
 
 [package.metadata.docs.rs]
-features = [
-    "vulkan",
-    "gles",
-    "renderdoc",
-]
-rustdoc-args = [
-    "--cfg",
-    "docsrs",
-]
+features = ["vulkan", "gles", "renderdoc"]
+rustdoc-args = ["--cfg", "docsrs"]
 targets = [
-    "x86_64-unknown-linux-gnu",
-    "x86_64-apple-darwin",
-    "x86_64-pc-windows-msvc",
-    "wasm32-unknown-unknown",
+  "x86_64-unknown-linux-gnu",
+  "x86_64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+  "wasm32-unknown-unknown",
 ]
 
 [lib]
@@ -75,11 +68,7 @@ version = "2.9"
 
 [dependencies.bytemuck]
 version = "1.22"
-features = [
-    "extern_crate_alloc",
-    "min_const_generics",
-    "derive",
-]
+features = ["extern_crate_alloc", "min_const_generics", "derive"]
 optional = true
 
 [dependencies.cfg-if]
@@ -92,10 +81,7 @@ optional = true
 
 [dependencies.hashbrown]
 version = "0.15.2"
-features = [
-    "default-hasher",
-    "inline-more",
-]
+features = ["default-hasher", "inline-more"]
 optional = true
 default-features = false
 
@@ -164,92 +150,90 @@ version = "0.2.1"
 cargo-clippy = []
 device_lost_panic = []
 dx12 = [
-    "naga/hlsl-out",
-    "dep:arrayvec",
-    "dep:bit-set",
-    "dep:bytemuck",
-    "dep:hashbrown",
-    "dep:libloading",
-    "dep:log",
-    "dep:ordered-float",
-    "dep:profiling",
-    "dep:range-alloc",
-    "dep:windows-core",
-    "gpu-allocator/d3d12",
-    "windows/Win32_Graphics_Direct3D_Fxc",
-    "windows/Win32_Graphics_Direct3D_Dxc",
-    "windows/Win32_Graphics_Direct3D",
-    "windows/Win32_Graphics_Direct3D12",
-    "windows/Win32_Graphics_DirectComposition",
-    "windows/Win32_Graphics_Dxgi_Common",
-    "windows/Win32_Security",
-    "windows/Win32_System_Diagnostics_Debug",
-    "windows/Win32_System_Kernel",
-    "windows/Win32_System_Performance",
-    "windows/Win32_System_Threading",
-    "windows/Win32_UI_WindowsAndMessaging",
+  "naga/hlsl-out",
+  "dep:arrayvec",
+  "dep:bit-set",
+  "dep:bytemuck",
+  "dep:hashbrown",
+  "dep:libloading",
+  "dep:log",
+  "dep:ordered-float",
+  "dep:profiling",
+  "dep:range-alloc",
+  "dep:windows-core",
+  "gpu-allocator/d3d12",
+  "windows/Win32_Graphics_Direct3D_Fxc",
+  "windows/Win32_Graphics_Direct3D_Dxc",
+  "windows/Win32_Graphics_Direct3D",
+  "windows/Win32_Graphics_Direct3D12",
+  "windows/Win32_Graphics_DirectComposition",
+  "windows/Win32_Graphics_Dxgi_Common",
+  "windows/Win32_Security",
+  "windows/Win32_System_Diagnostics_Debug",
+  "windows/Win32_System_Kernel",
+  "windows/Win32_System_Performance",
+  "windows/Win32_System_Threading",
+  "windows/Win32_UI_WindowsAndMessaging",
 ]
-fragile-send-sync-non-atomic-wasm = ["wgpu-types/fragile-send-sync-non-atomic-wasm"]
+fragile-send-sync-non-atomic-wasm = [
+  "wgpu-types/fragile-send-sync-non-atomic-wasm",
+]
 gles = [
-    "naga/glsl-out",
-    "dep:arrayvec",
-    "dep:bytemuck",
-    "dep:cfg-if",
-    "dep:glow",
-    "dep:glutin_wgl_sys",
-    "dep:hashbrown",
-    "dep:js-sys",
-    "dep:khronos-egl",
-    "dep:libloading",
-    "dep:log",
-    "dep:ndk-sys",
-    "dep:objc",
-    "dep:profiling",
-    "dep:wasm-bindgen",
-    "dep:web-sys",
-    "windows/Win32_Graphics_OpenGL",
-    "windows/Win32_Graphics_Gdi",
-    "windows/Win32_System_LibraryLoader",
-    "windows/Win32_UI_WindowsAndMessaging",
+  "naga/glsl-out",
+  "dep:arrayvec",
+  "dep:bytemuck",
+  "dep:cfg-if",
+  "dep:glow",
+  "dep:glutin_wgl_sys",
+  "dep:hashbrown",
+  "dep:js-sys",
+  "dep:khronos-egl",
+  "dep:libloading",
+  "dep:log",
+  "dep:ndk-sys",
+  "dep:objc",
+  "dep:profiling",
+  "dep:wasm-bindgen",
+  "dep:web-sys",
+  "windows/Win32_Graphics_OpenGL",
+  "windows/Win32_Graphics_Gdi",
+  "windows/Win32_System_LibraryLoader",
+  "windows/Win32_UI_WindowsAndMessaging",
 ]
 internal_error_panic = []
 metal = [
-    "naga/msl-out",
-    "dep:arrayvec",
-    "dep:block",
-    "dep:core-graphics-types",
-    "dep:hashbrown",
-    "dep:libc",
-    "dep:log",
-    "dep:metal",
-    "dep:objc",
-    "dep:profiling",
+  "naga/msl-out",
+  "dep:arrayvec",
+  "dep:block",
+  "dep:core-graphics-types",
+  "dep:hashbrown",
+  "dep:libc",
+  "dep:log",
+  "dep:metal",
+  "dep:objc",
+  "dep:profiling",
 ]
 oom_panic = []
 portable-atomic = ["dep:portable-atomic"]
-renderdoc = [
-    "dep:libloading",
-    "dep:renderdoc-sys",
-    "dep:log",
-]
+renderdoc = ["dep:libloading", "dep:renderdoc-sys", "dep:log"]
 static-dxc = ["dep:mach-dxcompiler-rs"]
 vulkan = [
-    "naga/spv-out",
-    "dep:android_system_properties",
-    "dep:arrayvec",
-    "dep:ash",
-    "dep:bytemuck",
-    "dep:gpu-alloc",
-    "dep:gpu-descriptor",
-    "dep:hashbrown",
-    "dep:libc",
-    "dep:libloading",
-    "dep:log",
-    "dep:ordered-float",
-    "dep:profiling",
-    "dep:smallvec",
-    "dep:windows",
-    "windows/Win32",
+  "naga/spv-out",
+  "dep:android_system_properties",
+  "dep:arrayvec",
+  "dep:ash",
+  "dep:bytemuck",
+  "dep:gpu-alloc",
+  "dep:gpu-descriptor",
+  "dep:hashbrown",
+  "dep:libc",
+  "dep:libloading",
+  "dep:log",
+  "dep:ordered-float",
+  "dep:profiling",
+  "dep:smallvec",
+  "dep:windows",
+  "windows/Win32",
 ]
 
 [target.'cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))'.dependencies.js-sys]
@@ -265,11 +249,11 @@ optional = true
 [target.'cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))'.dependencies.web-sys]
 version = "0.3.74"
 features = [
-    "default",
-    "Window",
-    "HtmlCanvasElement",
-    "WebGl2RenderingContext",
-    "OffscreenCanvas",
+  "default",
+  "Window",
+  "HtmlCanvasElement",
+  "WebGl2RenderingContext",
+  "OffscreenCanvas",
 ]
 optional = true
 default-features = false
@@ -281,22 +265,12 @@ default-features = false
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "visionos")))'.dev-dependencies.glutin]
 version = "0.31"
-features = [
-    "egl",
-    "wgl",
-    "wayland",
-    "x11",
-]
+features = ["egl", "wgl", "wayland", "x11"]
 default-features = false
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "visionos")))'.dev-dependencies.glutin-winit]
 version = "0.4"
-features = [
-    "egl",
-    "wgl",
-    "wayland",
-    "x11",
-]
+features = ["egl", "wgl", "wayland", "x11"]
 default-features = false
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "visionos")))'.dev-dependencies.rwh_05]
@@ -305,10 +279,7 @@ package = "raw-window-handle"
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "visionos")))'.dev-dependencies.winit]
 version = "0.29"
-features = [
-    "android-native-activity",
-    "rwh_05",
-]
+features = ["android-native-activity", "rwh_05"]
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies.ash]
 version = "0.38.0"
@@ -354,10 +325,7 @@ optional = true
 
 [target.'cfg(target_os = "emscripten")'.dependencies.khronos-egl]
 version = "6"
-features = [
-    "static",
-    "no-pkg-config",
-]
+features = ["static", "no-pkg-config"]
 optional = true
 
 [target.'cfg(target_os = "emscripten")'.dependencies.libloading]

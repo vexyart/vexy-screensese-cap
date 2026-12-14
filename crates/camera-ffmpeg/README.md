@@ -25,11 +25,13 @@ Bridges the gap between cap-camera's unified camera capture API and FFmpeg's vid
 ### Supported Formats
 
 **macOS (AVFoundation)**:
+
 - `2vuy` → UYVY422 (Packed YUV 4:2:2)
 - `420v` → NV12 (Planar YUV 4:2:0 with interleaved UV)
 - `yuvs` → YUYV422 (Packed YUV 4:2:2)
 
 **Windows (Media Foundation/DirectShow)**:
+
 - YUV420P, NV12, ARGB, RGB24, RGB32, YUYV422, UYVY422
 
 ## Architecture

@@ -50,7 +50,7 @@ The `wgpu_hal` crate's main design choices:
 - You must record *explicit barriers* between different usages of a
   resource. For example, if a buffer is written to by a compute
   shader, and then used as and index buffer to a draw call, you
-  must use [`CommandEncoder::transition_buffers`] between those two
+  must use \[`CommandEncoder::transition_buffers`\] between those two
   operations.
 
 - Pipeline layouts are *explicitly specified* when setting bind
@@ -69,11 +69,6 @@ are aware of a specific requirement that a backend imposes that is not
 ensured by the traits' documented rules, please file an issue. Or, if you are
 a capable technical writer, please file a pull request!
 
-[`wgpu-core`]: https://crates.io/crates/wgpu-core
-[`wgpu`]: https://crates.io/crates/wgpu
-[`vulkan::Api`]: vulkan/struct.Api.html
-[`metal::Api`]: metal/struct.Api.html
-
 ## Primary backends
 
 The `wgpu_hal` crate has full-featured backends implemented on the following
@@ -86,11 +81,6 @@ platform graphics APIs:
 
 - Direct3D 12 on Windows, using the [`windows`] crate's bindings.
 
-[`ash`]: https://crates.io/crates/ash
-[MoltenVK]: https://github.com/KhronosGroup/MoltenVK
-[`metal`]: https://crates.io/crates/metal
-[`windows`]: https://crates.io/crates/windows
-
 ## Secondary backends
 
 The `wgpu_hal` crate has a partial implementation based on the following
@@ -99,16 +89,12 @@ platform graphics API:
 - The GL backend is available anywhere OpenGL, OpenGL ES, or WebGL are
   available. See the [`gles`] module documentation for details.
 
-[`gles`]: gles/index.html
-
 You can see what capabilities an adapter is missing by checking the
-[`DownlevelCapabilities`][tdc] in [`ExposedAdapter::capabilities`], available
-from [`Instance::enumerate_adapters`].
+[`DownlevelCapabilities`][tdc] in \[`ExposedAdapter::capabilities`\], available
+from \[`Instance::enumerate_adapters`\].
 
 The API is generally designed to fit the primary backends better than the
 secondary backends, so the latter may impose more overhead.
-
-[tdc]: wgt::DownlevelCapabilities
 
 ## Debugging
 
@@ -116,5 +102,14 @@ Most of the information on the wiki [Debugging wgpu Applications][wiki-debug]
 page still applies to this API, with the exception of API tracing/replay
 functionality, which is only available in `wgpu-core`.
 
+[moltenvk]: https://github.com/KhronosGroup/MoltenVK
+[tdc]: wgt::DownlevelCapabilities
 [wiki-debug]: https://github.com/gfx-rs/wgpu/wiki/Debugging-wgpu-Applications
-
+[`ash`]: https://crates.io/crates/ash
+[`gles`]: gles/index.html
+[`metal::api`]: metal/struct.Api.html
+[`metal`]: https://crates.io/crates/metal
+[`vulkan::api`]: vulkan/struct.Api.html
+[`wgpu-core`]: https://crates.io/crates/wgpu-core
+[`wgpu`]: https://crates.io/crates/wgpu
+[`windows`]: https://crates.io/crates/windows

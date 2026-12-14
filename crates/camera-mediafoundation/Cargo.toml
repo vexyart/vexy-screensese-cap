@@ -14,11 +14,11 @@ workspace-hack = { version = "0.1", path = "../workspace-hack" }
 cap-mediafoundation-utils = { path = "../mediafoundation-utils" }
 windows-core = { workspace = true }
 windows = { workspace = true, features = [
-    "Win32_Media_MediaFoundation",
-    "Win32_Media_DirectShow",
-    "Win32_System_Com",
-    "Win32_System_WinRT",
-    "Win32_System_Performance",
+  "Win32_Media_MediaFoundation",
+  "Win32_Media_DirectShow",
+  "Win32_System_Com",
+  "Win32_System_WinRT",
+  "Win32_System_Performance",
 ] }
 
 [dev-dependencies]

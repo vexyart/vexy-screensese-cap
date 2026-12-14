@@ -9,7 +9,7 @@ Built from upstream commit `c2ee42bda0159e51e031356689e00d7ac4d66d11`, capsync f
 The changes are mechanical and reproducible:
 
 1. 2151 files of the hosted web platform and other parts we do not ship were removed.
-2. Text substitutions renamed the product and lifted client-side plan limits:
+1. Text substitutions renamed the product and lifted client-side plan limits:
 
 - `workspace-without-infra`: 1 substitutions
 - `tsconfig-without-dropped-apps`: 1 substitutions

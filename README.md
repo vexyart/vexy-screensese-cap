@@ -46,10 +46,10 @@ Use Vexy Screensese for product demos, bug reports, onboarding, tutorials, desig
 
 ## Recording Modes
 
-| Mode | Best for | How it works |
-| --- | --- | --- |
-| Instant Mode | Fast feedback, bug reports, async updates | Vexy Screensese uploads while you record, then gives you a share link as soon as recording stops. |
-| Studio Mode | Product demos, tutorials, launches, client work | Vexy Screensese records locally, opens the editor, and lets you export or share a polished video. |
+| Mode         | Best for                                        | How it works                                                                                      |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Instant Mode | Fast feedback, bug reports, async updates       | Vexy Screensese uploads while you record, then gives you a share link as soon as recording stops. |
+| Studio Mode  | Product demos, tutorials, launches, client work | Vexy Screensese records locally, opens the editor, and lets you export or share a polished video. |
 
 ## Data Ownership
 
@@ -66,10 +66,10 @@ Vexy Screensese is designed for people and teams who do not want their recording
 For most users, the fastest path is:
 
 1. Download Vexy Screensese for macOS or Windows from [screensese.vexy.dev/download](https://screensese.vexy.dev/download).
-2. Sign in or create an account.
-3. Choose Instant Mode or Studio Mode.
-4. Record your first Vexy Screensese.
-5. Share the link, export the file, or keep it local.
+1. Sign in or create an account.
+1. Choose Instant Mode or Studio Mode.
+1. Record your first Vexy Screensese.
+1. Share the link, export the file, or keep it local.
 
 The full product docs live at [screensese.vexy.dev/docs](https://screensese.vexy.dev/docs).
 
@@ -93,11 +93,11 @@ docker compose logs cap-web
 
 ### Deployment Options
 
-| Method | Best for |
-| --- | --- |
-| Docker Compose | VPS, home servers, and any Docker-capable host |
-| [Railway](https://railway.com/new/template/PwpGcf) | One-click managed hosting |
-| Coolify | Self-hosted PaaS deployments with `docker-compose.coolify.yml` |
+| Method                                             | Best for                                                       |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| Docker Compose                                     | VPS, home servers, and any Docker-capable host                 |
+| [Railway](https://railway.com/new/template/PwpGcf) | One-click managed hosting                                      |
+| Coolify                                            | Self-hosted PaaS deployments with `docker-compose.coolify.yml` |
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/PwpGcf)
 
@@ -131,46 +131,46 @@ bun run cap-setup
 
 Common commands:
 
-| Command | Purpose |
-| --- | --- |
-| `bun run dev` | Start the full local development stack |
-| `bun run dev:web` | Start the web app without the desktop app |
-| `bun run dev:desktop` | Start the desktop app |
-| `bun run build` | Build the workspace |
-| `bun run tauri:build` | Build the desktop release |
-| `bun run lint` | Run Biome linting |
-| `bun run format` | Format with Biome |
-| `bun run typecheck` | Run TypeScript project references |
-| `cargo test -p <crate>` | Run Rust tests for a crate |
+| Command                 | Purpose                                   |
+| ----------------------- | ----------------------------------------- |
+| `bun run dev`           | Start the full local development stack    |
+| `bun run dev:web`       | Start the web app without the desktop app |
+| `bun run dev:desktop`   | Start the desktop app                     |
+| `bun run build`         | Build the workspace                       |
+| `bun run tauri:build`   | Build the desktop release                 |
+| `bun run lint`          | Run Biome linting                         |
+| `bun run format`        | Format with Biome                         |
+| `bun run typecheck`     | Run TypeScript project references         |
+| `cargo test -p <crate>` | Run Rust tests for a crate                |
 
 Database commands:
 
-| Command | Purpose |
-| --- | --- |
+| Command               | Purpose                     |
+| --------------------- | --------------------------- |
 | `bun run db:generate` | Generate database artifacts |
-| `bun run db:push` | Push schema changes |
-| `bun run db:studio` | Open Drizzle Studio |
+| `bun run db:push`     | Push schema changes         |
+| `bun run db:studio`   | Open Drizzle Studio         |
 
 ## Repository Map
 
-| Path | What lives there |
-| --- | --- |
-| `apps/desktop` | Tauri v2 desktop app with SolidStart UI and Rust backend |
-| `apps/web` | Next.js web app for marketing, docs, dashboard, sharing, API routes, and auth |
-| `apps/cli` | Rust CLI |
-| `apps/media-server` | Media processing service used by the web app |
-| `apps/discord-bot` | Discord integration |
-| `packages/database` | Drizzle schema and database access |
-| `packages/ui` | Shared React UI |
-| `packages/ui-solid` | Shared Solid UI |
-| `packages/web-backend` | Backend service layer |
-| `packages/web-domain` | Web domain models and types |
-| `packages/env` | Environment validation |
-| `packages/sdk-embed` | Embed SDK |
-| `packages/sdk-recorder` | Recorder SDK |
-| `crates/*` | Recording, capture, camera, audio, encoding, rendering, muxing, export, and test crates |
-| `scripts/*` | Setup, analytics, build, and maintenance tooling |
-| `infra/*` | Infrastructure configuration |
+| Path                    | What lives there                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `apps/desktop`          | Tauri v2 desktop app with SolidStart UI and Rust backend                                |
+| `apps/web`              | Next.js web app for marketing, docs, dashboard, sharing, API routes, and auth           |
+| `apps/cli`              | Rust CLI                                                                                |
+| `apps/media-server`     | Media processing service used by the web app                                            |
+| `apps/discord-bot`      | Discord integration                                                                     |
+| `packages/database`     | Drizzle schema and database access                                                      |
+| `packages/ui`           | Shared React UI                                                                         |
+| `packages/ui-solid`     | Shared Solid UI                                                                         |
+| `packages/web-backend`  | Backend service layer                                                                   |
+| `packages/web-domain`   | Web domain models and types                                                             |
+| `packages/env`          | Environment validation                                                                  |
+| `packages/sdk-embed`    | Embed SDK                                                                               |
+| `packages/sdk-recorder` | Recorder SDK                                                                            |
+| `crates/*`              | Recording, capture, camera, audio, encoding, rendering, muxing, export, and test crates |
+| `scripts/*`             | Setup, analytics, build, and maintenance tooling                                        |
+| `infra/*`               | Infrastructure configuration                                                            |
 
 The web API uses Effect and `@effect/platform` HTTP APIs. Desktop capture and export paths are backed by Rust crates for fast recording, rendering, and platform-specific media access.
 
@@ -178,10 +178,10 @@ The web API uses Effect and `@effect/platform` HTTP APIs. Desktop capture and ex
 
 Vexy Screensese uses [Tinybird](https://www.tinybird.co) for viewer telemetry dashboards. Set `TINYBIRD_ADMIN_TOKEN` or `TINYBIRD_TOKEN` before running analytics commands.
 
-| Command | Purpose |
-| --- | --- |
+| Command                   | Purpose                                                                 |
+| ------------------------- | ----------------------------------------------------------------------- |
 | `bun run analytics:setup` | Deploy Tinybird datasources and pipes from `scripts/analytics/tinybird` |
-| `bun run analytics:check` | Validate that the Tinybird workspace matches the app expectations |
+| `bun run analytics:check` | Validate that the Tinybird workspace matches the app expectations       |
 
 `analytics:setup` can remove Tinybird resources outside the checked-in analytics configuration. Use it only against the workspace you intend to manage from this repo.
 
